@@ -19,7 +19,8 @@ end;
 $migration$;
 
 drop index if exists public.products_identity_key;
-create unique index products_identity_key
+drop index if exists public.products_identity_lookup_idx;
+create index products_identity_lookup_idx
   on public.products (
     lower(regexp_replace(trim(coalesce(brand, '')), '\s+', ' ', 'g')),
     lower(regexp_replace(trim(korean_name), '\s+', ' ', 'g')),
