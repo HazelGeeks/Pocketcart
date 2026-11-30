@@ -4,6 +4,9 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const ts = require("typescript");
 const { hookHarness } = require("./helpers/hookHarness.cjs");
+const { sourceModule } = require("./helpers/sourceModule.cjs");
+const { HOME_PRODUCT_BATCH_SIZE, nextVisibleProductCount } = sourceModule("src/utils/infiniteScroll.ts", {});
+const page = (products = [product], total = products.length, next = null) => ({ products, categories: ["Dairy"], total, next });
 const product = { id: "milk", category: "Dairy" };
 const emptyDetails = { data: { history: [], storePrices: [] }, error: null };
 const deferred = () => {
@@ -26,6 +29,11 @@ function catalogHarness(service = {}) {
   };
   const filter = { ready: true, value: null, change() {} };
   const harness = hookHarness((react) => {
+    const market = { listHomeCatalogPage: async () => page(), listProductPriceDetails: async () => emptyDetails, ...service };
+    const pages = sourceModule("src/hooks/useHomeCatalogPages.ts", {
+      react, "../services/marketData": market,
+      "../utils/infiniteScroll": { HOME_PRODUCT_BATCH_SIZE, nextVisibleProductCount },
+    });
     const exports = {};
     vm.runInNewContext(
       ts.transpileModule(fs.readFileSync("src/hooks/useNativeCatalog.ts", "utf8"), {
@@ -45,12 +53,9 @@ function catalogHarness(service = {}) {
             return { useCatalogStoreFilter: () => filter };
           if (name.endsWith("nativeAppData"))
             return { buildPriceChart: () => null, buildPreviousPriceRows: () => [] };
-          if (name.endsWith("marketData"))
-            return {
-              listProducts: async () => ({ data: [product], error: null }),
-              listProductPriceDetails: async () => emptyDetails,
-              ...service,
-            };
+          if (name.endsWith("marketData")) return market;
+          if (name.endsWith("useHomeCatalogPages")) return pages;
+          if (name.endsWith("productNames")) return {};
           throw Error(name);
         },
       },
@@ -62,9 +67,9 @@ function catalogHarness(service = {}) {
 test("catalog request exceptions stop loading and allow recovery on the next visit", async (t) => {
   let fail = true;
   const h = catalogHarness({
-    listProducts: async () => {
+    listHomeCatalogPage: async () => {
       if (fail) throw Error("Offline");
-      return { data: [product], error: null };
+      return page();
     },
   });
   t.after(h.unmount);
@@ -83,8 +88,8 @@ test("late catalog failure cannot overwrite a newer account result", async (t) =
   const old = deferred();
   let calls = 0;
   const h = catalogHarness({
-    listProducts: () =>
-      ++calls === 1 ? old.promise : Promise.resolve({ data: [product], error: null }),
+    listHomeCatalogPage: () =>
+      ++calls === 1 ? old.promise : Promise.resolve(page()),
   });
   t.after(h.unmount);
   await h.render();
@@ -133,4 +138,53 @@ test("leaving product details ignores late success and failure responses", async
     assert.equal(state.historyMessage, null);
     assert.equal(state.storePrices.length, 0);
   }
+});
+
+test("home uses server totals and categories; scroll retries the same cursor and reveals six at a time", async (t) => {
+  const range = (start, count) => Array.from({ length: count }, (_, n) => ({ ...product, id: String(start + n) }));
+  const cursor = { store: 1, value: "2.00", name: "Milk", id: "5" };
+  let attempts = 0;
+  const calls = [];
+  const h = catalogHarness({ listHomeCatalogPage: async (query, after, limit) => {
+    calls.push({ query, after, limit });
+    if (!after) return { ...page(range(0, 6), 26, cursor), categories: ["Dairy", "Produce"] };
+    if (++attempts === 1) throw Error("network");
+    return page(range(6, 20), 26, null);
+  } });
+  t.after(h.unmount);
+  let state = await h.render();
+  assert.equal(state.total, 26);
+  assert.equal(state.filteredProducts.length, 6);
+  assert.deepEqual(Array.from(state.categories), ["Dairy", "Produce"]);
+  state.loadMore(); state.loadMore();
+  state = await h.render();
+  assert.equal(state.filteredProducts.length, 6);
+  assert.ok(state.message);
+  state.loadMore();
+  state = await h.render();
+  assert.equal(state.filteredProducts.length, 12);
+  assert.equal(calls[1].after, calls[2].after);
+  assert.deepEqual(calls.map((c) => c.limit), [6, 24, 24]);
+  state.loadMore();
+  state = await h.render();
+  assert.equal(state.filteredProducts.length, 18);
+  state.setCategory("Produce");
+  state = await h.render();
+  assert.equal(calls.at(-1).query.category, "Produce");
+  assert.equal(calls.at(-1).after, null);
+});
+
+test("late next page cannot append to another sort or hide its loading state", async (t) => {
+  const pending = deferred();
+  const h = catalogHarness({ listHomeCatalogPage: (q, after) => after ? pending.promise :
+    Promise.resolve(page([{ ...product, id: q.sort }], 8, { legacyId: q.sort })) });
+  t.after(h.unmount);
+  let state = await h.render();
+  state.loadMore();
+  state.setSortMode("biggestDrop");
+  state = await h.render();
+  pending.resolve(page([{ ...product, id: "stale" }]));
+  state = await h.render();
+  assert.deepEqual(Array.from(state.filteredProducts, p => p.id), ["biggestDrop"]);
+  assert.equal(state.loading, false);
 });

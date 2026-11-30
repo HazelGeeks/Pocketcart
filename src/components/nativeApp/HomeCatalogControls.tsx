@@ -17,6 +17,7 @@ type Props = {
   onApplyStoreFilter: (value: CatalogStoreFilter) => void;
   profileId: string | null;
   products: MarketProduct[];
+  findSuggestionNames: (term: string) => Promise<string[]>;
   favoriteStoreIds: string[];
   onSelectRetailer: (ids: string[], name: string) => void;
   query: string;
@@ -34,7 +35,7 @@ type Props = {
 
 export function HomeCatalogControls({
   onOpenMap,
-  profileId, products, favoriteStoreIds, onSelectRetailer, storeFilterIds, storeFilterReady, onApplyStoreFilter,
+  profileId, products, findSuggestionNames, favoriteStoreIds, onSelectRetailer, storeFilterIds, storeFilterReady, onApplyStoreFilter,
   query,
   category,
   categories,
@@ -52,7 +53,7 @@ export function HomeCatalogControls({
 
   return (
     <>
-      {searchOpen ? <HomeSearchSheet key={profileId ?? "guest"} query={query} profileId={profileId} products={products} favoriteStoreIds={favoriteStoreIds}
+      {searchOpen ? <HomeSearchSheet key={profileId ?? "guest"} query={query} profileId={profileId} products={products} findSuggestionNames={findSuggestionNames} favoriteStoreIds={favoriteStoreIds}
         onClose={() => setSearchOpen(false)}
         onSearch={(value) => {
           setSearchOpen(false);

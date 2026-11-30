@@ -2,6 +2,24 @@
 export function featureChecks(migrations) {
   const versions = new Set(migrations.map((item) => item.version));
   const checks = [];
+  if (versions.has("20261130041000")) checks.push(`
+DO $pc_verify$
+DECLARE
+  catalog regprocedure := 'public.list_home_catalog_page(boolean,uuid[],boolean,text,text,text,text,jsonb,integer)'::regprocedure;
+  page jsonb;
+BEGIN
+  IF NOT has_function_privilege('anon', catalog, 'execute')
+    OR NOT has_function_privilege('authenticated', catalog, 'execute')
+    OR NOT EXISTS (SELECT 1 FROM pg_proc WHERE oid = catalog AND NOT prosecdef AND provolatile = 's')
+  THEN RAISE EXCEPTION 'Catalog page read permissions changed'; END IF;
+  page := public.list_home_catalog_page(true, '{}', false, '', '', 'All', 'biggestDrop', null, 6);
+  IF jsonb_array_length(page->'items') <> least(6, (page->>'total')::integer)
+    OR EXISTS (SELECT 1 FROM jsonb_array_elements_text(page->'categories') c WHERE c <> public.canonical_product_category(c))
+  THEN RAISE EXCEPTION 'Catalog page size or category mismatch'; END IF;
+  IF page->>'next' IS NOT NULL THEN
+    PERFORM public.list_home_catalog_page(true, '{}', false, '', '', 'All', 'biggestDrop', page->'next', 6);
+  END IF;
+END $pc_verify$;`);
   if (versions.has("20261010010000")) checks.push(`
 DO $pc_verify$ BEGIN
   IF NOT EXISTS(SELECT 1 FROM pg_class WHERE oid='public.flyer_extraction_jobs'::regclass AND relrowsecurity)

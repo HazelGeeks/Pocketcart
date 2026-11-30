@@ -1,0 +1,3659 @@
+{
+  "version": "20261130020000",
+  "projectId": "jmxbvqrvxshlybeomagw",
+  "bucket": "product-images",
+  "objectPrefix": "verified-sale/20261130020000/",
+  "filenameHash": "sha256",
+  "sourceDocuments": {
+    "walmart": {
+      "retailer": "Walmart Canada",
+      "validFrom": "2026-08-20",
+      "validTo": "2026-08-26",
+      "url": "https://f.wishabi.net/flyers/17045563/641fcc2a470d384c.pdf",
+      "sha256": "e7d370e28905a2d210b6562233dbb47ba87fd1afc9fea70e27846001ee3641d0"
+    },
+    "pricesmart": {
+      "retailer": "PriceSmart Foods",
+      "validFrom": "2026-07-09",
+      "validTo": "2026-07-15",
+      "retailerFlyerPage": "https://www.pricesmartfoods.com/weekly-specials",
+      "sha256": "9926d5b7f3de7b5e0ef7b0b5b0d9d75d748e0bdda6f3bd1b36beef98ef9d676e"
+    }
+  },
+  "rows": [
+    {
+      "productId": "00037039-a447-4c4d-bf22-eaac2ca56df9",
+      "productName": "Skittles or Starburst candy sharing bag",
+      "file": "94a43bab701054e92342b77a988f473199885f909e518dc75834e3350359287d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          71,
+          2394,
+          322,
+          2607
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "0193649b-f930-4fa1-8c19-aa80b8ec9072",
+      "productName": "KODAK CHARMERA Keychain Digital Camera Blind Box",
+      "file": "8131447c8a98896513699702911c75f49a52289de14e7ec8597154f6924596f7.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          640,
+          846,
+          892,
+          1041
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "023b79c0-2ff2-46ef-9dc0-b6b8a8a4e315",
+      "productName": "HT Ace Thin Salty Caramel",
+      "file": "44ad8ffcca7fed06b910af97bd4efab45c2db0dbd05d77a4aee19d6275ef1a36.webp",
+      "source": {
+        "title": "Haitai Ace Thin Salty Caramel 10.26 Oz (291g)",
+        "url": "https://www.hmart.com/ace-thin-salty-caramel-10-26-oz--291g-/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/182462/880101932035.png?v=639289398596370000"
+      }
+    },
+    {
+      "productId": "04910266-8dd7-4927-bba6-2f6ef7e996a7",
+      "productName": "Donut Peach",
+      "file": "4286f62f484386005df7cff91629363d71379924a80fac5875dcec5189a605d9.webp",
+      "source": {
+        "title": "H Mart Donut Peach 1LB",
+        "url": "https://www.hmart.com/donut-peach-3-ea-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/161097/27032_1.png?v=638448907255570000"
+      }
+    },
+    {
+      "productId": "04abf9e2-9403-4fee-90c8-5ac68e010392",
+      "productName": "Active noise cancelling over-ear headphones",
+      "file": "40dce70db43669d0c80cf03c2e01454cf536d4f2ae20228922febbe017a99119.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          74,
+          349,
+          358,
+          693
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "06e570fb-7546-4032-b54b-0cc4d5bc3da0",
+      "productName": "Janes breaded popcorn chicken, fish, nuggets, strips or burgers",
+      "file": "7cde7d479509fc30e994ec7b305110d40c4e630e876e2f8cb59c0c2033886670.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          429,
+          2285,
+          530,
+          2389
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "078ab885-4193-41f5-9a15-3e3d696e91cf",
+      "productName": "Friskies wet cat food multi-pack",
+      "file": "a7629aa12cc71ed15b3958a8d474c2f85c700612505b8008441db3f9cc87ae37.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          721,
+          2067,
+          1051,
+          2280
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "07e07368-b112-407e-8b37-ac5bf63d0b5f",
+      "productName": "Sensodyne Sensitivity Gum & Enamel or Pronamel Active Shield toothpaste",
+      "file": "68ee8723d0edd9985974100239e46c66b93166de99190860b528f825f1f55b60.webp",
+      "source": {
+        "document": "walmart",
+        "page": 14,
+        "cropPixels": [
+          617,
+          1578,
+          1024,
+          1802
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "0852a7c2-8689-4f25-b46a-84179464cf04",
+      "productName": "3.3-cu. ft. mini fridge with freezer",
+      "file": "ec15b04fdd7a9e3ed658d848aea59408d6555b400b0fa65a42d61f5753b30537.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          726,
+          2140,
+          819,
+          2274
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "09209c70-9be6-46c6-ba04-505c80889f44",
+      "productName": "W Mabo Tofu Sauce - 3 Kinds",
+      "file": "797564dfc3d1186cae8a374eb8f11a5a412c968b6495d6b2ba6d99b245cfa457.webp",
+      "source": {
+        "title": "WANG Mabotofu Sauce Mild 마파두부소스 순한맛 130G",
+        "url": "https://marchekorea.com/shop/wang-mabotofu-sauce-mild-%eb%a7%88%ed%8c%8c%eb%91%90%eb%b6%80%ec%86%8c%ec%8a%a4-%ec%88%9c%ed%95%9c%eb%a7%9b-130g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%A7%88%ED%8C%8C-%EB%A7%88%EC%9D%BC%EB%93%9C.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "0bef4d74-14ec-4508-bd3f-29251806afb5",
+      "productName": "ET Soon Jung 5.5 Toner",
+      "file": "b31701faff0bd0ab1ba2cb319ee62ced40b487cc1c8195a7d2bddc9981ba8f06.webp",
+      "source": {
+        "title": "Etude House Soon Jung Relief Toner 200ml",
+        "url": "https://kiokii.com/products/etude-house-soon-jung-relief-tone",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/soon-jung-relief-toneretude-housekiokii-and-678084.webp?v=1771616348"
+      }
+    },
+    {
+      "productId": "0c9dfecf-6658-4bc4-9f99-d46a2c9bb222",
+      "productName": "CJW Organic Cane Sugar",
+      "file": "ca4a3ab130449e09dcd65460e8b6bf9d19631abee6d2a8f41dc7c0383e5254b8.webp",
+      "source": {
+        "title": "Chungjungone Organic Cane Sugar 1kg",
+        "url": "https://charm-market.com/products/chungjungone-organic-cane-sugar-1kg",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/PD2003_7ef108ea-b4b2-4c5c-8fa0-3cc1afc9d56f.jpg?v=1751593835"
+      }
+    },
+    {
+      "productId": "0ebcac61-9c0b-4da9-987b-bbd3d3e2d93e",
+      "productName": "SKIMI hair dryer and hot styling brush set",
+      "file": "008c3b5a9761cf8663f4ecd89896bce60861f802d2cd11c3d0e3d59fbca98013.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          98,
+          1933,
+          339,
+          2184
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "0f3e5d00-eea8-4f82-8727-42b0bdc4e6dd",
+      "productName": "CeraVe AM or PM moisturizing lotion",
+      "file": "25dc832626388345dd5b14fa0baf552b85a711dd6a37db583a3ec97eb70edf7a.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          814,
+          1193,
+          917,
+          1444
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "0f543091-2eee-4898-895d-c9b42fe6efb7",
+      "productName": "SRS Green Tea",
+      "file": "795974cd0f6ee17c1465c68ebf9b9db2f4d82ec3a279b7b1dfdec25c805deedb.webp",
+      "source": {
+        "title": "SRS Green Tea 녹차 100G 100EA",
+        "url": "https://marchekorea.com/shop/srs-green-tea-%eb%85%b9%ec%b0%a8-100g-100ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%85%B9%EC%B0%A8-1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "105e3dbb-fd6f-4637-a788-e770f19448e5",
+      "productName": "SRS Gyoza 4 KINDS",
+      "file": "c57256a96f7d079983157e549e12ef64ef66d564d7d2ae52cc5c8ab0ad43edda.webp",
+      "source": {
+        "title": "SRS Kimchi Gyoza 수라상 김치교자 454G",
+        "url": "https://marchekorea.com/shop/srs-kimchi-gyoza-%ea%b9%80%ec%b9%98%ea%b5%90%ec%9e%90-454g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%88%98%EB%9D%BC%EC%83%81-%EA%B9%80%EC%B9%98%EA%B5%90%EC%9E%90.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "11e388a6-f0ca-43ed-8c89-33a0270e7729",
+      "productName": "No.3 Zero Pore Skincare Series",
+      "file": "720cae7c46e23ce3fd53ce0eb1f926fc55b3df334940e3857e70566deaa9997f.webp",
+      "source": {
+        "title": "numbuzin No.3 Bifida Bakuchiol Zero Pore Serum 30ml",
+        "url": "https://kiokii.com/products/numbuzin-no-3-bifida-bakuchiol-zero-pore-serum-30ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/numbuzin-no3-bifida-bakuchiol-zero-pore-serum-30ml-numbuzin-kiokii-and-3235519.webp?v=1784598071"
+      }
+    },
+    {
+      "productId": "1221ef80-4784-4eeb-b919-940c4037ef98",
+      "productName": "Dried Pollock Sliced",
+      "file": "0db23cea8139840bc51172c3dff84d4a1aac4acee9724e1184a9507a44964a81.webp",
+      "source": {
+        "title": "Choripdong Dried Pollock Sliced 8 OZ (230 G)",
+        "url": "https://www.hmart.com/dried-pollock-sliced-8-oz--230-g-/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/163696/copy-of-0761898607428.png?v=638448917731600000"
+      }
+    },
+    {
+      "productId": "12571973-05a5-4fa2-86c0-cebd84e73282",
+      "productName": "Your Fresh Market BBQ or herb & garlic chicken",
+      "file": "5398466378492525964f650eb6df21556f21125600a99f6b54730ba92ca959a9.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          55,
+          2031,
+          341,
+          2285
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "1ada3bdf-7ff2-488d-aa32-d31e8a03b963",
+      "productName": "W Jellyfish for Cold Salad",
+      "file": "a6f70bbd90eb52a6d33667b12d3538128592715ca7cec90cba8699eadf0dc7ce.webp",
+      "source": {
+        "title": "WANG Sliced Jellyfish 냉채용 해파리 680G",
+        "url": "https://marchekorea.com/shop/wang-sliced-jellyfish-%eb%83%89%ec%b1%84%ec%9a%a9-%ed%95%b4%ed%8c%8c%eb%a6%ac-680g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%ED%95%B4%ED%8C%8C%EB%A6%AC.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "1b7cd015-18a5-492b-b4ed-ccbb59026e92",
+      "productName": "The Orchid Skin 99% Aloe Vera",
+      "file": "84553fd5da46249e239c2dd935e8800c5307b33e0dc11860b42ea8cda3665af4.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 1,
+        "cropPixels": [
+          687,
+          1289,
+          802,
+          1435
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "1bbb2009-85fd-45a3-8dba-7aac535f02c3",
+      "productName": "Mediheal Essential Mask",
+      "file": "a3aad6cdd90964764b3d7072cb08c2363be9695f7d723a21eaee51941218b0b7.webp",
+      "source": {
+        "title": "MEDIHEAL Vitamin C Essential Mask (10pcs)",
+        "url": "https://kiokii.com/products/mediheal-vitamin-c-essential-mask-10",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/mediheal-vitamin-c-essential-mask-10pcsmedihealkiokii-and-6106087.jpg?v=1754025255"
+      }
+    },
+    {
+      "productId": "1d26df41-c779-4f67-9953-e0c381b8fd6d",
+      "productName": "Seedless cucumbers",
+      "file": "dd9919bbf698d9439d41ea58b85360183b642d6dc1da9846b535b24f1f543049.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          33,
+          950,
+          360,
+          1089
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2331471a-54dd-49cb-a27b-54d47e510004",
+      "productName": "Choripdong Potato Sujebi with Soup Base 1 kg",
+      "file": "bc9df9d1de88b72a935b082949c8ac6fd5c9585b59931467437f2839bff697a1.webp",
+      "source": {
+        "title": "Choripdong Potato Sujebi (With Sauce) 1kg",
+        "url": "https://charm-market.com/products/choripdong-potato-sujebi-with-sauce-1kg",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/EC1701_aaf5963a-068a-4f2a-b384-6b36611efdaa.jpg?v=1751593547"
+      }
+    },
+    {
+      "productId": "2531abd0-03cc-4de8-add0-0b1d867cb576",
+      "productName": "LT Pepero (2 Flavours)",
+      "file": "a7abd7aa75c512abc36fdc9d989887e18fd138682515f1f566e2daf0ea560b3e.webp",
+      "source": {
+        "title": "LOTTE Pepero Original 빼빼로 오리지널 180G 6EA",
+        "url": "https://marchekorea.com/shop/lotte-pepero-original-%eb%b9%bc%eb%b9%bc%eb%a1%9c-%ec%98%a4%eb%a6%ac%ec%a7%80%eb%84%90-180g-6ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%B9%BC%EB%B9%BC%EB%A1%9C-%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90-%ED%81%B0.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "25454e9e-47f9-4c03-a0fd-a4865dba998b",
+      "productName": "Vachon or Hostess Craze snack cakes",
+      "file": "0cb703eff3b30e312121a4714bdf9576378610ddf34e8582f4746ba2bb10bdcc.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          393,
+          2389,
+          699,
+          2610
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "26a6a82e-d67c-44e4-b7ca-63c2aed1ad7e",
+      "productName": "Nong Shim Noodle LaMien Mushroom",
+      "file": "d1f0ff4da36c017a110ac584dde3460314b094af45971e02e9f007bfc9360eb9.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 1,
+        "cropPixels": [
+          989,
+          435,
+          1109,
+          555
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "27c83073-c8b9-45d1-a9dc-dcc1815e89bb",
+      "productName": "Dehumidifier for basement, home or large room",
+      "file": "3e97e1fee87b847e2bd7e78c941361d0fe1f6f8090aa8ce2032b56708c7b404b.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          392,
+          193,
+          566,
+          408
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2850f2ec-8576-4e8c-b787-7bb9bfce6eaf",
+      "productName": "Ktaxon 4-drawer dresser",
+      "file": "f9e883fc7d17d00e6582070cf1f3cd8880d968548e3a06e0a3f57673c80b95cb.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          401,
+          1556,
+          704,
+          1791
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "28d9d323-3b8e-4e2d-96fe-df0f4c4ff1ea",
+      "productName": "CoolHut high-back ergonomic office chair",
+      "file": "3b3665b2269184cb7a96198b56c8d91b6eedb32cc4dae9b0de1b9283ca80ea34.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          467,
+          1114,
+          652,
+          1403
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "29cb1fb8-5904-4dc5-85f5-f78f32596cef",
+      "productName": "Great Value warmer + scented oil",
+      "file": "0e2f2397fa2c12b19c2a51330de09353aaa4a7ec8da71849292400c285efe7d9.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          379,
+          1564,
+          519,
+          1753
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2aaad1a1-38f9-4b1e-8bee-f22a44bdb5ba",
+      "productName": "Bibigo Wang Gyoza",
+      "file": "d616d9557200242a2849c094619e6960a773f2a4319dd0687be10cb093c134cf.webp",
+      "source": {
+        "title": "CJ BBG Pork & Vegetable Dumplings 비비고 왕교자 907G",
+        "url": "https://marchekorea.com/shop/cj-bbg-pork-vegetable-dumplings-%ec%99%95%ea%b5%90%ec%9e%90-907g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%B9%84%EB%B9%84%EA%B3%A0-%EC%99%95%EA%B5%90%EC%9E%90-%ED%8F%AC%ED%81%AC.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "2add413c-8e03-47c7-887b-58b06c5a7699",
+      "productName": "Dongwon Tuna Extract (900 ml)",
+      "file": "709202d3267a6030b84d1a9cde97526071a27d03a7c53c0c4e3eed8b146185d1.webp",
+      "source": {
+        "title": "Dongwon Tuna Extract Sauce 900ml",
+        "url": "https://www.hmart.com/tuna-extract-sauce-900ml-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/163936/copy-of-8801047219491__-9_900ml.png?v=638448918747170000"
+      }
+    },
+    {
+      "productId": "2b6c9f6e-27f2-45d0-a74d-e88e92dd4b0a",
+      "productName": "SKYN Elite condoms",
+      "file": "353309cf9da9116a31d76c683f280e488e93e94fc87f25f9daaebd9c7e03c450.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          55,
+          232,
+          221,
+          527
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2b95de64-4a32-45fc-8315-265aa32d7fff",
+      "productName": "McCain Superfries, selected varieties",
+      "file": "24585c0845b9081e77d666c637c25bdb9ef21ab59766e69e523a6cf10f835cb4.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          104,
+          500,
+          317,
+          633
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2be06544-4575-4da9-801c-9678f11daf04",
+      "productName": "Mina halal chicken breast dino nuggets",
+      "file": "7a112174c0f534673775533ab930820643f96a8ffde0a58dbdcc2e461c46f585.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          609,
+          901,
+          898,
+          1185
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2c84bb36-ce84-45c7-a43c-353e1600a244",
+      "productName": "Authentic Asia soup",
+      "file": "23329cf9579b5724a800f47b074c055fb1d6a8a6fb7f22e917b8807602e26f10.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          68,
+          2086,
+          308,
+          2290
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "2df35e64-9812-4c34-9ba4-1341ebea1c90",
+      "productName": "Mary&May Vitamin B5 Toner",
+      "file": "d1023bf77aa2e88706ad96bb94e304c37e6f1713f1f5616866dd9c82e51411fa.webp",
+      "source": {
+        "title": "VC-B001 Mary&May Vitamin B5 + Bifida Toner",
+        "url": "https://sukoshimart.com/products/mary-may-vitamin-b5-bifida-toner",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0271/7351/9412/files/mary-may-vitamin-B5-bifida-toner-cover.webp?v=1769022053"
+      }
+    },
+    {
+      "productId": "2f16b540-22cb-4e44-a1c9-abddc15d65bb",
+      "productName": "Aussie shampoo or conditioner",
+      "file": "181558a125e8d0e0096dea293a65a62e2ae7f1950d1afb9c2a0a1195238b2586.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          60,
+          814,
+          328,
+          1095
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "311fc347-7722-4e70-b212-02b3c412a5f5",
+      "productName": "Lotte Cheetos 2 Flavours / Doritos BBQ",
+      "file": "16fc7f109b83014febf6dc9e6cfecf97b64fd07ec4529eadd140db2eb5384f4a.webp",
+      "source": {
+        "title": "Lotte - Cheetos (Smokey BBQ) 164g",
+        "url": "https://haisue.ca/products/lotte-cheetos-smokey-bbq-164g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0744/4951/8835/files/Lotte-Cheetos_SmokeyBBQ_164g.webp?v=1750891984"
+      }
+    },
+    {
+      "productId": "321474cb-049d-41c7-bcb4-87d93442c3ed",
+      "productName": "Jin Ramyun (Mild/Hot)",
+      "file": "0b28d6945cfeaa733599148adf4355a0fb715671e86a6e6c05a2698ed9498135.webp",
+      "source": {
+        "title": "OTTOGI Jin Ramen Mild 진라면 순한맛 600G 4EA",
+        "url": "https://marchekorea.com/shop/ottogi-jin-ramen-mild-%ec%a7%84%eb%9d%bc%eb%a9%b4-%ec%88%9c%ed%95%9c%eb%a7%9b-600g-5ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%A7%84%EB%9D%BC%EB%A9%B4-%EC%88%9C%ED%95%9C%EB%A7%9B-%EC%88%98%EC%B6%9C%EC%9A%A9.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "3261b628-9ca3-4ca6-a071-f22adbfba563",
+      "productName": "MadeGood granola bars",
+      "file": "3664840c7e67c32d3752c00188954478e57a79b59c0d394c82ee2f4f97ee08ae.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          82,
+          860,
+          202,
+          969
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "336fd60a-70b8-4769-b261-a5f9be6f42f7",
+      "productName": "Dr. Squatch men's natural deodorant",
+      "file": "489dd5377c075ef4dde10ef07c03cdead8a63fd27f7c5307c663fb60a21fce88.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          778,
+          824,
+          1018,
+          1073
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "355ea064-8818-409d-a0e7-b7342f3960f0",
+      "productName": "two-bite brownies or cinnamon rolls",
+      "file": "deb6653f48b4a9768a71135898d314454b682855292144d0293ed3751db1a086.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          726,
+          2026,
+          1046,
+          2296
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "3715c61a-99bb-42d6-98f7-d784bf71ef2c",
+      "productName": "Dried Headless Shrimp 113 g",
+      "file": "075fd95b32cc7af1cd2afeec176593a431eaa1a105f52eb129660f68ad588b56.webp",
+      "source": {
+        "title": "Choripdong Dried Headless Shrimp(China) 113g",
+        "url": "https://charm-market.com/products/choripdong-dried-headless-shrimpchina-113g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/AS1106_4deaa3c4-e2c6-459e-89d1-c843d7db68a8.jpg?v=1751593256"
+      }
+    },
+    {
+      "productId": "394e2ac5-907b-4cf8-957a-b39578931599",
+      "productName": "Your Fresh Market sausages, selected varieties",
+      "file": "9b1068f8c796fcdebe238bb78d335bec343550adea1b7e39ff7dff8ed0bf84cf.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          753,
+          759,
+          1037,
+          1013
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "3a08a8f4-c505-4bb2-ade3-6e27d2705387",
+      "productName": "Bestier 42\" LED gaming desk",
+      "file": "5150c6f240ed34b8bf2e45487921a83c1d738618e68ab8775fde57dd41085035.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          76,
+          1114,
+          360,
+          1403
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "3a6e8fb3-8aaf-4cc4-b649-9a9f4c262da4",
+      "productName": "SRS Green Tea",
+      "file": "795974cd0f6ee17c1465c68ebf9b9db2f4d82ec3a279b7b1dfdec25c805deedb.webp",
+      "source": {
+        "title": "SRS Green Tea 녹차 100G 100EA",
+        "url": "https://marchekorea.com/shop/srs-green-tea-%eb%85%b9%ec%b0%a8-100g-100ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%85%B9%EC%B0%A8-1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "3d738464-08fc-4e99-bb26-7e253ce1e0ff",
+      "productName": "Rascals easy clean wipes",
+      "file": "9b0455d9795595b68af9e9045f54ad4128464ddd377b6ddc0274d4b76b001bef.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          49,
+          2121,
+          229,
+          2310
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "3f3edefa-dbd7-4cc4-bd2b-8bf3cad90e2d",
+      "productName": "Enfamil A+ toddler nutritional powder",
+      "file": "926a5f50792dc4f98bd96865e048c45a838489f77eac19709caccda3e02d6a90.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          82,
+          2394,
+          180,
+          2547
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "3fb5fff0-aae6-45b7-83be-8869e1d1ddc5",
+      "productName": "Bachan's Japanese barbecue sauce",
+      "file": "a22aec4240184c9e6c8f5b678ef9f093c24dbf9b308c3d674fe4e7fdb0ec0f8b.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          587,
+          1119,
+          876,
+          1480
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "403eda09-fa98-4b70-abae-d2acbb4cda1b",
+      "productName": "Certified Angus Beef Short Rib (Fresh)",
+      "file": "5cf5d517cec1affa9eed07c3884bbb703090c3e0d42da5a3c0db13d915b83a66.webp",
+      "source": {
+        "title": "H Mart Certified Angus Beef Cut Short Ribs 2lb(907g)",
+        "url": "https://www.hmart.com/certified-angus-beef-cut-short-ribs-2lb-907g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/164251/l-20127200000_2_1.jpg?v=638448920071930000"
+      }
+    },
+    {
+      "productId": "40d6661b-4b95-48f7-ad4d-7b56e6315629",
+      "productName": "Dairyland 1% chocolate milk",
+      "file": "4d3325335c7b2ef29f9898dd8f933b9276aa9a17f2496cacd3f08f4a959e8a3d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          112,
+          344,
+          177,
+          486
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "42423205-f22c-4621-aab7-9cc45ccf7391",
+      "productName": "IMgadgets adjustable standing electric desk",
+      "file": "c675f8a6aa75d57772ec07c36e06f047176cca31241b7a70c6b09725cf3d49a1.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          90,
+          2318,
+          336,
+          2563
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "42442551-2939-463b-bb0f-0928988c6aee",
+      "productName": "Goldfish crackers, selected varieties and sizes",
+      "file": "11c1a6e1701a3737e3812171a8cdeb573a4b227329cf761e06b7a9c52198c1f4.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          726,
+          1392,
+          849,
+          1657
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "43df3ceb-012a-4f48-9a1e-718f1858dedb",
+      "productName": "IQF Eel Whole Gutted",
+      "file": "3d1dc2df11f68f37c041f18c9804700a9241e5af49a15ead6c74f2e738758f0e.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          945,
+          1526,
+          1143,
+          1664
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "458cd144-f8f2-4bed-b125-06b9732d851f",
+      "productName": "Beauty of Joseon Skincare Product",
+      "file": "8c30d2bb1df674dc639f1cd69021511ae6678cd55a9ead71e6c322167e87dedd.webp",
+      "source": {
+        "title": "Beauty of Joseon Ginseng Cleansing Oil 210ml",
+        "url": "https://kiokii.com/products/beauty-of-joseon-ginseng-cleansing-oil-210ml-2",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/products/beauty-of-joseon-ginseng-cleansing-oil-210mlbeauty-of-joseon-931391.jpg?v=1771616266"
+      }
+    },
+    {
+      "productId": "45a85204-7810-4301-9148-b761c6f92f7f",
+      "productName": "Always pads or liners",
+      "file": "ae2e7699fc41806a39ed60de90b576e97f650600c5c7ce284d65f00bfe6ddc59.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          571,
+          426,
+          1043,
+          715
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "461d97af-64c2-4c8f-b3cb-82f4ad94eea0",
+      "productName": "SRS Gutted & Salted Croaker (610 g)",
+      "file": "8ff9c99ad143f758a39d49647d8a9bfee0708d7b3f6f7202cb5c8108436224d7.webp",
+      "source": {
+        "title": "SRS Gulbi Gutted & Salted Croaker 손질한 굴비 610G 4EA",
+        "url": "https://marchekorea.com/shop/srs-gulbi-gutted-salted-croaker-%ec%86%90%ec%a7%88%ed%95%9c-%ea%b5%b4%eb%b9%84-610g-4ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%ED%86%B5%ED%86%B5%EA%B5%B4%EB%B9%84.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "4654d5f5-3cfb-462d-85d6-43caaa5974ee",
+      "productName": "Sweet Honey Pancake",
+      "file": "98df331e5cc4fb91352465afed415f40343da38c27a2b873f5a9b99fa6f5ac0f.webp",
+      "source": {
+        "title": "LOTTE Mini Honey Pancake 미니꿀호떡 400G 16EA",
+        "url": "https://marchekorea.com/shop/lotte-mini-honey-pancake-%eb%af%b8%eb%8b%88%ea%bf%80%ed%98%b8%eb%96%a1-400g-16ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-04-27T154832.297.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "472a96fe-7d94-49d2-950a-7e52825da854",
+      "productName": "L'Oréal Paris Excellence hair colour",
+      "file": "19e6db4c30dea8dcb8aab4cf21d52242c15acff1b30c24f25da0441afd6edeca.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          410,
+          1201,
+          685,
+          1441
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "481a0749-d53c-4bdc-964a-3e9129924a38",
+      "productName": "Frozen Korean Oyster Meat",
+      "file": "ca1b07544d1a8210a1434a83911b6f76c480c9fffb2cc1de11d6622c5a288b9d.webp",
+      "source": {
+        "title": "Suhyup Frozen Oyster 8oz(226g)",
+        "url": "https://www.hmart.com/frozen-oyster-8oz-226g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/163032/880931772916_1_1.png?v=638448914972170000"
+      }
+    },
+    {
+      "productId": "49cbc98d-42e6-4d84-8f82-f8922fda13f0",
+      "productName": "Equate high protein meal replacement shakes",
+      "file": "8b79283c4f5728095de7e4752d98291c651a72811f1333c2b63be5522aaea208.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          55,
+          2149,
+          521,
+          2443
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "49e15b1a-b7c9-4418-a762-14d1998ad1e1",
+      "productName": "COSRX Hydrogel Eye Patch",
+      "file": "eb0bf644e29f0c449730048302d6cfbb21c385a0802ab0d1b4fcb16f967f0ef3.webp",
+      "source": {
+        "title": "COSRX Advanced Snail Hydrogel Eye Patch 90g",
+        "url": "https://kiokii.com/products/advanced-snail-hydrogel-eye-patch",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/products/advanced-snail-hydrogel-eye-patchcosrxkiokii-and-843236.jpg?v=1771617106"
+      }
+    },
+    {
+      "productId": "4a8f3dfc-9ad8-41d9-bedb-ea7f8ab57d32",
+      "productName": "Pentantan 6-qt air fryer",
+      "file": "c7f17ecb94a8caa5135cf4b8fc3dbe3bcd23c5f81e2bf83b238c6e71ee79a77d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          797,
+          1911,
+          972,
+          2124
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "4b607f73-5585-4711-8a3b-a70e4bb83805",
+      "productName": "Royale 2-ply bathroom tissue",
+      "file": "1fe087b960c9669815e5a9b676f80edb0742cd247d6b68c3e1a7546fb9901d68.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          666,
+          1892,
+          898,
+          2061
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "4d1fd48c-ad90-43d0-bb0d-a390571b5a81",
+      "productName": "Lilydale back-attached chicken leg quarters",
+      "file": "69f152e88eb02c3714f9b8e4e0d1870e82f1c1eb9db34ac387eba28344e9862d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          554,
+          674,
+          814,
+          879
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "522cda7c-c4ad-4b2b-8618-bca8d9872bce",
+      "productName": "Clover Leaf tuna, selected varieties",
+      "file": "8c7f7ba4d9a0f2306630151dc843f30f2ca848db98c9d0bcec6742d4d9676dc1.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          71,
+          1390,
+          314,
+          1540
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "537e7f29-e318-46f0-8ced-728f8469a9b8",
+      "productName": "Dr. Melaxin Cementite Calcium Volume Eye Patch",
+      "file": "2703813f4c6ddc32bdbaea0d143f3cd47fbcff790ad07942b7ce5fc43de4fee1.webp",
+      "source": {
+        "title": "Dr.Melaxin Cemenrete Calcium Volume Eye Patch 60ea",
+        "url": "https://kiokii.com/products/dr-melaxin-cemenrete-calcium-volume-eye-patch-60ea",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/drmelaxin-cemenrete-calcium-volume-eye-patch-60eadrmelaxinkiokii-and-410477.jpg?v=1749298877"
+      }
+    },
+    {
+      "productId": "554c23bb-72bd-4911-8084-a1fa2b6daeda",
+      "productName": "SRS Sweet Rice Cake (200 g)",
+      "file": "901891b8c8d9ce3c4f3c9e1b2a33f1938aa03b79edb1e85260557decd52cb0ca.webp",
+      "source": {
+        "title": "SRS Sweet Rice Cake in 4 Flavors 궁중떡 4가지 맛 200G",
+        "url": "https://marchekorea.com/shop/srs-sweet-rice-cake-in-4-flavors-%ea%b6%81%ec%a4%91%eb%96%a1-4%ea%b0%80%ec%a7%80-%eb%a7%9b-200g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EA%B6%81%EC%A4%91%EB%96%A1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "57d37799-2f1c-4eae-997e-646ff7d923a1",
+      "productName": "Frozen Beef Oxtail",
+      "file": "a5a47bc139b5b7bd7947e732192491ad2f9f569ee0830a175b2f0fc891010e94.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          716,
+          711,
+          877,
+          844
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "57e34132-a894-43ce-a610-26e9fbea2c96",
+      "productName": "Listerine Total Care or Ultra Clean mouthwash",
+      "file": "f4cacadcf323aaabbf9f45938276bc45e0bc2a2c1bc4d7f29210058b0a1728e4.webp",
+      "source": {
+        "document": "walmart",
+        "page": 12,
+        "cropPixels": [
+          136,
+          1209,
+          366,
+          1712
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "584fe12f-d989-46ad-9dea-3b10cb34019f",
+      "productName": "Tena Super L briefs or overnight underwear XL",
+      "file": "83ba09e74563b006049473491f3bd46f31a75ed60433c7aab0f29e8d28468794.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          726,
+          565,
+          1046,
+          803
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "58cfe427-a0cf-46c5-a6b8-136df5de55af",
+      "productName": "Yupgi Tteokbokki 2 kinds",
+      "file": "f569b2312cfba36c50162b28d9d174a2991d4631dbdc7d42af16228a2950fed6.webp",
+      "source": {
+        "title": "YUPGI Tteokbokki (Doux) 엽떡 떡볶이 착한맛 520g",
+        "url": "https://marchekorea.com/shop/yupgi-tteokbokki-doux-%ec%97%bd%eb%96%a1-%eb%96%a1%eb%b3%b6%ec%9d%b4-%ec%b0%a9%ed%95%9c%eb%a7%9b-520g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/06/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-8.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "58fbd9c2-f940-4192-99e2-a6aba2bd9d0a",
+      "productName": "Equate incontinence guards or bladder control pads",
+      "file": "f6f90fa193e4883e05610562a9d83e86f9b8b32d8fc041acb6a6ddd37ea0ca04.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          44,
+          579,
+          349,
+          814
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "5903ea63-5868-4bc6-9331-a4bb064bbc93",
+      "productName": "OUH Soup 2 Kinds",
+      "file": "7128e1e22d9b2065320f4d789471bdcb0537ddc3075898f38ab66d8414096a74.webp",
+      "source": {
+        "title": "OURHOME SPICY ROE SOUP 400G OURHOME 매운 ROE 국 400G",
+        "url": "https://charm-market.com/products/ourhome-spicy-roe-soup-400g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/8809331506005.jpg?v=1769393037"
+      }
+    },
+    {
+      "productId": "5a873409-29eb-48c7-9865-7f8e44372f41",
+      "productName": "Shiseido Super Mild/Premium Hair Care Set",
+      "file": "c27b8dc84e5ea720dd3110443177e55814a69aade30b20fc2643484a2db3648b.webp",
+      "source": {
+        "title": "Shiseido TSUBAKI Premium Volume & Repair Hair Care Set 2025 450ml*2",
+        "url": "https://kiokii.com/products/tsubaki-premium-volume-repair-hair-care-set-2025-450ml-2",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/tsubaki-premium-volume-repair-hair-care-set-2025-450ml2shiseidokiokii-and-528624.png?v=1747067948"
+      }
+    },
+    {
+      "productId": "5aa2ecf7-20eb-4455-99f2-f9cfa46d23b5",
+      "productName": "Bounty paper towels",
+      "file": "7613d23cdfb3b6b7c1cab4067e687c12dd5dd806086d7180fae15882843e2ef3.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          76,
+          1212,
+          363,
+          1365
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "5c52e29c-960e-40f5-9941-91bfb7ab5c95",
+      "productName": "COSRX Advanced Snail Hydrogel Eye Patch",
+      "file": "eb0bf644e29f0c449730048302d6cfbb21c385a0802ab0d1b4fcb16f967f0ef3.webp",
+      "source": {
+        "title": "COSRX Advanced Snail Hydrogel Eye Patch 90g",
+        "url": "https://kiokii.com/products/advanced-snail-hydrogel-eye-patch",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/products/advanced-snail-hydrogel-eye-patchcosrxkiokii-and-843236.jpg?v=1771617106"
+      }
+    },
+    {
+      "productId": "5d09f1a1-49f3-4708-bfbc-a5afcebc7f6f",
+      "productName": "VUSIGN magnetic dry-erase whiteboard",
+      "file": "5cfeefa27fe5d993276b5d68b4950990806060fd877808452778b4d057242bb2.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          74,
+          762,
+          363,
+          961
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "5d347f9c-f078-4a20-ad31-8547b312eb37",
+      "productName": "Friskies or Fancy Feast wet cat food",
+      "file": "66182271688aaba237e9b2106a2711d4433259d2330a57470ea21eabb2dd5f26.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          46,
+          2061,
+          349,
+          2277
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "5d3aadc8-69ee-4e2a-87a4-0288871dea48",
+      "productName": "Charmin bathroom tissue",
+      "file": "c02ab9c515e0171c757afa4dcbbeeabf275386a2f783fe40cb3313b5e8b3a4bc.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          753,
+          1250,
+          953,
+          1376
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "5eb8499c-5053-4007-b1f7-7df15341b322",
+      "productName": "DR Pickled Sliced Radish - 2 Kinds",
+      "file": "d1a657f199e2c93633ba11ed6fe80280a73ca58c02dffa05e6ba90f2443c1062.webp",
+      "source": {
+        "title": "DAERIM Sliced Pickled Radish Ssammu 새콤달콤 쌈무 350G",
+        "url": "https://marchekorea.com/shop/daerim-sliced-pickled-radish-ssammu-%ec%83%88%ec%bd%a4%eb%8b%ac%ec%bd%a4-%ec%8c%88%eb%ac%b4-350g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-04-28T154820.108.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "5effda18-7285-4fbf-99f1-4343eef1a373",
+      "productName": "Kikkoman Soy Sauce (Original/Less Sodium)",
+      "file": "322df385cf0d42cb45a545c41371f5da087b3ae9b3a2d2b19640555ca70092f1.webp",
+      "source": {
+        "title": "Kikkoman Less Sodium Soy Sauce 1.89l",
+        "url": "https://www.hmart.com/less-sodium-soy-sauce-1-89l-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/163511/copy-of-0041390001307_1.png?v=638448916957530000"
+      }
+    },
+    {
+      "productId": "60089a32-6c61-4575-afbe-91b5962c78fb",
+      "productName": "Orion Choco Mont Matcha 144 g (4 pcs)",
+      "file": "becb4bc489ac358618b81e38b9d952be8af00a0c0419a4012e3e6eb95470772c.webp",
+      "source": {
+        "title": "Orion Choco Mont Matcha 4pk 5.08 Oz (144g)",
+        "url": "https://www.hmart.com/choco-mont-matcha-4pk-5-08-oz--144g-/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/180014/880111715930.png?v=639126519564400000"
+      }
+    },
+    {
+      "productId": "618144d9-3507-4201-8855-1adafc19f55b",
+      "productName": "JMella in France Perfume Hand Cream",
+      "file": "09643408c13802b14fb3fe2d13b72184581c0f49e028facd1bb50e4a4ea1d7bb.webp",
+      "source": {
+        "title": "Jmella IN FRANCE Hand Cream 50ml (3 Styles)",
+        "url": "https://kiokii.com/products/jmella-in-france-hand-cream-50ml-3-styles",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/jmella-in-france-hand-cream-50ml-3-stylesjmellakiokii-and-462089.png?v=1747067355"
+      }
+    },
+    {
+      "productId": "61c70d53-ba91-4279-be17-58e0434dd657",
+      "productName": "Deep Collagen Power Boosting Mask",
+      "file": "ee5545c4b0eee40a4b0045ba90f2f62eb34fab4b4df56173c01180d1903ab3b2.webp",
+      "source": {
+        "title": "Sungboon Editor Deep Collagen Power Boosting Mask 4pcs",
+        "url": "https://kiokii.com/products/sungboon-editor-deep-collagen-power-boosting-mask-4pcs",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/sungboon-editor-deep-collagen-power-boosting-mask-4pcssungboonkiokii-and-493384.webp?v=1747067508"
+      }
+    },
+    {
+      "productId": "61e38758-bd36-47e0-904f-c6511ed48e5d",
+      "productName": "Honey Nut Cheerios or Cinnamon Toast Crunch family size cereal",
+      "file": "57a86443d4f5ee1389e04baf7adab5a64caa6500078f8f16b7155b81a2720af2.webp",
+      "source": {
+        "document": "walmart",
+        "page": 15,
+        "cropPixels": [
+          655,
+          1218,
+          854,
+          1480
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "634177ef-c800-4711-8579-8a623bd59341",
+      "productName": "Medicube Collagen Lifting Mask",
+      "file": "bd6c256b9c674e29b9349d473f0d1170cc7dc5ce3a0a47e0333346fa967269f2.webp",
+      "source": {
+        "title": "medicube Collagen Lifting Mask 1pc",
+        "url": "https://kiokii.com/products/medicube-collagen-lifting-mask-1pc",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/medicube-collagen-lifting-mask-1pcmedicubekiokii-and-5350480.png?v=1771618654"
+      }
+    },
+    {
+      "productId": "63e5f234-d755-4ee0-985b-88885911c91f",
+      "productName": "Nongshim Big Bowl Noodles Shin Ramyun / Chapagetti / Tempura Udon 114 g",
+      "file": "650d279aa153699380d3e6eb18eea6acfd886084bcb3540445ccd957e028b3d0.webp",
+      "source": {
+        "title": "Nongshim Tempura Udon Big Bowl 114g",
+        "url": "https://charm-market.com/products/nongshim-tempura-udon-big-bowl-114g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/JNB781U_866947f2-5e50-4361-a39b-0a4b6fc43546.jpg?v=1751596327"
+      }
+    },
+    {
+      "productId": "644b3b53-0ab3-47f8-9033-d86db162e660",
+      "productName": "King's Hawaiian rolls, selected varieties and sizes",
+      "file": "8792e797c1b744fa275e24f1ad66fa4c16713156cc35240e87708c65c3d1063e.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          396,
+          2031,
+          581,
+          2364
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "64813317-a8f2-4994-80d9-c6d26b84516b",
+      "productName": "LT Ice Bar (3 Flavours)",
+      "file": "4ddc102330d6bdf707ad51948190491183fb6932a59cfebfabad500f2be1e626.webp",
+      "source": {
+        "title": "Lotte Big Screw Ice Bar 90ML 6 Bars",
+        "url": "https://www.hmart.com/big-screw-ice-bar-90ml-6-bars/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/182270/84550207206_LOTTE%20Screw%20Bars_%EB%A1%AF%EB%8D%B0%20%EC%8A%A4%ED%81%AC%EB%A5%98%EB%B0%94_3_04%20FL%20OZ%20X%206%20EA_BOX.png?v=639277560226600000"
+      }
+    },
+    {
+      "productId": "64f893a8-907f-4ab7-b3fb-fcc0cf2373fd",
+      "productName": "Pillows 2-pack",
+      "file": "9138736137422edace92fb752a51f559efd42491c55aff985e574fcf5162c1f8.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          68,
+          1556,
+          360,
+          1783
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "65437c85-2d26-43ba-ac0b-dc5bf11eec8d",
+      "productName": "Jongga Tubular/ Sliced Rice Cake",
+      "file": "49da5051a3dec85ec437883f862bc524c9f6c7dadd4c0a387d1699bd0658b416.webp",
+      "source": {
+        "title": "JONGGA Rice Cake Tubular Type 순쌀 떡볶이떡 500G",
+        "url": "https://marchekorea.com/shop/jongga-rice-cake-tubular-type-%ec%88%9c%ec%8c%80-%eb%96%a1%eb%b3%b6%ec%9d%b4%eb%96%a1-500g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-24-2.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "65866bec-8e83-468d-bf58-f8ac43d71511",
+      "productName": "Dove Men+Care Ted Lasso 2-in-1 shampoo and conditioner",
+      "file": "82ec1ff3631b9b97b2a57ac9ccef10004eee1ff1533ae54953547825b5998542.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          93,
+          1207,
+          295,
+          1450
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6624b370-7f82-4a6b-8906-16ed26c2a49c",
+      "productName": "Orion Choco Pie (30 x 39 g)",
+      "file": "a02df59eb354ad1bfde0d13bf33f7862d13416a99dd385da19b9846e35adc5fa.webp",
+      "source": {
+        "title": "ORION Chocopie 초코파이 실속형 1.17KG 30EA",
+        "url": "https://marchekorea.com/shop/orion-chocopie-%ec%b4%88%ec%bd%94%ed%8c%8c%ec%9d%b4-%ec%8b%a4%ec%86%8d%ed%98%95-1-17kg-30ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%B4%88%EC%BD%94%ED%8C%8C%EC%9D%B4-30.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "67086b84-9cc3-4108-9334-13de3b127857",
+      "productName": "Cheerios Protein cereal",
+      "file": "e68fa23a0142792af73fa3fbbe1e8a609769c67ed996a0d170db9f6c70207634.webp",
+      "source": {
+        "document": "walmart",
+        "page": 15,
+        "cropPixels": [
+          202,
+          685,
+          472,
+          1081
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "684d4437-6366-47d4-ba34-c74609fa4509",
+      "productName": "Tylenol eZ Tabs or liquid gels",
+      "file": "aacb9a6a7487675302adcec1bd4c73f2943ff6bc4abfa814a89395219e73fbab.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          581,
+          2165,
+          743,
+          2416
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "685780a1-df8d-491b-a2cc-b89f2976e432",
+      "productName": "Poligrip denture adhesive cream",
+      "file": "4bdbc0701cbc53951d1bdebd99124ba241e150997a28ba72f09c9d2ba54db134.webp",
+      "source": {
+        "document": "walmart",
+        "page": 14,
+        "cropPixels": [
+          44,
+          2443,
+          524,
+          2583
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "68e18d1c-c67a-48d5-8670-dd6e042ce53b",
+      "productName": "The Little Potato Co. red, yellow or trio potatoes",
+      "file": "2d9e94012f97bb86498c3494c70baa976469569699e6adbc39929d1a0e7b3358.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          592,
+          404,
+          1010,
+          680
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6a91ecca-175c-43f2-b7f8-1d2f265a88bd",
+      "productName": "Buckley's Complete syrup",
+      "file": "f6ffe52e4d49e29b2057d14a502518320c7ef9e3d667c1b768fe33a67295124c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          658,
+          1837,
+          833,
+          2173
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6ad71099-301e-427b-bdc0-655db72a4ad8",
+      "productName": "Sistema food storage containers",
+      "file": "f4d601b36373d97481e03c259b47d923d2cafd3227a7a4359a1300d46c3dfa45.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          52,
+          2143,
+          358,
+          2318
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6b82cfee-2f05-45cf-bbad-60d3a40ca012",
+      "productName": "HaiDiLao Hot Pot Dipping Sauce",
+      "file": "4321ba93353a1ce76c629a4c88f5a7f217b8a25045481bbdf684d27daef1a9e9.webp",
+      "source": {
+        "title": "Haidilao Hot Pot Dipping Sauce 4.22 Oz (119g)",
+        "url": "https://www.hmart.com/hot-pot-dipping-sauce-4-22-oz--119g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/173005/695538140060.png?v=638878482459270000"
+      }
+    },
+    {
+      "productId": "6d2a474c-7547-4d40-ab94-77a2208aca0d",
+      "productName": "Fresh WT Specialty Chicken Canada (JM)",
+      "file": "394017b2849a406176decc9a4a1c0fb7270411aa23f0e52d10f2efd29f20a0f1.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          698,
+          940,
+          885,
+          1083
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6e00055f-1cbb-4ef9-9b52-c4e2b1e40f36",
+      "productName": "ViscoLogic Made in Canada Harmonynap Queen mattress",
+      "file": "f868aa00a4dc58d0e461a235001c4f81ebca2dd534d42b22133b1e40e604c329.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          653,
+          190,
+          871,
+          413
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6e6d11dc-afa5-4b25-b77e-297d2ec72b9c",
+      "productName": "Aveeno or Maui Moisture shampoo, conditioner or treatments",
+      "file": "2d6233a1afbe1a8dd408590c2434968a1a1547678a214fc218d1f08cf37fbf34.webp",
+      "source": {
+        "document": "walmart",
+        "page": 13,
+        "cropPixels": [
+          669,
+          2203,
+          822,
+          2596
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "6fb33437-d254-451f-9dfb-800db4d7ed1a",
+      "productName": "Anchovy Kalkuksoo",
+      "file": "69ff6066462b40d334abe70d07b96bce9a98a97ce7e10253c89257f5d4329506.webp",
+      "source": {
+        "title": "NONGSHIM Anchovy Kal Guk Soo 멸치칼국수 490G 5EA",
+        "url": "https://marchekorea.com/shop/nongs-anchovy-kal-guk-soo-%eb%a9%b8%ec%b9%98%ec%b9%bc%ea%b5%ad%ec%88%98-490g-5ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%A9%B8%EC%B9%98%EC%B9%BC%EA%B5%AD%EC%88%98.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "70296c93-e56d-4a5f-b8d3-8d25f2245e3b",
+      "productName": "Norwegian Mackerel Fillet",
+      "file": "9111f0e09324886d152b8e44cb0fd56c5d2240478da645ba229ceadc3a24b955.webp",
+      "source": {
+        "title": "KEUMHO Atlantic Mackerel, Fillet 노르웨이 고등어살 800G",
+        "url": "https://marchekorea.com/shop/keumho-atlantic-mackerel-fillet-%eb%85%b8%eb%a5%b4%ec%9b%a8%ec%9d%b4-%ea%b3%a0%eb%93%b1%ec%96%b4%ec%82%b4-800g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-05-03T204421.539.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "704bc5e7-18e4-441c-b214-17bdddc6fd1d",
+      "productName": "WANG SEASONED SEAWEED",
+      "file": "b8cc1470f4b93b77e96274c4f1d960387d9ef86d982e3d59f870a04c36ceedb6.webp",
+      "source": {
+        "title": "WANG Seasoned Seaweed Laver 재래김 64G 16EA",
+        "url": "https://marchekorea.com/shop/wang-seasoned-seaweed-laver-%ec%9e%ac%eb%9e%98%ea%b9%80-64g-16ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%8C%80%EC%B2%9C%EA%B9%80-%EC%9E%AC%EB%9E%98%EA%B9%80.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "707c2e11-7d10-4647-9d0f-d77fde268c7c",
+      "productName": "Blueberries (Canada)",
+      "file": "51ce80f44ed5c8e566ea54eaf782a8a8eea96ad67c95a7a000448f50071244d8.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          47,
+          208,
+          245,
+          401
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "70d2f6d4-cf14-4e67-a9ab-2e2320e60ba4",
+      "productName": "Great Value Italian-style chicken and beef meatballs",
+      "file": "e9afbcf65f5f3ae4eeab023386b18a114d8a2ea6043f53b62a388ea4745eab58.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          90,
+          1381,
+          333,
+          1643
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "71a68c68-8038-4d71-84f8-db27570d8b41",
+      "productName": "HT Homerun Ball / Honey Butter Chip / ORION Potato Chip",
+      "file": "bd94c245dbc77f529565f1701a94f252d025505f88ec387f9a8bb388622eaca9.webp",
+      "source": {
+        "title": "HAITAI Honey Butter Chips 허니버터칩 60G",
+        "url": "https://marchekorea.com/shop/haitai-honey-butter-chips-%ed%97%88%eb%8b%88%eb%b2%84%ed%84%b0%ec%b9%a9-60g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Copy-of-Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-37.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "72190bfd-3e2b-4d48-9869-a3e0d295a564",
+      "productName": "Great Value crackers and cheese snack pack",
+      "file": "2601136075fd1bac2f8cf765f2096bd6cbf8b473e7ff028a3ed09d9e20680851.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          52,
+          1087,
+          382,
+          1346
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "73adf49a-793d-426a-93db-87f064252cb8",
+      "productName": "Dr. Melaxin Cementite Calcium Volume Multi Balm",
+      "file": "5ace5bd55b10df393b15767d5180274ed88152de8695d5b726dcde89184c6520.webp",
+      "source": {
+        "title": "Dr.Melaxin Cemenrete Calcium Volume Multi Balm 9g",
+        "url": "https://kiokii.com/products/dr-melaxin-cemenrete-calcium-volume-multi-balm-9g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/drmelaxin-cemenrete-calcium-volume-multi-balm-9gdrmelaxinkiokii-and-2580313.webp?v=1763522185"
+      }
+    },
+    {
+      "productId": "73bff13d-3733-4346-bdc3-72f19540b8a3",
+      "productName": "Great Value bacon, selected varieties",
+      "file": "d9df6ff6a920d3904071577e6a7620a8d6321d8f91b4b67e968fe74ec704edd5.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          453,
+          860,
+          677,
+          972
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "757213b1-04a2-455e-ad59-8333bdbf17ff",
+      "productName": "Liquid I.V. Hydration Multiplier electrolyte drink mix",
+      "file": "5559f6d341f635c3f5a8995892adc3aeb9d16c0352fb29a336a48e4c9680c056.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          579,
+          1747,
+          874,
+          2105
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "7603d759-6a8e-406d-a212-fa4527f50713",
+      "productName": "Michelina's entrées, selected varieties and sizes",
+      "file": "15eeff1289d36019ae27e9253d132e668fbe8a92d56376609102fe0ef22774ec.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          207,
+          232,
+          371,
+          404
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "764e6ec3-8b12-4bb7-afa0-2e31a12906ed",
+      "productName": "iÖGO nanö drinkable yogurt pack, selected flavours",
+      "file": "aee3612fa57f8149c1ef5e2329d6b2bf0f6f444b968c234330921f646d0f3a44.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          388,
+          1974,
+          551,
+          2135
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "7733b3eb-de35-4ba3-ae39-2b548e6955d5",
+      "productName": "Rummo Pasta",
+      "file": "0e9447b4eb4f2288d13b3c85bfb9b039029fcc56097347b91723e5ddfeed98e6.webp",
+      "source": {
+        "title": "Rummo 500g Pasta Macaroni No 128",
+        "url": "https://umamishop.ca/products/pasta-macaroni-no-128",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0274/5758/5194/files/product_52f84be1-9423-4905-aed7-7b5731b6ddb5.jpg?v=1775784354"
+      }
+    },
+    {
+      "productId": "77af04be-336c-4910-96f7-748b9746230d",
+      "productName": "Medicube Deep Vita Retinol Serum",
+      "file": "3538de18ab28c3cd2cc973cd8c16c22fd1357dc704c1da4c1fd8f1949f125952.webp",
+      "source": {
+        "title": "medicube Deep Vita A Retinol Serum 30ml",
+        "url": "https://kiokii.com/products/medicube-deep-vita-a-retinol-serum-30ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/medicube-deep-vita-a-retinol-serum-30mlmedicubekiokii-and-279005.png?v=1747067505"
+      }
+    },
+    {
+      "productId": "7b9c3ade-c0a8-4904-ae8a-5fd0f1e05568",
+      "productName": "PhiloDeco tower fan",
+      "file": "e5fd45287b930637ef420cc4f4a8745f0bc6eeebfec69160d7b755459215dd1c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          560,
+          1914,
+          647,
+          2176
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "7dd45806-f1a4-4f90-9220-9e84e1ab58a8",
+      "productName": "Kotex liners or teen pads",
+      "file": "ea88965f65bf57d2bcdb5fdf94cc185c5842cba5762d57992e69059708b6643f.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          33,
+          445,
+          379,
+          718
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "8048b4e2-fa4f-4b16-b37d-b1c2214bb3e9",
+      "productName": "CJ bibigo Beef and Vegetable Mandu (680 g)",
+      "file": "f3669138c93307b9c0ff174694cbe0b2fe740b43a6215c08bd449fbebc553dbd.webp",
+      "source": {
+        "title": "CJ Bibigo Beef Dumpling 680g",
+        "url": "https://charm-market.com/products/cj-bibigo-beef-dumpling-680g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/EC4998_24bc9b08-e9ee-4821-935f-738f7a5ba105.jpg?v=1751593975"
+      }
+    },
+    {
+      "productId": "806070d4-bd35-4213-a41d-3ab238cb85ab",
+      "productName": "Prima Taste Curry Laksa Lamian",
+      "file": "1a8a1f3518fe9245b86043713cf06d729fb5afed051f6857e7e7dc1794f3a5e1.webp",
+      "source": {
+        "title": "Prima Taste Singapore Laksa La Mian Noodle 6.5oz(185g) 4 Packs",
+        "url": "https://www.hmart.com/singapore-laksa-la-mian-noodle-6-5oz-185g--4-packs-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/160655/10010067.png?v=638448905565430000"
+      }
+    },
+    {
+      "productId": "80e3e77d-1716-4cc5-81a6-9f288f260267",
+      "productName": "OW Live Dungeness Crab Single Claw",
+      "file": "8d353feb5fea4862740f5d99fd269255dd939798393abce30210b49529a47fe8.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          169,
+          1307,
+          432,
+          1495
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "814fb63d-8986-4133-88ba-8ab294ad2620",
+      "productName": "CFD Kelp Noodles",
+      "file": "3bb3927d2c501e9303dca7db7cc3ad3a0e90c21b80b54a67a7964381921b1e9e.webp",
+      "source": {
+        "title": "Choripdong Kelp Noodles 12 Oz (340g)",
+        "url": "https://www.hmart.com/kelp-noodles-12-oz--340g-/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/182164/Copy-of-761898785263.png?v=639273863434230000"
+      }
+    },
+    {
+      "productId": "815780fd-77a0-40eb-bc0b-bc63bab70335",
+      "productName": "Basque Pistachio Cheesecake",
+      "file": "159680af4318c3a84662f9c9c39f4d60c556e1b402c862c08603af038531c9f4.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 3,
+        "cropPixels": [
+          474,
+          1393,
+          685,
+          1604
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "81bd61fe-bb84-40b3-8eed-6c161432a831",
+      "productName": "Tim Hortons coffee or tea K-Cup",
+      "file": "5a66cabd20856419a53d147e1b3d23ed0be9f9f267a482d32658d5083d2e344b.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          603,
+          1704,
+          854,
+          1955
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "83459e3e-2d1b-453e-9757-a5666627c2ee",
+      "productName": "Smart Watch for Android and iPhone, IP68 waterproof",
+      "file": "df4ed2fdabb6789ef13f2e4b383f7fa257cde0fbc4d686ed5f3eca90fd7a22b6.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          48,
+          1600,
+          273,
+          1829
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "83f57eda-7f0e-4050-be60-c2a74eaacc35",
+      "productName": "Namyang French Cafe Coffee Mix 10.9 g x 100",
+      "file": "ff2c4718037d8a4ba95b0e22088588df9704e1d668b77ec6df3a197909e7d529.webp",
+      "source": {
+        "title": "Namyang French Cafe Coffee Mix 0.38oz(10.9g) 100 Sticks",
+        "url": "https://www.hmart.com/french-cafe-coffee-mix-0-38oz-10-9g--100-sticks-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/162476/8801069227917_1.png?v=638448912669030000"
+      }
+    },
+    {
+      "productId": "843131f8-48c4-4d98-b0c0-a59a5e6bf519",
+      "productName": "Eggo waffles or pancakes",
+      "file": "856af330530e3d3aba8f871e04c1ef1c938700bae65f837ca8982a45e66f5025.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          164,
+          1168,
+          377,
+          1275
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "85832fa0-4868-4d55-9cb2-78d45e743149",
+      "productName": "DLF Fish Cake Stick",
+      "file": "4b2805d9970e66628ea0423ae2b2c1552f4d8ee719cc611ddb097a09643e20d1.webp",
+      "source": {
+        "title": "MINI FISH CAKE STICK 대림)미니 새참바 520G",
+        "url": "https://hannamsm.com/single-product.php?plu=8801066104679&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/grocery/8801066104679.jpg"
+      }
+    },
+    {
+      "productId": "87c91b72-08b4-44d5-8592-68e84b418dd2",
+      "productName": "Crest 3D White toothpaste, Scope mouthwash or Oral-B toothbrush",
+      "file": "d32616f2d993a3ab70fbac60f28bc3c95d01d48b7fd1d6a4bfd1800d81e28419.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          57,
+          55,
+          197,
+          336
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "87c99909-24e7-4f4c-96fa-b312244e933c",
+      "productName": "AA16, AAA8 or 9V4 batteries",
+      "file": "d5f3cf0ceb6d9b2dde3e56e6adb81c51f7f244a2d3dcdedc382437dc5d9958ac.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          393,
+          2170,
+          532,
+          2282
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "889c5b8b-0f27-4099-b917-7fa77a0dcc2f",
+      "productName": "Pancake/Frying Mix",
+      "file": "3f6af30d67a6d2907df3d055292ac09a3f15a0ee951d8efe750dbeb83479f150.webp",
+      "source": {
+        "title": "HAIO Gompyo Korean Pancake Mix 2.2lb(1kg)",
+        "url": "https://www.hmart.com/gompyo-korean-pancake-mix-2-2lb-1kg--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/162655/880117625120_1_1.jpg?v=638448913402800000"
+      }
+    },
+    {
+      "productId": "8bc45fd4-9a0a-45d8-9e9b-6b91eed7c6b4",
+      "productName": "Lotte Custard Cakes / Orion Strawberry Pie 276 g / 28 g x 12",
+      "file": "9052ccd29422461da67519d9e6a176a3ea0cec6a4bf5e46590ad3f291c355d07.webp",
+      "source": {
+        "title": "Lotte Custard Cream Cake 12 PK 9.73 OZ (276 G)",
+        "url": "https://www.hmart.com/custard-cream-cake-12-pk-9-73-oz--276-g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/162440/8801062519378_1_1.png?v=638448912507100000"
+      }
+    },
+    {
+      "productId": "8d204f2a-9139-49fc-891f-151a6a56f68f",
+      "productName": "Black Diamond Cheestrings or aMOOza! Twists",
+      "file": "0d0be4c85883e18c4b399d689101a5bccf41fc750b184f4d93cbaf3b5256b635.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          778,
+          1974,
+          887,
+          2116
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "8ec66521-e684-4132-a8f7-54332d42e1eb",
+      "productName": "Great Value butter",
+      "file": "fd4324c065c356129767df1c3ee0838be98c5cd9c37e60bf2f8df210e6d894d2.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          85,
+          1993,
+          314,
+          2116
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "8f4c6e1f-8545-4017-b27d-bdfa29a5bf7b",
+      "productName": "Chapman's Premium Plus Chocolate Lover",
+      "file": "2fac1b9a0b7beace6b1a7a690ad40fae7094aa324766d9afd6c33515e7153651.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 1,
+        "cropPixels": [
+          562,
+          1526,
+          674,
+          1679
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "90e631ab-e80e-4e7b-9fb9-8e3ec4ff8b18",
+      "productName": "Dr. Melaxin Neck Cream",
+      "file": "7905bf702f9f4b646975b6765b35991ca5819a0fbdf10dc82e8dcfbb433bc162.webp",
+      "source": {
+        "title": "VC-B002 Dr. Melaxin Necklinephalt Neck Cream",
+        "url": "https://sukoshimart.com/products/dr-melaxin-necklinephalt-neck-cream",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0271/7351/9412/files/dr.melaxin-necklinephalt-neck-cream-cover.webp?v=1769540872"
+      }
+    },
+    {
+      "productId": "924818ec-2441-4633-a201-371e20fc999c",
+      "productName": "Tao Kae Noi Tempura Seaweed Spicy",
+      "file": "b658014d2864fb9f150e62b830417c1875fb7b964f0d7e9e19fb33e5f926aeab.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 4,
+        "cropPixels": [
+          896,
+          734,
+          1049,
+          953
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "93430452-eef1-4f57-82bc-84195e420461",
+      "productName": "GoGo Squeez value pack",
+      "file": "b103dc0eb226d73fe283a919cc4c28c784ac650b46a8aa7991c22fdbdaa840e4.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          41,
+          1646,
+          347,
+          1865
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "961aed41-3662-4923-a10d-5666a8fa844f",
+      "productName": "OGX shampoo, conditioner or treatment",
+      "file": "92d49e04563811d03202ffebaff351151538640a0a0f6d6505df807e13395487.webp",
+      "source": {
+        "document": "walmart",
+        "page": 13,
+        "cropPixels": [
+          213,
+          876,
+          486,
+          1338
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "96608053-bfbb-4161-bff0-116e20a925bd",
+      "productName": "Mom's Love BBQ Pork Bun",
+      "file": "de8ec5881c573d3a5b02f80ab10ce0f655ad626aea8d74d31c1930d3235a65f3.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 4,
+        "cropPixels": [
+          354,
+          1468,
+          526,
+          1656
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "97d3c4c0-945f-4e73-860b-f575ec00dcc6",
+      "productName": "Kellogg's cereal, selected varieties and sizes",
+      "file": "7ff3e8a45e13a2144f1f6892b91791565a133850bd465d6d0fd2c6275fd6b775.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          60,
+          786,
+          180,
+          964
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "9822846f-0c9f-4bf3-b26f-15ba28253727",
+      "productName": "Samlip Hopang Red Bean Steamed Bun (3 x 85 g)",
+      "file": "fc7d808af53f77dfcbbb9371496ef619545f72dd91421b28ab480a2e02284272.webp",
+      "source": {
+        "title": "SAMLIP Hopang Sweet Red Beans 삼립호빵 정통단팥 255G 3EA",
+        "url": "https://marchekorea.com/shop/samlip-hopang-sweet-red-beans-%ec%82%bc%eb%a6%bd%ed%98%b8%eb%b9%b5-%ec%a0%95%ed%86%b5%eb%8b%a8%ed%8c%a5-255g-3ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-04-27T154029.946.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "9a7e44b6-0e06-4202-8853-4d47a66713db",
+      "productName": "Canned Tuna(Spicy/Original)",
+      "file": "fad601a7d6139719cc65938b622f669e48b15d1ebc08ad7353ce198b54fac7db.webp",
+      "source": {
+        "title": "CANNED TUNA 4EA 150g",
+        "url": "https://charm-market.com/products/canned-tuna-4ea-150g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/KS5999_047aeef5-c237-429a-b7b1-d4d3e5c85a95.jpg?v=1751593054"
+      }
+    },
+    {
+      "productId": "9ab4fa11-df34-49a4-ae30-8db6e7881678",
+      "productName": "Colgate MaxFresh or Total toothpaste or 360 Advanced toothbrushes",
+      "file": "00a2c9edfa3fea9b1716c0e17c7aa0ec6ccc9ee4c9a96ded0e4f37f45b2902d8.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          568,
+          68,
+          890,
+          407
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "9ad5def4-11c2-4f5e-a40c-1a206b84a12f",
+      "productName": "Samlip Hopang Vegetable Steamed Bun (3 x 85 g)",
+      "file": "07abe045089616060daeb7dc274f7592bf3230b13a3523d438f60e76202f3d6b.webp",
+      "source": {
+        "title": "SAMLIP Vegetable Hopang 삼립호빵 생생야채 255G 3EA",
+        "url": "https://marchekorea.com/shop/samlip-vegetable-hopang-%ec%82%bc%eb%a6%bd%ed%98%b8%eb%b9%b5-%ec%83%9d%ec%83%9d%ec%95%bc%ec%b1%84-255g-3ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-04-27T160926.472.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "9b7f2375-be9b-4585-adae-af0fef90b5ef",
+      "productName": "Sanpellegrino CIAO! sparkling water",
+      "file": "2d070f1414167a74681b5e9d8df4abea84b29490828e926d31290d4bbbc99097.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          789,
+          483,
+          966,
+          650
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "9e6b0347-45a7-493a-ba54-7b2f67a356ac",
+      "productName": "LT Vegetable Cracker (249 g)",
+      "file": "93add4254dbb1a6c752792753cd9d94c61a76e981ac9d6f9dec6e88faca320c4.webp",
+      "source": {
+        "title": "Lotte Vegetable Cracker Multi 8.78oz(249g)",
+        "url": "https://www.hmart.com/vegetable-cracker-multi-8-78oz-249g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/165973/1317103324.png?v=638464557105330000"
+      }
+    },
+    {
+      "productId": "9ee7b93c-cd97-4437-94eb-51257160a7d4",
+      "productName": "Maeil Biofeel Yogurt Original / Strawberry / Pineapple 63 ml x 25",
+      "file": "e012d1be1757f253e026d991cc144471c592197ea47c50af9c70cb9f3185214b.webp",
+      "source": {
+        "title": "Maeil Biofeel Pineapple 2.13floz(63ml)x5x5",
+        "url": "https://www.hmart.com/biofeel-pineapple-2-13floz-63ml-x5x5-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/174306/76544440629.png?v=638918104112900000"
+      }
+    },
+    {
+      "productId": "9f877479-cfd1-4ca7-a0e9-8956be8562a4",
+      "productName": "OTG Jin Cup Ramen 4 Flavours",
+      "file": "422ba646932ca23dd6b9f5e89e620fa272ed92f94fb37011449fb4fefcbdc97a.webp",
+      "source": {
+        "title": "OTOKI Jin Ramen Hot Cup 2.29 Oz (65g) 6 Cup",
+        "url": "https://www.hmart.com/jin-ramen-hot-cup-2-29-oz--65g--6-cup-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/178163/85003346594.png?v=639077158275400000"
+      }
+    },
+    {
+      "productId": "9faa497a-c02a-4282-8a80-52121f47c351",
+      "productName": "IMFit 5–52.5 lb adjustable dumbbell set",
+      "file": "99ef1f519a3069a1983f47b60b486493b1dcb793516d3805c4078cbc2c082766.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          50,
+          2247,
+          268,
+          2458
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "9fd24af9-b671-42ad-a1d4-1393eeef4e82",
+      "productName": "Nongshim Sweet Potato / Potato / Onion Snack",
+      "file": "0924fa3d1ae6e7e3c7bc9f4675676e1cc22139e26004ce72229ae2b73c73dee7.webp",
+      "source": {
+        "title": "Nongshim Sweet Potato Snack 55g",
+        "url": "https://charm-market.com/products/nongshim-sweet-potato-snack-55g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/JSS032_b0748bb1-0d1d-4b00-8907-1e8f2b33cec5.jpg?v=1751597514"
+      }
+    },
+    {
+      "productId": "a185e7aa-0160-4977-aea7-58fe9b5276e7",
+      "productName": "W Seaweed & Kelp",
+      "file": "368553612ee86cc0e2822ede733158912ecc4a4a77f8270f2fdde68f3581f44a.webp",
+      "source": {
+        "title": "WANG Salted Kelp 초사리 쌈용 다시마 283G",
+        "url": "https://marchekorea.com/shop/wang-salted-kelp-%ec%b4%88%ec%82%ac%eb%a6%ac-%ec%8c%88%ec%9a%a9-%eb%8b%a4%ec%8b%9c%eb%a7%88-283g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%8C%88%EC%9A%A9-%EB%8B%A4%EC%8B%9C%EB%A7%88.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a254670d-9bf7-40ab-a4e2-538bf5273c5f",
+      "productName": "CJW Organic Cane Sugar (454 g)",
+      "file": "300a800a6c7e4c67f3e52db4053c8c6d55c0da99591ee67c19a313adfeb59124.webp",
+      "source": {
+        "title": "CJO Organic Cane Sugar 유기농 황설탕 454G",
+        "url": "https://marchekorea.com/shop/cjo-organic-cane-sugar-%ec%9c%a0%ea%b8%b0%eb%86%8d-%ed%99%a9%ec%84%a4%ed%83%95-454g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-95-1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a40dd81d-cad1-4fc8-8e3a-b23d0c417397",
+      "productName": "HaePyo Korean BBQ Bulgogi Sauce",
+      "file": "aaee54c7576b50f0e9d37469a4ff9699f2f8934ceef837f5db111ea3fa8feae5.webp",
+      "source": {
+        "title": "HAEPYO BULGOGI BBQ Coreen 해표 불고기양념 880g",
+        "url": "https://marchekorea.com/shop/haepyo-bulgogi-bbq-coreen-%ed%95%b4%ed%91%9c-%eb%b6%88%ea%b3%a0%ea%b8%b0%ec%96%91%eb%85%90-880g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/05/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2026-05-15T160229.888.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a4710cd2-23ce-46e5-8d04-aa3d25534aa9",
+      "productName": "HT Sweet Red Bean Jelly",
+      "file": "64891fc0ee11e540d9a63cd32af1c8183b9dbb17793d8a974197d4ebe02fe173.webp",
+      "source": {
+        "title": "HAITAI Red Bean Jelly 해태 연양갱 10개입",
+        "url": "https://marchekorea.com/shop/haitai-red-bean-jelly-%ed%95%b4%ed%83%9c-%ec%97%b0%ec%96%91%ea%b0%b1-10%ea%b0%9c%ec%9e%85/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/07/%EC%97%B0%EC%96%91%EA%B0%B1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a4c41dfd-c572-4fbd-8f5e-1d02611b344a",
+      "productName": "SRS Sweet Rice Cake",
+      "file": "901891b8c8d9ce3c4f3c9e1b2a33f1938aa03b79edb1e85260557decd52cb0ca.webp",
+      "source": {
+        "title": "SRS Sweet Rice Cake in 4 Flavors 궁중떡 4가지 맛 200G",
+        "url": "https://marchekorea.com/shop/srs-sweet-rice-cake-in-4-flavors-%ea%b6%81%ec%a4%91%eb%96%a1-4%ea%b0%80%ec%a7%80-%eb%a7%9b-200g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EA%B6%81%EC%A4%91%EB%96%A1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a529913d-40d0-4e90-98b4-ddc609b52c10",
+      "productName": "Maple Leaf bone-in pork chop combo pack",
+      "file": "afb124d4f8f507b4d412b4a7d9e35c03b8bb7ec67219ce2c5da9d18c60c113aa.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          46,
+          672,
+          268,
+          816
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "a5c97f71-0d61-4ced-82aa-9038155f7262",
+      "productName": "Samyook Black Soybean Soy Drink Pouch (20 x 190 ml)",
+      "file": "f2553740ea364ffad83819679d7761ca1edd07cf26214181be224160bac6ae16.webp",
+      "source": {
+        "title": "SAMYOOK Lait au Haricot noirs 삼육 검은콩두유 파우치 190ml x 20",
+        "url": "https://marchekorea.com/shop/samyook-lait-au-haricot-noirs-%ec%82%bc%ec%9c%a1-%ea%b2%80%ec%9d%80%ec%bd%a9%eb%91%90%ec%9c%a0-%ed%8c%8c%ec%9a%b0%ec%b9%98-190ml-x-20/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/06/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-11-1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "a5e62004-4922-4ff9-bcc7-1a0e5a4d33eb",
+      "productName": "Mediheal Dermaplus Facial Mask",
+      "file": "dbe636b1010add71dcb297fe4b4d4b342b449fa93bd39da3b3048fbf9bddb9f8.webp",
+      "source": {
+        "title": "MEDIHEAL Dermaplus Aloe Mask 10pcs",
+        "url": "https://kiokii.com/products/mediheal-dermaplus-aloe-mask-10pcs",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/mediheal-dermaplus-aloe-mask-10pcsmedihealkiokii-and-1535691.png?v=1761698988"
+      }
+    },
+    {
+      "productId": "a6e8303a-d995-4c18-bee1-6fa01f0462fc",
+      "productName": "Martha Stewart sourdough pizza or Dr. Oetker frozen pizza",
+      "file": "477ab61a63a1d97f91f726119f1eaa82230e5cce287e839acf7f7a8bbb4c63f6.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          595,
+          789,
+          710,
+          923
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "a7e0ff2f-c2b3-499b-b3c6-39ba43167000",
+      "productName": "Downy or Ivory Snow in-wash scent booster beads or Downy rinse",
+      "file": "6d6539e7c79916ef496ed5412b9cc4a1065ffca4a02a974309467c704125211c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          576,
+          546,
+          715,
+          838
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "a8e838b2-4502-4628-b7af-4bfcb3e358b8",
+      "productName": "JeenMata Dainty Huggie Hoop Earrings",
+      "file": "1f760434d064c818248efc2c4ddebe18ede933ac74d81429e922ca1f9cd3fb81.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          642,
+          2244,
+          873,
+          2453
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "a90aecca-d8fe-4115-8e71-477deb16aa6e",
+      "productName": "Seedless cucumbers",
+      "file": "dd9919bbf698d9439d41ea58b85360183b642d6dc1da9846b535b24f1f543049.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          33,
+          950,
+          360,
+          1089
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "a9409d9a-d67b-4fb3-864a-8b25b0224bbe",
+      "productName": "Paldo King Bowl Noodle (120 g)",
+      "file": "aaf3c3149649904d51cd4e8d0fd09c9c26e6bfbc6a56d29e722be6f7d40225cd.webp",
+      "source": {
+        "title": "팔도 왕뚜껑 매운맛 120G · PALDO KING BOWL NOODLE HOT & SPICY 120G",
+        "url": "https://www.galleriasm.com/Category/ProductDetailView?prodBarcode=648436100064&BrandNo=002&LangCode=EN",
+        "originalImageUrl": "https://www.galleriasm.com/images/Product/648436100064.jpg"
+      }
+    },
+    {
+      "productId": "a992a141-23aa-434c-bd93-2e89a89dd3a8",
+      "productName": "Pancake/Frying Mix",
+      "file": "8483178a779f3faa090be097f9427fc2b7422a6ffd96dba553f9ee8987a5977e.webp",
+      "source": {
+        "title": "KOREAN PANCAKE MIX 아씨)부침가루 2LB",
+        "url": "https://hannamsm.com/single-product.php?plu=081652021490&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/grocery/081652021490.jpg"
+      }
+    },
+    {
+      "productId": "a9dbaef7-3328-4451-8f31-e65bc6ec7b60",
+      "productName": "Joyway 5-piece hardshell spinner luggage set",
+      "file": "09973538429164e8b07fd80192118d82190c16530aaac35072c7887eb5a32c3d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          401,
+          2318,
+          682,
+          2561
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "abe93992-1f5e-4b2d-a87f-aab0a6794b28",
+      "productName": "Ajishima Furikake Seasoning",
+      "file": "1ed273d2b75e7655c93b0ba5f3fe299d104c147784a9b0c6893012b49b6193ff.webp",
+      "source": {
+        "title": "Ajishima Kimchi Furikake 1.7 Oz (50g)",
+        "url": "https://www.hmart.com/kimchi-furikake-1-7-oz--50g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/175136/1115208335.png?v=638957278376330000"
+      }
+    },
+    {
+      "productId": "abec4e7c-1f70-42f3-8cb1-6f9945dc4085",
+      "productName": "Polident overnight or retainer cleansers",
+      "file": "44e1cb4cfabc38295d46dea991b975b78d99582bbd3c6b6bcd9d87b13ad2d14f.webp",
+      "source": {
+        "document": "walmart",
+        "page": 14,
+        "cropPixels": [
+          205,
+          2031,
+          363,
+          2299
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "ad0bb601-d6ea-40c7-b82b-e9a733e9c953",
+      "productName": "RYO Shampoo / Conditioner",
+      "file": "a80c97888e7525aaf7c7b10afe82227b135581ee1296428f76d736a0fe2a8505.webp",
+      "source": {
+        "title": "RYO Damage Care Shampoo 400ml",
+        "url": "https://kiokii.com/products/damage-care-shampoo-400ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/damage-care-shampoo-400mlryokiokii-and-657185.webp?v=1771618118"
+      }
+    },
+    {
+      "productId": "ad333d74-3896-491b-a9b6-51764f64a75f",
+      "productName": "Dijon Pork Soup Dumpling",
+      "file": "68d2cad7401741eeb294dc3f5770dc6caee100ef80ff3bb0a826ada10a504c38.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 4,
+        "cropPixels": [
+          877,
+          1479,
+          1083,
+          1651
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "ad793c2d-90a2-4cc2-bc16-943a66edc37b",
+      "productName": "Nonghyup Balloon Flower Root and Pear Juice (10 x 120 ml)",
+      "file": "b4df4dca9f0f6a7bffe9667a9aae6138cedfb1fc2a188e90b313aacd1f17d68c.webp",
+      "source": {
+        "title": "NH Jus de poire et de racine de doraji (campanule coréenne) 농협 도라지배즙 1.2L 10EA",
+        "url": "https://marchekorea.com/shop/nj-jus-de-poire-et-de-racine-de-doraji-campanule-coreenne-%eb%86%8d%ed%98%91-%eb%8f%84%eb%9d%bc%ec%a7%80%eb%b0%b0%ec%a6%99-1-2l-10ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/06/%EB%8F%84%EB%9D%BC%EC%A7%80%EB%B0%B0%EC%A6%99.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "aed92308-4b60-431a-9c56-6da8df44568d",
+      "productName": "SRS Gyoza",
+      "file": "c57256a96f7d079983157e549e12ef64ef66d564d7d2ae52cc5c8ab0ad43edda.webp",
+      "source": {
+        "title": "SRS Kimchi Gyoza 수라상 김치교자 454G",
+        "url": "https://marchekorea.com/shop/srs-kimchi-gyoza-%ea%b9%80%ec%b9%98%ea%b5%90%ec%9e%90-454g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%88%98%EB%9D%BC%EC%83%81-%EA%B9%80%EC%B9%98%EA%B5%90%EC%9E%90.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "af7be39a-991c-422a-9c65-9cf3b7137f57",
+      "productName": "IAM Whole Cabbage Kimchi",
+      "file": "03f2f2fd38986a1e4c44481ee6895a8f72b6ed114d0ac98ce3b5e35df2c5bcd6.webp",
+      "source": {
+        "title": "I AM Kimchi Kimchi Entier 아이엠 포기김치 5kg",
+        "url": "https://marchekorea.com/shop/i-am-kimchi-kimchi-entier-%ec%95%84%ec%9d%b4%ec%97%a0-%ed%8f%ac%ea%b8%b0%ea%b9%80%ec%b9%98-5kg-2/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/10/%EA%B9%80%EC%B9%98.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "b1cfc9ba-db98-4e41-8c51-84c79123af8f",
+      "productName": "edx Mid Back Ergonomic Desk Chair with Wheels",
+      "file": "41e42f060d58146df282dc84e13a3f4348c2ec35be17965272b2fec354baa7ee.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          89,
+          834,
+          243,
+          1050
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b1d39fe8-5d28-4700-9f7f-1d7cdfcd491c",
+      "productName": "Sensodyne Pronamel Kids Gentle Mint or Berry Twist toothpaste",
+      "file": "240caf451a3f9579dfed1efd193c7ab446faf58f7ce2df372e6d04ecf9c62340.webp",
+      "source": {
+        "document": "walmart",
+        "page": 14,
+        "cropPixels": [
+          104,
+          1163,
+          704,
+          1308
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b24ce772-8ef4-4f72-9c65-2d9ef2766ec2",
+      "productName": "Fresh Organic Shiitake Mushroom (Local)",
+      "file": "49e0d070cfd65b9338ac8081918e9378fabef0204f53c9866c955fa62affd34e.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          255,
+          417,
+          401,
+          497
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b2799b8f-9fcd-4205-9897-ee131d1ebb67",
+      "productName": "Lecuney 10\" gel memory foam mattress",
+      "file": "aae00a1a4bc92dee0da61f217b1c51a7a6dc2ec7ea694d2a14b1fa48f32b386c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          740,
+          1144,
+          1035,
+          1381
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b2e43e15-fcd9-4bc7-adaf-21c1698ce347",
+      "productName": "RNRUO 15.6\" Windows 11 Laptop 8GB RAM 256GB SSD",
+      "file": "f5a07c512a7251fe2627c3cd57e45bc7abe229abbc02c885339b56a5a52aab7e.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          337,
+          1623,
+          589,
+          1811
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b3c074ec-1e1b-4c75-90d2-bd170cc1c455",
+      "productName": "Sweet Red Bean Jelly",
+      "file": "64891fc0ee11e540d9a63cd32af1c8183b9dbb17793d8a974197d4ebe02fe173.webp",
+      "source": {
+        "title": "HAITAI Red Bean Jelly 해태 연양갱 10개입",
+        "url": "https://marchekorea.com/shop/haitai-red-bean-jelly-%ed%95%b4%ed%83%9c-%ec%97%b0%ec%96%91%ea%b0%b1-10%ea%b0%9c%ec%9e%85/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/07/%EC%97%B0%EC%96%91%EA%B0%B1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "b3eeb36a-8edb-4b29-be45-f924521389df",
+      "productName": "Nonghyup Pure Pear Juice (10 x 120 ml)",
+      "file": "8eb74632f4b45de47a7a2c95b5467f55fd04ae3b3d0cf39aefdc273c3d97738b.webp",
+      "source": {
+        "title": "NH Concentré de poire pure 농협 순수배즙 1.2L 10EA",
+        "url": "https://marchekorea.com/shop/nongh-concentre-de-poire-pure-%eb%86%8d%ed%98%91-%ec%88%9c%ec%88%98%eb%b0%b0%ec%a6%99-1-2l-10ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/06/%EC%88%9C%EC%88%98%EB%B0%B0%EC%A6%99.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "b42e112f-bdac-4d4c-8d64-82514deca2c6",
+      "productName": "Equate distilled water",
+      "file": "1bca7fa64d6ca914a65ce8274711147db51114aad85fc97bddbc3b76330803d6.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          63,
+          942,
+          224,
+          1280
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b5bf5a4a-e8fc-41d3-8e1c-c967e7cb6e42",
+      "productName": "Chewmasters dog treats, duck jerky or chicken strips",
+      "file": "df213e1efd74306fab3feeb0f0a1b97b1dbd2a1f5e89afed5245f3cb613b5b6b.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          49,
+          2386,
+          352,
+          2604
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b6c7180c-0fa6-4ceb-bc94-3f53e246b75f",
+      "productName": "Haruharu Wonder Black Rice Botanical Ampoule",
+      "file": "4008de4a15bda38972f6e71eb02c3913ca7e62147b595c75a4abd59a4a921a6b.webp",
+      "source": {
+        "title": "haruharu wonder Black Rice Hyaluronic Botanical 2GF Wonderful Ampoule 30ml",
+        "url": "https://kiokii.com/products/haruharu-wonder-black-rice-hyaluronic-botanical-2gf-wonderful-ampoule-30ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/haruharu-wonder-black-rice-hyaluronic-botanical-2gf-wonderful-ampoule-30mlharuharu-wonderkiokii-and-6869083.webp?v=1771618410"
+      }
+    },
+    {
+      "productId": "b6f659f3-51ba-4c8e-973d-088285ffb1ab",
+      "productName": "Millie Moon luxury diapers",
+      "file": "09fbf0cf9040286d7dffef6c9a9277a00e179888d5daa979dd2f5c0c27602b04.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          379,
+          2124,
+          527,
+          2255
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b756ac7a-dbca-4c96-b63e-a71ee7af7683",
+      "productName": "Jamieson vitamins",
+      "file": "04a5852137c5c2a1cac1b9fcd09daa56fa6d05ebd79463dcc70dff0126ac1eb4.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          197,
+          1537,
+          360,
+          1805
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "b76a3403-295f-4c9f-9f4d-280f5ad734b2",
+      "productName": "Ol' Roy dry dog food",
+      "file": "b3c91936d754ba8d150c92c9d56bde73ceae8b9fa799d16f28d0d8f413ba8666.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          423,
+          2391,
+          674,
+          2610
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "bbce0d9e-8f24-4e6a-8ed1-441605718797",
+      "productName": "Nissin Black Garlic Oil Tonkotsu Flavour",
+      "file": "0abdb05d028f494ed154d7c7cd9a704eeddd89c43fad7fa6662dbb35c34edd6c.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 4,
+        "cropPixels": [
+          1169,
+          406,
+          1304,
+          627
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "bc190531-1307-4fc8-9391-259282ad84c1",
+      "productName": "Sunlight liquid laundry detergent",
+      "file": "ca9a7395aad20f4e80f728dbcaeb97471ec43cb67c8cdb6f5ef9399d72185a07.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          560,
+          205,
+          737,
+          423
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "bc73e09c-74c7-427b-b2f8-7e73b40953d6",
+      "productName": "Pooboo Foldable Weight Bench",
+      "file": "cd6206483bee65a8f63e4598ed3defe7e510f1e76b204500825d0b9470c82b4b.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          651,
+          1598,
+          876,
+          1813
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "bdd98769-7495-4f4b-ade6-cdc7ee90a6d5",
+      "productName": "Ben's Original Bistro rice, selected varieties and sizes",
+      "file": "68aaffaa1d1b4aa2347c20e8ad69f4c3f71673c78b54c2653b5f29c1230ec90a.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          57,
+          1133,
+          358,
+          1471
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "be38e7a2-e58b-4251-b070-c0c741941c92",
+      "productName": "Ensure Plus Calories or Glucerna shakes",
+      "file": "a24cc0189bcbc088da54eace8b2c1eeab858aa6192764cb953426f3b4cac7c0c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          729,
+          942,
+          1035,
+          1190
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "bf018862-3da9-462c-a268-fe8f9cc5bec1",
+      "productName": "Purple passion fruit",
+      "file": "aa015ec7dd8a86336268f7591a59d5e29ebf8c9e62430e8c81b05d9c1b692c7c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          751,
+          207,
+          1037,
+          434
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c1c4e6e8-dba2-4596-82e0-8f9c838fd162",
+      "productName": "CJW Black Sesame Dressing",
+      "file": "2d583a540ea1fa5b8d288cbc3e48af9a89572e5da9515cf2c5cb87a3bbd2b9ab.webp",
+      "source": {
+        "title": "Black Sesame Dressing 청정원)참깨흑임자 드레싱 300G",
+        "url": "https://hannamsm.com/single-product.php?plu=8801052731889&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/grocery/8801052731889.jpg"
+      }
+    },
+    {
+      "productId": "c1d94c6b-ef92-492b-a630-0846bb4f889b",
+      "productName": "HNS Jangteo Gukbap (700 g)",
+      "file": "80d7cfb7265d58c00f88c9b7608ffcd11d65fd1345f51070a9d19f90b24c2071.webp",
+      "source": {
+        "title": "SPICY BEEF AND VEGGIE SOUP 한남 장터 국밥",
+        "url": "https://hannamsm.com/single-product.php?plu=211893&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/deli/211893.png"
+      }
+    },
+    {
+      "productId": "c21fa64a-a788-4e7e-b866-0ac520693c8a",
+      "productName": "BEEF SHORT PLATE FOR HOT POT",
+      "file": "5b0e3cc9cc99c42e68ee50f94edc0ce1ded322d34707b9ae0d6279606b7d3b47.webp",
+      "source": {
+        "title": "MARCHEK Beef Short Plate 우삼겹 -중량별 판매 (아래 게시된 가격은 평균 가격입니다***)",
+        "url": "https://marchekorea.com/shop/marchek-sukiyaki-beef-ribeye/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Copy-of-Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "c41e8710-2dd1-4b96-8c6b-9881e5f7dc78",
+      "productName": "Pringles Snack Stacks",
+      "file": "f913c243f5cedea9d738ceb10c6d84a40cb2e4d06a9772132bb55e1588638e17.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          568,
+          1390,
+          906,
+          1654
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c57ec77d-bad7-4aa6-b661-11f2b533f94e",
+      "productName": "Bestier high LED storage platform bed frame",
+      "file": "6e5a15e046ce33cda4fdde1322d2c0100fdecea2f90eadf6c8944ab8f9055c61.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          732,
+          1545,
+          1037,
+          1766
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c74edd64-0d4e-4977-ab8c-116d73383df1",
+      "productName": "Listerine PocketMist Cool Mint oral care mist",
+      "file": "61a2914389d21b7b810c37fc99c8342e6a55a6f87c626b99105aefdee178e087.webp",
+      "source": {
+        "document": "walmart",
+        "page": 12,
+        "cropPixels": [
+          106,
+          1873,
+          461,
+          2501
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c7ab6bcc-3f46-4932-a001-a0b2e123e09a",
+      "productName": "SRS Gyoza",
+      "file": "c57256a96f7d079983157e549e12ef64ef66d564d7d2ae52cc5c8ab0ad43edda.webp",
+      "source": {
+        "title": "SRS Kimchi Gyoza 수라상 김치교자 454G",
+        "url": "https://marchekorea.com/shop/srs-kimchi-gyoza-%ea%b9%80%ec%b9%98%ea%b5%90%ec%9e%90-454g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%88%98%EB%9D%BC%EC%83%81-%EA%B9%80%EC%B9%98%EA%B5%90%EC%9E%90.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "c8d06f8e-27d2-4623-8cfb-e5dc0e29c503",
+      "productName": "Thai Coco coconut milk or coconut cream",
+      "file": "38fe88d408d24f5c06cdc5a4cf9bd8903ae4bb722c1ad7dc4409a94e03b7c7ec.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          90,
+          2397,
+          218,
+          2615
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c9b3f354-7f8b-470e-bfc9-938b9f0787f0",
+      "productName": "Foong's Kitchen shrimp and pork wonton or Authentic Asia duck breasts",
+      "file": "22c1e9e565047fab36567db2c4ebaff1e279f8d7e11658bf44075c86f6df0d0c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          614,
+          2064,
+          833,
+          2285
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c9bd2410-78bb-410c-bb91-d9ae8c563410",
+      "productName": "Swanson skillet or P.F. Chang's entrées",
+      "file": "7c353c211aa41cb3cee165c42fef6d5fbe7acec9daede41c63c35af09f927471.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          789,
+          784,
+          857,
+          915
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "c9ea136f-76f1-4313-88f2-30992c9f4855",
+      "productName": "Peeled Garlic (5 lb)",
+      "file": "89e4c17592ea09fdd27bacbb54e001d905f782b03fc17f2fd6b737fa1f71de70.webp",
+      "source": {
+        "title": "PEELED GARLIC 5LB 깐마늘 5LB",
+        "url": "https://hannamsm.com/single-product.php?plu=77151&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/vegi/77151.jpg"
+      }
+    },
+    {
+      "productId": "cac6f46c-6295-4d56-9e3b-bdeb93a86573",
+      "productName": "Chapman's Super sandwich novelties or Premium frozen tubs",
+      "file": "3c796d61572128f8dd64a640cdcc48ec47b90b71e86dd864d4f522b61b38c002.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          759,
+          1158,
+          898,
+          1324
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "cae7140b-5961-4963-93cc-1eed1f6ffaaf",
+      "productName": "OGX shampoo, conditioner or treatments",
+      "file": "f77f0113431bb4dfe4071188b9b954c002cd1b52429eb933db4b216b4599fb61.webp",
+      "source": {
+        "document": "walmart",
+        "page": 13,
+        "cropPixels": [
+          169,
+          2233,
+          377,
+          2640
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "ccbf6478-c285-4c5d-9f80-aa5c635bbee1",
+      "productName": "Puck cheese triangles",
+      "file": "7a117cebc4f44bd21ec30efd46403717721862a5e8e91f66f6a53d5174cd86c9.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          71,
+          901,
+          360,
+          1174
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "ce3daa80-f9fe-4d21-89c2-2ce79c0d4a63",
+      "productName": "Mediheal Pads",
+      "file": "7b6af6b9cb339a0909aae8c93e149bdc96f12a77e910b1f8a45a6f70ca04e8a4.webp",
+      "source": {
+        "title": "MEDIHEAL Collagen Ampoule Pad (100pcs)",
+        "url": "https://kiokii.com/products/collagen-ampoule-pad",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/products/mediheal-collagen-ampoule-pad-100pcs-mediheal-kiokii-and-9954609.jpg?v=1776517155"
+      }
+    },
+    {
+      "productId": "d08d7ede-7b70-47c6-898b-b75fc5413efa",
+      "productName": "Evenflo Sonus convertible car seat",
+      "file": "cd9cd308199fb22c93d344205911c21cbc27a3e34f275384cb638ab7f9849c13.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          762,
+          2400,
+          898,
+          2574
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d2295a93-8428-4977-a743-2cb6cc60cc00",
+      "productName": "Armstrong cheese block or shreds",
+      "file": "47d5e614e76b6d5c64f153638f87de7db0d2d8d7ae5098d810616caa0d01d1f9.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          423,
+          595,
+          513,
+          693
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d23eae34-d6bc-422e-b9d3-620cd38947c9",
+      "productName": "SRS CABBAGE KIMCHI",
+      "file": "cf57344b5343e936e16e6c1f5d4c1dbd7145345ece65497f76523786b226d9cf.webp",
+      "source": {
+        "title": "SRS Whole Cabbage Kimchi Original 서울식 포기김치 5KG",
+        "url": "https://marchekorea.com/shop/srs-whole-cabbage-kimchi-original-%ec%98%a4%eb%a6%ac%ec%a7%80%eb%84%90-%ed%8f%ac%ea%b8%b0%ea%b9%80%ec%b9%98-5kg/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%84%9C%EC%9A%B8%EC%8B%9D.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d335e599-e343-4d64-a19e-c031fa3610b7",
+      "productName": "Beef Short Plate (Hot Pot)",
+      "file": "5b0e3cc9cc99c42e68ee50f94edc0ce1ded322d34707b9ae0d6279606b7d3b47.webp",
+      "source": {
+        "title": "MARCHEK Beef Short Plate 우삼겹 -중량별 판매 (아래 게시된 가격은 평균 가격입니다***)",
+        "url": "https://marchekorea.com/shop/marchek-sukiyaki-beef-ribeye/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Copy-of-Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d3422740-9d22-420f-9204-075e85afcef3",
+      "productName": "Huggies Pull-Ups superpack training pants",
+      "file": "50dcc165c07b1569b50a2fb35f397acb6383b85b4482259b9e04f24ca135fdba.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          546,
+          1832,
+          901,
+          2004
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d34bbc1d-0436-408b-977e-540582006412",
+      "productName": "Jolly Rancher Ropes or Twizzlers",
+      "file": "6552aa41ba925322722329f464a0d081291f8e8dc1e36906abf02ba56195aa07.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          57,
+          1417,
+          341,
+          1613
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d35840bc-5c56-41f9-9c81-d18ad583e333",
+      "productName": "SKYWORTH 40\" QLED Smart TV",
+      "file": "5436c125b4d57d4466ff67d690729a329090356f015da650fa06227878e789c1.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          661,
+          339,
+          1018,
+          571
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d4a319c8-ab0b-446b-8bab-14c7c796d524",
+      "productName": "W Tornado Potato",
+      "file": "e5b733fb0e7622cb151a96cf4643df893a6c1af2d42fd2625d022570a7d44208.webp",
+      "source": {
+        "title": "WANG Chili Tornado Potato 칠리 토네이도 감자 340g",
+        "url": "https://marchekorea.com/shop/wang-tornado-potato-%ed%86%a0%eb%84%a4%ec%9d%b4%eb%8f%84-%ea%b0%90%ec%9e%90-400g-5ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%ED%86%A0%EB%84%A4%EC%9D%B4%EB%8F%84-%EA%B0%90%EC%9E%90.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d527d77f-d65c-4095-b127-9df2ac576e01",
+      "productName": "SRS Gyoza",
+      "file": "c57256a96f7d079983157e549e12ef64ef66d564d7d2ae52cc5c8ab0ad43edda.webp",
+      "source": {
+        "title": "SRS Kimchi Gyoza 수라상 김치교자 454G",
+        "url": "https://marchekorea.com/shop/srs-kimchi-gyoza-%ea%b9%80%ec%b9%98%ea%b5%90%ec%9e%90-454g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%88%98%EB%9D%BC%EC%83%81-%EA%B9%80%EC%B9%98%EA%B5%90%EC%9E%90.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d57e83bb-ad2d-41bd-87f5-537ad402999d",
+      "productName": "Gugen Big Yogurt Drink",
+      "file": "3147125263e94b509c84e640e16617fe317fade771bcc5931887efe3af7344ff.webp",
+      "source": {
+        "title": "GUGEN Yogurt Soft Drink Original 700ML",
+        "url": "https://marchekorea.com/shop/gugen-yogurt-soft-drink-original-700ml/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Copy-of-Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-45-1.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d6c6d67b-90b1-461c-94b0-58934d81813e",
+      "productName": "IAM Cabbage Kimchi",
+      "file": "03f2f2fd38986a1e4c44481ee6895a8f72b6ed114d0ac98ce3b5e35df2c5bcd6.webp",
+      "source": {
+        "title": "I AM Kimchi Kimchi Entier 아이엠 포기김치 5kg",
+        "url": "https://marchekorea.com/shop/i-am-kimchi-kimchi-entier-%ec%95%84%ec%9d%b4%ec%97%a0-%ed%8f%ac%ea%b8%b0%ea%b9%80%ec%b9%98-5kg-2/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/10/%EA%B9%80%EC%B9%98.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "d7246d2d-96a7-477e-9dac-4e8b4a69dcb4",
+      "productName": "Pampers Easyup 4T5T Super Boy",
+      "file": "8a3cf52b89ac4c584644e507fc2aeff5aceaceb68c0aef71f1f77d33e4aaa8ab.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 5,
+        "cropPixels": [
+          318,
+          203,
+          552,
+          424
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "d9492879-9bf6-4606-909d-186c5200f2f6",
+      "productName": "ET Soon Jung Hydro Barrier Cream",
+      "file": "1d267d936c785833cc415104ef6d5f3754cc5ea28777b1fe400d430915039d3a.webp",
+      "source": {
+        "title": "Etude House Soon Jung Hydro Barrier Cream 75ml (Tube)",
+        "url": "https://kiokii.com/products/soon-jung-hydro-barrier-cream-75ml-tube",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/products/soon-jung-hydro-barrier-cream-75ml-tubeetude-housekiokii-and-322932.jpg?v=1771617179"
+      }
+    },
+    {
+      "productId": "d9cad5de-ea4e-4742-b71b-2e2a9de79376",
+      "productName": "Pretty Care Storage Containers / Storage Bins stackable",
+      "file": "95e2c751e2e246f959ff4070ef46fe523c32261f026c39eb0a6e2d17bdec1114.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          55,
+          195,
+          268,
+          410
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "da05e5c7-3bbe-4256-b8d1-3338d08d6152",
+      "productName": "WF Tteokbokki Original",
+      "file": "dc7afb0844bea5e7d4c3afb9a59be6417d59e613c26fe2ec8c78590e4614f9d6.webp",
+      "source": {
+        "title": "DDM)FROZEN YUPGI TTEOKBOKKI ORIGINAL MEAL KIT 동대문)엽기떡볶이 오리지널 520G",
+        "url": "https://hannamsm.com/single-product.php?plu=9421908176184&source=weekly&lang=EN",
+        "originalImageUrl": "https://hannamsm.com/cms-assets/img/item_image/grocery/9421908176184.png"
+      }
+    },
+    {
+      "productId": "db63e879-ab11-45fb-9193-fd074e2890ed",
+      "productName": "Mini Babybel cheese or The Laughing Cow spreadable cheese",
+      "file": "37ec40385136e966c388f9fae2493314d3c0c4011907a8b3bb5531f90553ac68.webp",
+      "source": {
+        "document": "walmart",
+        "page": 3,
+        "cropPixels": [
+          781,
+          1709,
+          991,
+          1897
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "dbacd06e-a6b5-41d5-9b33-5fb28948dc60",
+      "productName": "Depend incontinence products",
+      "file": "e1901503daf521c2d6ddd0e134705866b0caec177473129c67de726fccfb2333.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          530,
+          628,
+          680,
+          835
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "dbb4869b-c36f-4a20-8887-6e5c3ca2599c",
+      "productName": "CRW Mychew",
+      "file": "ec3b31554221087077ecf7ef38f2d9d1422dfbb3bbf87eb5ee78f61a2378a838.webp",
+      "source": {
+        "title": "CROWN MyChew Green Apple 마이쮸 사과맛 44G",
+        "url": "https://marchekorea.com/shop/crown-mychew-green-apple-%eb%a7%88%ec%9d%b4%ec%ae%b8-%ec%82%ac%ea%b3%bc%eb%a7%9b-44g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Copy-of-Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-05-16T192954.314.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "dc3c7346-70ba-4582-9082-c00f3d089026",
+      "productName": "Huggies superpack diapers",
+      "file": "03651b151e79d86d9747ad02ecc76290c18c3478d3cd0e8119142c4ac776f235.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          177,
+          1903,
+          355,
+          2091
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "dd3a6fdd-ee1d-4a5b-911b-41cea9e6f613",
+      "productName": "Acer Chromebook 315 15.6\" FHD",
+      "file": "7bda154ec8a9622d8656587f7f86c364f429ee4d9155275b7208afbdb3c863da.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          461,
+          732,
+          702,
+          917
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "deec5a62-6f41-413f-aae8-b7f6d8108d5d",
+      "productName": "Polident 3-minute or overnight denture cleansers",
+      "file": "c4385fc90448e409f3cbf41e9f43ae72662cf7c9a84adfe5fa9f1a892b5325c9.webp",
+      "source": {
+        "document": "walmart",
+        "page": 14,
+        "cropPixels": [
+          707,
+          2028,
+          893,
+          2320
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "df1c4878-b66d-42df-9bc2-9466120c6126",
+      "productName": "Orion ChocoPie / Marine Boy Seaweed Taste Snack",
+      "file": "a02df59eb354ad1bfde0d13bf33f7862d13416a99dd385da19b9846e35adc5fa.webp",
+      "source": {
+        "title": "ORION Chocopie 초코파이 실속형 1.17KG 30EA",
+        "url": "https://marchekorea.com/shop/orion-chocopie-%ec%b4%88%ec%bd%94%ed%8c%8c%ec%9d%b4-%ec%8b%a4%ec%86%8d%ed%98%95-1-17kg-30ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EC%B4%88%EC%BD%94%ED%8C%8C%EC%9D%B4-30.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "e0fb2063-8400-4116-a670-1d5480ad071a",
+      "productName": "Tide Pods laundry detergent or Downy in-wash scent booster beads",
+      "file": "309bd8f30481e408aca58896a9c39bc4edf7d0cc1b89d0f9030f1962255bda3c.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          863,
+          2277,
+          969,
+          2405
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e1bc6199-07a2-43ea-ade1-08241dd630d2",
+      "productName": "Aausda Laptop Win 11 Pro 15.6\"",
+      "file": "ee99d16197b0be9373a43c9337a98b97f504f86cf835ab62c780586b9538348d.webp",
+      "source": {
+        "document": "walmart",
+        "page": 6,
+        "cropPixels": [
+          824,
+          740,
+          1046,
+          928
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e24e1d65-5adf-4de5-b334-3b345d6f4efb",
+      "productName": "Aloha Organic Protein Bar",
+      "file": "2eeec22de45ccb99525ba09733d610200c6df76fb383ccf0fdbe7719faea4497.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          362,
+          2249,
+          559,
+          2453
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e2629d31-86a5-433f-a92e-e85ee0129ab6",
+      "productName": "Harim Ginseng Chicken Stew with Nurungji (800 g)",
+      "file": "4f4da8dc0ed1421ad9dd882b5799a6ec706223936a27880e0c50f10fa3f06dad.webp",
+      "source": {
+        "title": "Harim Nurungji Ginseng Chicken Stew 28 Oz (800g)",
+        "url": "https://www.hmart.com/nurungji-ginseng-chicken-stew-28-oz--800g-/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/179790/8801492393586.png?v=639125462347570000"
+      }
+    },
+    {
+      "productId": "e521baee-bcd8-4d2c-8f11-4ed1d726280e",
+      "productName": "IQF Black Tiger Shrimp H/L E/P 21/25",
+      "file": "4a8bc10743296af95ff12eab57977ec2010480b25878af86d94febefb7e895b0.webp",
+      "source": {
+        "document": "pricesmart",
+        "page": 2,
+        "cropPixels": [
+          560,
+          1273,
+          654,
+          1429
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e552adfe-f907-4c18-a80f-ff82cae51fe1",
+      "productName": "Dyson Official Outlet V8 Absolute Cordless vacuum",
+      "file": "d61e26e20078ee60a5d085f187aed8fe98c1c99cf8eae5b9191fcd5c3ddf802a.webp",
+      "source": {
+        "document": "walmart",
+        "page": 9,
+        "cropPixels": [
+          346,
+          832,
+          578,
+          1045
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e5beac66-d229-4996-93a0-1c3ed870245e",
+      "productName": "PMO Cold Noodle - 3 Kinds",
+      "file": "992a6cfffcbed0c44f27c2b2127696f045f1f4c1e6bc1917ebae7c44991b10f1.webp",
+      "source": {
+        "title": "Pulmuone Cold Noodles With Broth 34.9oz(990g)",
+        "url": "https://www.hmart.com/cold-noodles-with-broth-34-9oz-990g--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/162589/8801114305812_1.png?v=638448913134770000"
+      }
+    },
+    {
+      "productId": "e6331244-912f-4461-a1b1-9a94ad47b993",
+      "productName": "Orion Sun Chip / Potato Chip Assorted",
+      "file": "9fb0d11d087ecf793efa0bbc340740f29f4094c9f84166d980466f054497b577.webp",
+      "source": {
+        "title": "Orion 135g Sun Chips Hot & Spicy",
+        "url": "https://umamishop.ca/products/sun-chips-hot-spicy",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0274/5758/5194/files/product_489a8f35-2d5b-4b44-9130-03c7feecd270.jpg?v=1766349166"
+      }
+    },
+    {
+      "productId": "e6ebd818-25a3-415e-b4af-d4741a3ebe9a",
+      "productName": "5 Gum sugar-free gum",
+      "file": "4b49c164427e10b26f3f01388f441c1194c4461274bfbe7de2f1aafc4a2584ea.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          379,
+          505,
+          475,
+          682
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e74b7cd0-67ad-4510-81fb-cd376ffdb497",
+      "productName": "Betty Crocker fruit snacks or Mott's Fruitsations",
+      "file": "bb0e5b4a892cc7ceb550881477db871188a795654f1dd643c2cc38769787d555.webp",
+      "source": {
+        "document": "walmart",
+        "page": 15,
+        "cropPixels": [
+          243,
+          1556,
+          461,
+          1821
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "e7948c01-61a6-409c-9f86-a870aac629fa",
+      "productName": "WJ Morning Rice Drink / Purple Corn Silk Tea",
+      "file": "2383df86586b9145b9e5a1c1490fe7421437e927e781c9fc54a29ca86fc34b10.webp",
+      "source": {
+        "title": "Woongjin Purple Corn Silk Tea 500ml",
+        "url": "https://charm-market.com/products/woongjin-purple-corn-silk-tea-500ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/LW0008A_613406f5-d2c2-4f48-ba3f-e2e0cc327d0c.jpg?v=1751596004"
+      }
+    },
+    {
+      "productId": "ea016e07-bc69-49e7-8afd-3f7ea57ba3a7",
+      "productName": "Fleecy fabric softener or dryer sheets",
+      "file": "3f365e0d01a6de2e97d0dbaf77d9b55ed2ee542b4375356ffd2c495baeb6ac1f.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          55,
+          554,
+          202,
+          841
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "ea1f6ba3-4a2d-46e1-9e1e-e457617d40b8",
+      "productName": "Samyang Buldak Sauce Carbonara",
+      "file": "98d790bca1528624d7a2a212c0b4bc06efcbb924f5e4dd0cfb66da715fe9d791.webp",
+      "source": {
+        "title": "SAMYANG Buldak Carbonara Sauce 까르보 불닭소스 165ml",
+        "url": "https://marchekorea.com/shop/samyang-buldak-carbonara-sauce-%ea%b9%8c%eb%a5%b4%eb%b3%b4-%eb%b6%88%eb%8b%ad%ec%86%8c%ec%8a%a4-200g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EA%B9%8C%EB%A5%B4%EB%B3%B4-%EC%86%8C%EC%8A%A4.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "ea248443-9c64-40af-9e1a-955dcbee26a9",
+      "productName": "SEAPURI Scalp Hair Serum",
+      "file": "ebd5fad9d55f971bfc6f9933a4a9215de0f75c94d777909bb52e57bf7547349f.webp",
+      "source": {
+        "title": "SEAPURI Scalpy Hair Serum 20ml",
+        "url": "https://kiokii.com/products/seapuri-scalpy-hair-serum-20ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/seapuri-scalpy-hair-serum-20mlseapurikiokii-and-8815805.png?v=1754547732"
+      }
+    },
+    {
+      "productId": "ea6bd63b-27c1-40c3-b7ad-1d83cd5f6ef7",
+      "productName": "Nishiki Premium Quality Sushi (15 lb)",
+      "file": "579ba260d2a6a04e2f54be1e34fd1274932e850588c1c7556652ff992f5aab71.webp",
+      "source": {
+        "title": "Nishiki Premium Grade Rice 15lb(6.8kg)",
+        "url": "https://www.hmart.com/premium-grade-rice-15lb-6-8kg--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/164245/l-11152156880_1_1.jpg?v=638448920049270000"
+      }
+    },
+    {
+      "productId": "ec3114f6-fafa-467a-bd61-7a4e0c3f0695",
+      "productName": "GP Cooking Mix",
+      "file": "3f6af30d67a6d2907df3d055292ac09a3f15a0ee951d8efe750dbeb83479f150.webp",
+      "source": {
+        "title": "HAIO Gompyo Korean Pancake Mix 2.2lb(1kg)",
+        "url": "https://www.hmart.com/gompyo-korean-pancake-mix-2-2lb-1kg--1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/162655/880117625120_1_1.jpg?v=638448913402800000"
+      }
+    },
+    {
+      "productId": "ed356281-a742-4654-918d-bb42407bb16f",
+      "productName": "Medicube PDRN Pink Peptide Ampoule",
+      "file": "78fd8c90ca5e5ce63ab8c535d9fa4f4a06015354adeed5eb8f80a1a10e2e8cd3.webp",
+      "source": {
+        "title": "medicube PDRN Pink Peptide Serum 30ml",
+        "url": "https://kiokii.com/products/medicube-pdrn-pink-peptide-serum-30ml",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0686/5030/3808/files/medicube-pdrn-pink-peptide-serum-30ml-medicube-kiokii-and-3235357.png?v=1793925430"
+      }
+    },
+    {
+      "productId": "edd1fc13-fb7b-45af-91c9-622c849e21b7",
+      "productName": "Nongshim Tempura Udon Noodle Soup (6 x 75 g)",
+      "file": "bee0c82119eac1910bb28efd367e2740266dd36f4cb3180f301119b7047697e4.webp",
+      "source": {
+        "title": "Nongshim Tempura Udon Cup Noodle Cup 2.6oz(75g) 6 Cups",
+        "url": "https://www.hmart.com/tempura-udon-cup-noodle-cup-2-6oz-75g--6-cups-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/160661/10020026.png?v=638448905586970000"
+      }
+    },
+    {
+      "productId": "ee7aa14b-a745-4e2b-af35-66cd5abec7da",
+      "productName": "OGX ProGrowth hair treatments",
+      "file": "8b100ad57e73fb041c3edad98e72ca30b5a5fa4ffc953fedb0b0cf4b6170aa2a.webp",
+      "source": {
+        "document": "walmart",
+        "page": 13,
+        "cropPixels": [
+          68,
+          1420,
+          450,
+          2031
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "eeac20d9-d1dd-443d-b681-df2258a4e8e5",
+      "productName": "Old Spice or Secret Outlast deodorant",
+      "file": "c21bfd252cf0a97048898058cfec16b32ce3cab9dbd23bce7593874ea4e516de.webp",
+      "source": {
+        "document": "walmart",
+        "page": 8,
+        "cropPixels": [
+          440,
+          819,
+          655,
+          1051
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "eed836de-549e-45fc-af39-e7aab3f2301c",
+      "productName": "Dawn dish soap, selected varieties",
+      "file": "c1dd120a876804e4097301d21dc862ff945175a16394f750f1158a766ad0874a.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          79,
+          199,
+          218,
+          505
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "eef7cdb4-9f29-4f15-a3a3-c717422b8b42",
+      "productName": "Liberté Greek yogurt",
+      "file": "d87533975ba87d0d0309a962ed7f5948aaf111f215c8ee10c06731985ba2840e.webp",
+      "source": {
+        "document": "walmart",
+        "page": 4,
+        "cropPixels": [
+          571,
+          1092,
+          887,
+          1349
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "f10155e8-7771-4dda-b3ac-1d67f9585147",
+      "productName": "SRS Seasoned Seaweed Flakes",
+      "file": "22ca67811b4a1a07e85bdc04459983685320913de4051094774901683e8bebd6.webp",
+      "source": {
+        "title": "SRS Seasoned Seaweed Original 맛자반 돌김 60G",
+        "url": "https://marchekorea.com/shop/srs-seasoned-seaweed-original-60g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%A7%9B%EC%9E%90%EB%B0%98-%EB%8F%8C%EA%B9%80.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "f1f6f971-b8f0-48bf-a77a-f8cf64ab7cc5",
+      "productName": "GOMPYO Fried Calamari Snack",
+      "file": "3c1cb731a851c8800c9f5e16df7dcb440a69c042faeb28bb0c73ff8406120b1d.webp",
+      "source": {
+        "title": "GOMPYO Fried Calamari Snack Original 곰표 오징어튀김 오리지널맛 80g",
+        "url": "https://marchekorea.com/shop/gompyo-fried-calamari-snack-original-80g-%ea%b3%b0%ed%91%9c-%ec%98%a4%ec%a7%95%ec%96%b4%ed%8a%80%ea%b9%80-%ec%98%a4%eb%a6%ac%ec%a7%80%eb%84%90/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2026/04/%EC%98%A4%EC%A7%95%EC%96%B4%ED%8A%80%EA%B9%80-%EC%98%A4%EB%A6%AC%EC%A7%80%EB%84%90%EB%A7%9B.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "f2260961-d184-44b1-832b-9f667f2bec95",
+      "productName": "Lotte Chocolate Pie (336 g)",
+      "file": "23663f481fc7c81e0c253ddb81f47c1848774e2d0e3ac8c5eb08400d35fc012b.webp",
+      "source": {
+        "title": "Lotte Choco Pie Original 12oz(336g) 12 Pcs",
+        "url": "https://www.hmart.com/choco-pie-original-12oz-336g--12-pcs-1/p",
+        "originalImageUrl": "https://hmartus.vteximg.com.br/arquivos/ids/164388/l-8801062160709_1_1.jpg?v=638448920574930000"
+      }
+    },
+    {
+      "productId": "f29f17db-db12-4093-a4e6-ecc4ba984ec7",
+      "productName": "Mihyang Cooking Wine",
+      "file": "407a39d95c9d5a9cc612d9dd94e0ae3aae809bb87fb46767891f7aaeb535a064.webp",
+      "source": {
+        "title": "OTTOGI Mihyang Cooking Wine 오뚜기 미향 900ML",
+        "url": "https://marchekorea.com/shop/ottogi-mihyang-cooking-wine-%eb%af%b8%ed%96%a5-900ml/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%EB%AF%B8%ED%96%A5.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "f3636124-2022-4894-b32a-6e686591c00c",
+      "productName": "Great Value red, clear or colour cups",
+      "file": "16fc64045caf1bc36c6458b01307c23f6106314fedee5fba0a52c649a57f02e8.webp",
+      "source": {
+        "document": "walmart",
+        "page": 7,
+        "cropPixels": [
+          66,
+          1564,
+          336,
+          1794
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "f374e81c-3b7c-402b-a5e7-df9a78ba0ceb",
+      "productName": "Thai Gold Frozen White Shrimp H/O 20/30",
+      "file": "bbc3da8c7f260815207cf3b6518d3a5818161a32b962fdc970c80137f9026137.webp",
+      "source": {
+        "title": "Thai Gold 380g Head-On 20/30 White Shrimp",
+        "url": "https://umamishop.ca/products/head-on-20-30-white-shrimp",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0274/5758/5194/products/product_5ce9a200-b7c2-4a92-95a5-ec1dd33e9b23.jpg?v=1611294159"
+      }
+    },
+    {
+      "productId": "f3a68828-41f0-46a2-b463-9ff75c70cd1f",
+      "productName": "Claritin or Aerius",
+      "file": "46055e2242969695b28b1dab2f17ef3b60651cb5d9f6b0035c0a7bfa62883658.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          860,
+          2277,
+          1035,
+          2419
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "f44e58a3-fb1b-493a-bcc4-605545e8d8dc",
+      "productName": "SRS Gutted & Salted Croaker",
+      "file": "8ff9c99ad143f758a39d49647d8a9bfee0708d7b3f6f7202cb5c8108436224d7.webp",
+      "source": {
+        "title": "SRS Gulbi Gutted & Salted Croaker 손질한 굴비 610G 4EA",
+        "url": "https://marchekorea.com/shop/srs-gulbi-gutted-salted-croaker-%ec%86%90%ec%a7%88%ed%95%9c-%ea%b5%b4%eb%b9%84-610g-4ea/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/%ED%86%B5%ED%86%B5%EA%B5%B4%EB%B9%84.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "f4d9c873-5ac0-4f4c-87cb-0bd192077c2f",
+      "productName": "CRD BBQ Sauce 2 Flavours",
+      "file": "51960d3492d40530763f80483744926e2f936749aaf06f268c7908a20bf182e7.webp",
+      "source": {
+        "title": "Choripdong Pork Bulgogi Bbq Sauce 500g",
+        "url": "https://charm-market.com/products/choripdong-pork-bulgogi-bbq-sauce-500g",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/KC1306_bb4d2c41-0eeb-45d9-a442-abb608d744fd.jpg?v=1751593539"
+      }
+    },
+    {
+      "productId": "f52c9cb2-9870-4933-adf9-725b5bdd0bc1",
+      "productName": "One-touch upper arm blood pressure monitor",
+      "file": "d4895e3417040ce0638ecbac25d0754d6e3a488e02a442f7a459f2f227c56924.webp",
+      "source": {
+        "document": "walmart",
+        "page": 11,
+        "cropPixels": [
+          753,
+          213,
+          1054,
+          467
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "f90a6fb6-d6fe-49a4-9531-50c489bb03e8",
+      "productName": "Hsu Fu Chi assorted candies",
+      "file": "1d5dd685c2c84103819f9c52bbccd769053aa88cbab9245a91215687b3746049.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          740,
+          1223,
+          1062,
+          1436
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "f9a0dd48-be26-4e1d-9099-176f1fe4434b",
+      "productName": "HS Rice Cake Sliced / Stick",
+      "file": "503e3055174bd3e49d4ddfd48b54719654d5c421b8c40efdf7ff975be8ad4530.webp",
+      "source": {
+        "title": "Hansang Rice Cake Stick 1kg",
+        "url": "https://charm-market.com/products/hansang-rice-cake-stick-1kg",
+        "originalImageUrl": "https://cdn.shopify.com/s/files/1/0697/1739/3573/files/EH1107_b9238ac1-e28b-41dd-9844-d491319d7f6d.jpg?v=1751594976"
+      }
+    },
+    {
+      "productId": "fb73d9b7-dbba-4f3c-aefb-87915ad5efb5",
+      "productName": "Haesong Seaweed Snack",
+      "file": "16d6dfb3b414677e86533632f72b565a1f312ea3629493b761c85ebebd82c10f.webp",
+      "source": {
+        "document": "walmart",
+        "page": 5,
+        "cropPixels": [
+          396,
+          1218,
+          699,
+          1444
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "fc42b392-cdea-4be6-bcd7-9f0c5fd4dcf8",
+      "productName": "Your Fresh Market chocolate chip cookies",
+      "file": "8ddb9dfcc151d056f1f9c648b87cd19e6f08098226dfde0d1e35a387bd47bdda.webp",
+      "source": {
+        "document": "walmart",
+        "page": 2,
+        "cropPixels": [
+          565,
+          1395,
+          871,
+          1624
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    },
+    {
+      "productId": "fe00509d-2efe-425d-adb3-9a53b177ccc8",
+      "productName": "Sukina BuckWheat Noodle",
+      "file": "fd67672b13b7e772976ab45913851d8c48ac41f0bd2e874bb3c95c82c6b10cb5.webp",
+      "source": {
+        "title": "SUKINA Buckwheat Noodles Soba 300G",
+        "url": "https://marchekorea.com/shop/sukina-buckwheat-noodles-soba-300g/",
+        "originalImageUrl": "https://i0.wp.com/marchekorea.com/wp-content/uploads/2024/12/Black-And-White-Minimalist-Typography-Personal-Logo-500-x-500-px-2025-04-27T134247.210.png?fit=500%2C500&ssl=1"
+      }
+    },
+    {
+      "productId": "ff79011a-40a7-4669-94ef-703f3986f511",
+      "productName": "Ruffles chips, selected flavours",
+      "file": "f238b383ccc8ff92b27653fefdfdedec821b0cd647f5aca0b283980fb519ffa2.webp",
+      "source": {
+        "document": "walmart",
+        "page": 1,
+        "cropPixels": [
+          79,
+          1693,
+          240,
+          1922
+        ],
+        "coordinateOrigin": "top-left"
+      }
+    }
+  ]
+}

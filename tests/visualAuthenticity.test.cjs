@@ -178,7 +178,8 @@ test("home products load automatically from the parent scroll position", () => {
 
   assert.match(screen, /onScroll=\{handleAppScroll\}/);
   assert.match(screen, /isScrollNearEnd/);
-  assert.match(productList, /nextVisibleProductCount/);
+  assert.match(screen, /catalog\.loadMore\(\)/);
+  assert.match(productList, /onPress=\{onLoadMore\}/);
   assert.doesNotMatch(productList, /Show 6 more|Show less|homeShowMoreBtn/);
 });
 

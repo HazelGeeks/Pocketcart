@@ -15,13 +15,14 @@ type Props = {
   query: string;
   profileId: string | null;
   products: MarketProduct[];
+  findSuggestionNames: (term: string) => Promise<string[]>;
   favoriteStoreIds: string[];
   onClose: () => void;
   onSearch: (query: string) => void;
   onStore: (ids: string[], name: string) => void;
 };
 
-export function HomeSearchSheet({ query, profileId, products, favoriteStoreIds, onClose, onSearch, onStore }: Props) {
+export function HomeSearchSheet({ query, profileId, products, findSuggestionNames, favoriteStoreIds, onClose, onSearch, onStore }: Props) {
   const [draft, setDraft] = React.useState(query);
   const [recent, setRecent] = React.useState<string[]>([]);
   const [editing, setEditing] = React.useState(false);
@@ -32,6 +33,17 @@ export function HomeSearchSheet({ query, profileId, products, favoriteStoreIds, 
   const input = React.useRef<TextInput>(null);
   const matches = useShoppingProductSearch(draft);
   const term = cleanSearch(draft);
+  const [scopedNames, setScopedNames] = React.useState<{ term: string; names: string[] } | null>(null);
+  React.useEffect(() => {
+    if (!term) return;
+    let active = true;
+    const timer = setTimeout(() => {
+      void findSuggestionNames(term).then((names) => {
+        if (active) setScopedNames({ term, names });
+      }).catch(() => { /* Loaded product names still provide suggestions. */ });
+    }, 300);
+    return () => { active = false; clearTimeout(timer); };
+  }, [findSuggestionNames, term]);
   React.useEffect(() => {
     let active = true;
     void readRecentCatalogSearches(profileId).then((data) => { if (active) setRecent(data); })
@@ -53,7 +65,8 @@ export function HomeSearchSheet({ query, profileId, products, favoriteStoreIds, 
     }
     return [...groups.values()].sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name));
   }, [stores, favoriteStoreIds]);
-  const suggestions = searchSuggestions([...matches.products, ...products].map((p) => p.english_name ?? ""), term);
+  const suggestions = searchSuggestions([...matches.products.map((p) => p.english_name ?? ""),
+    ...(scopedNames?.term === term ? scopedNames.names : products.map((p) => p.english_name ?? ""))], term);
   const matchingStores = retailers.filter((retailer) => retailer.name.toLowerCase().includes(term.toLowerCase()));
   const submit = (value: string) => {
     const search = cleanSearch(value);

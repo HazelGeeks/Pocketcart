@@ -63,39 +63,44 @@ function fallbackSummaries(): Map<string, ProductPriceSummary> {
   );
 }
 
+export function productPriceSummary(row: PriceSummaryRpcRow): ProductPriceSummary | undefined {
+  const currentPrice = parseNumber(row.current_price);
+  const previousPrice = parseNumber(row.previous_price);
+  if (currentPrice === null) return undefined;
+  const delta = toPriceDelta(currentPrice, previousPrice);
+  const currentLabel = buildSessionLabel(row.current_session_start);
+  const previousLabel = row.previous_session_start
+    ? buildSessionLabel(row.previous_session_start)
+    : null;
+  const comparison = formatComparisonLabel(currentLabel, previousLabel);
+  const bestStoreName = storeDisplayName({
+    brand: row.best_store_brand,
+    name: row.best_store_name,
+    area: row.best_store_area,
+  });
+  return {
+    product_id: row.product_id,
+    current_price: currentPrice,
+    previous_price: previousPrice,
+    price_delta: delta.priceDelta,
+    price_delta_percent: delta.percentDelta,
+    price_compare_label: comparison.includes("vs")
+      ? `${comparison} (Current lowest: ${bestStoreName})`
+      : comparison,
+    price_compare_current_batch: currentLabel,
+    price_compare_previous_batch: previousLabel,
+    best_store_id: row.best_store_id,
+    best_store_name: bestStoreName,
+    best_store_area: row.best_store_area,
+    best_store_price: currentPrice,
+  };
+}
+
 function summariesFromRpc(rows: PriceSummaryRpcRow[]) {
   const summaries = new Map<string, ProductPriceSummary>();
   for (const row of rows) {
-    const currentPrice = parseNumber(row.current_price);
-    const previousPrice = parseNumber(row.previous_price);
-    if (currentPrice === null) continue;
-    const delta = toPriceDelta(currentPrice, previousPrice);
-    const currentLabel = buildSessionLabel(row.current_session_start);
-    const previousLabel = row.previous_session_start
-      ? buildSessionLabel(row.previous_session_start)
-      : null;
-    const comparison = formatComparisonLabel(currentLabel, previousLabel);
-    const bestStoreName = storeDisplayName({
-      brand: row.best_store_brand,
-      name: row.best_store_name,
-      area: row.best_store_area,
-    });
-    summaries.set(row.product_id, {
-      product_id: row.product_id,
-      current_price: currentPrice,
-      previous_price: previousPrice,
-      price_delta: delta.priceDelta,
-      price_delta_percent: delta.percentDelta,
-      price_compare_label: comparison.includes("vs")
-        ? `${comparison} (Current lowest: ${bestStoreName})`
-        : comparison,
-      price_compare_current_batch: currentLabel,
-      price_compare_previous_batch: previousLabel,
-      best_store_id: row.best_store_id,
-      best_store_name: bestStoreName,
-      best_store_area: row.best_store_area,
-      best_store_price: currentPrice,
-    });
+    const summary = productPriceSummary(row);
+    if (summary) summaries.set(row.product_id, summary);
   }
   return summaries;
 }

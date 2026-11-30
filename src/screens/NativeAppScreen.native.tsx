@@ -48,7 +48,6 @@ function NativeAppContent() {
   const insets = useSafeAreaInsets();
   const shell = useNativeShellState();
   const onboarding = useNativeOnboarding();
-  const [homeLoadMoreSignal, setHomeLoadMoreSignal] = React.useState(0);
   const homeWasNearEndRef = React.useRef(false);
   const alerts = useNativeSaleAlerts({
     activeTab: shell.activeTab,
@@ -157,15 +156,15 @@ function NativeAppContent() {
         viewportHeight: layoutMeasurement.height,
       });
       if (nearEnd && !homeWasNearEndRef.current) {
-        setHomeLoadMoreSignal((signal) => signal + 1);
+        if (catalog.hasMore) catalog.loadMore();
       }
       homeWasNearEndRef.current = nearEnd;
     },
-    [recordOffset, bottomBar.handleScroll, catalog.route, shell.activeTab],
+    [recordOffset, bottomBar.handleScroll, catalog.route, catalog.hasMore, catalog.loadMore, shell.activeTab],
   );
   // biome-ignore lint/correctness/useExhaustiveDependencies: filters reset pagination
   React.useEffect(() => {
-    homeWasNearEndRef.current = false; setHomeLoadMoreSignal(0);
+    homeWasNearEndRef.current = false;
   }, [
     catalog.category, catalog.onSaleOnly, catalog.query, catalog.sortMode, catalog.storeFilterName,
   ]);
@@ -240,7 +239,6 @@ function NativeAppContent() {
               onOpenMap={() => navigation.openMap()}
               onOpenStoreOnMap={navigation.openMap}
               shopping={shopping}
-              loadMoreSignal={homeLoadMoreSignal}
             />
           ) : null}
           <NativeListTabs horizontalPad={pad} onOpenProduct={openAlertProduct} onOpenFlyerStore={openFlyerStore}
