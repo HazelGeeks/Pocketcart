@@ -105,10 +105,12 @@ The repository includes these release and verification workflows:
   credentials before starting a signed cloud build. It sets the iOS build number
   in the runner checkout using the committed number and the recent Apple uploads.
   It verifies the finished artifact's project, commit, bundle ID, version and
-  build number, then passes its UUID directly to the submission job. Use
-  **Re-run failed jobs** to retry an upload or Apple availability check with
-  the same artifact. Select **Check release readiness without building or
-  submitting** to exercise the CI gate and preflight alone.
+  build number, then submits that UUID from the same GitHub runner. Node setup and
+  `npm ci` run once in the release job. EAS hosts the signed artifact and records
+  the workflow run ID and planned build number with it. Choose **Re-run failed
+  jobs** to resume that run's build and retry the upload or availability check.
+  A new dispatch starts a separate release. Select **Check release readiness
+  without building or submitting** to exercise the CI gate and preflight alone.
 - `EAS Native Build`: manually starts iOS, Android, or all-platform EAS builds.
   It runs `npm run release:native:check` and `npm run audit:ci` first and waits for native artifact
   completion. Production builds fail before starting if required EAS production
