@@ -1,0 +1,121 @@
+-- Verified product photos from the PriceSmart flyer, catalog and individual product pages.
+-- Image provenance and files: supabase/product-image-backfills/20261130050000/
+with reviewed_images (
+  id, expected_english_name, expected_korean_name, expected_unit, expected_brand,
+  expected_category, filename
+) as (
+  values
+    ('055a4cd1-d5bd-4c3e-b6ce-be20b5e845fc', 'Savoury Choice Traditional Chinese Style Pork Sausage (250 g)', '', '250g', null, 'Meat',
+     '051b20f78ec5215f2bbd58aab7a1503f5d22417ad5677d64bbef82efa9e395ea.webp'),
+    ('0def1e9d-5f65-4a38-818f-dacd970f85b2', 'Zespri Gold Kiwi (Export for Japan) (1.8 lb)', '', '1.8 lb', null, 'Produce',
+     '160dd8c624d69350064783c449ca2067fa409d11ad09bf4950003d645f6c5bbe.webp'),
+    ('1ad6bec8-fcc0-4584-8c21-40ff8fa3b8df', 'Prima Taste Hokkien Noodle Singapore Style (420 g)', '', '420 g', null, 'Noodles',
+     '99014211bfe31afb64218c0ef4ad208de9d095952c83ee81dfae0aa3d358142a.webp'),
+    ('1b5f8d27-c105-4238-9e41-72b7ca1d28a9', 'Fresh Pork Conical Muscle RWA', '', 'lb', null, 'Meat',
+     '4b2b2e8a2748fe64d0781dd0240baa58a543c222d5d47b6ab9422f25a9d7e2d7.webp'),
+    ('1fe4a0ea-290b-477a-88b6-0289f6f5b5f4', 'Live Steelhead (Farmed)', '', 'lb', null, 'Seafood',
+     'ceba402d7167a8af0267b48b837a275ce2a9c5ddf35978cf24769f8bff6f9d3c.webp'),
+    ('21b76506-a956-4447-80bb-40ec26acf969', 'White / Brown Beech Mushroom (150 g)', '', '150g', null, 'Produce',
+     '110966aee7c38883518ed7e69f691fc48724ec2c201b77055c5680defe64e9dd.webp'),
+    ('239d2894-1868-427a-b354-4a1bf0ffbbb7', 'Edo Seasoned Seaweed (48 g)', '', '48 g', null, 'Snacks',
+     'e361d7d2824b3954a5031bae6d532427f4f1199a5622ab43f5a9edf6e8c43bbe.webp'),
+    ('26d5ac69-291a-40ee-9eb0-aae44df4d7df', 'Superior Fried Tofu', '슈페리어 튀긴 두부 360g', 'EA', null, 'Grocery',
+     '571112275c5fcb888770fac25ef1b1cc9cf431321a6732dd43eb4949cbcb4031.webp'),
+    ('2ef78d67-6453-4f41-9c8a-d7800bd3b55f', 'Mediheal Pads (100 pc)', '', '100 pc', null, 'Grocery',
+     '1418c80f832ce1e6fa6f63c5c70f078ebba0edc8baa79ac81043109e7626acb1.webp'),
+    ('30cbd326-c295-4cb5-8552-b6c492d4e09b', 'Beef Tendon', '', 'lb', null, 'Meat',
+     'ba9e9b6878e1e6bfc4304864af64d283874d8f9e437915caf41b9e9a70e21743.webp'),
+    ('31a511b7-afb4-4f00-8d1f-3fedbb0e93ad', 'Croaker Frozen Yellow 200/300', '', 'each', null, 'Seafood',
+     '923bace5897a1fa83908f44554db97ad41ea4950931fb469cbe5e7fb1cb13238.webp'),
+    ('38f8f4c1-d4bb-4691-9a28-f01305bd3ae7', 'Sweet Golden Pomelo', '', 'each', null, 'Produce',
+     'af3bc286582173a6603dbb3b5b426a0e4d9b0dcc665612b62c6882a60bd4568b.webp'),
+    ('3b05227d-5a0d-4ffb-a412-b64b97362042', 'Ocean Ria Fried Fish Cake', '오션 리아 어묵 튀김', 'lb', null, 'Seafood',
+     '44b81e2153a211458d178ecd61467d93f67515d71638b81c00ba862e96beaf7d.webp'),
+    ('40f03aa7-3f12-4af1-99f4-9177ea2463ba', 'OOTD Face Creams', '오오티디 페이스 크림 50mL', 'EA', null, 'Personal Care',
+     '88dbc7d63fb1895701b0e1ece91571b1bc52d061c109dedbe61f5eff06001a0b.webp'),
+    ('537b6a53-eb6a-4779-ae33-8d52cc99944d', 'Marshmallow Sweet Potato', '', 'lb', null, 'Produce',
+     '8e2539e4899bf357560cfbb638407d34f0ecb5d69c2577e313883ba996e92898.webp'),
+    ('577cc411-0097-40a6-a530-25369160fb86', 'Kadoya Sesame Oil (327 ml)', '', '327 ml', null, 'Sauces & Condiments',
+     '6085d7eb70f86851986e1f3a4025d564f1cc471c5eff36c7da9de551bbebe59d.webp'),
+    ('589bdf57-1c0e-46b3-9d07-8b5181bb7b01', 'Korean Shingo (3pc)', '', '3pc', null, 'Produce',
+     'de954129e534405e094fb212035bf231414a079ddb24000de385c232487d8baf.webp'),
+    ('58d7eacc-0a77-4b51-b362-1dec4f70e20b', 'Fresh Pacific Oyster Meat (1 lb)', '', '1 lb', null, 'Seafood',
+     '7ee6ac878aec8fbe1c3316f6d8593af51d6ccbec0097e23fa2b844e5bb730b9a.webp'),
+    ('64d4e302-c043-4f4e-8ea4-c9465e67a57f', 'Moist Diane Perfect Shine Treatment (450 ml)', '', '450 mL', null, 'Grocery',
+     '9d1056412326c5059fce017af857d6704eb6e3ef35a4d2df26c2414829d6f8d1.webp'),
+    ('6fd887f2-6685-4695-bea5-e2b49678b2e9', 'IQF Black Tiger Shrimp H/L E/P (8/12, (400 g)', '', '400g', null, 'Seafood',
+     'aabdb4eed91fbcacf45870b818f983ec82281310e25993a5946c93218be175eb.webp'),
+    ('8011e16e-05e5-4641-9745-0aa732888ec7', 'Fresh Ground Pork Lean RWA (500 g)', '', '500g', null, 'Meat',
+     'd71c49a29886ff8b32734e68bb92d8945ce8850d5b62acc8406f97385ec6dc22.webp'),
+    ('81802861-8d87-4e1c-82c5-fedb7d5c7d20', 'Blue Jay Navel Oranges', '', 'lb', null, 'Produce',
+     'a37e05c554f0cff209a8b1fc088276805fb64bdfbe8ef43e5d3f7fc64a28b635.webp'),
+    ('82de5f5b-2a6d-4d01-9a61-7da911c6dacb', 'Sunrise Flavoured Dried Tofu (280 g)', '', '280 g', null, 'Prepared Foods',
+     '082e8a51464718b8ac5bfc91b1670d3e48d21afc921655f227b394e39d647eed.webp'),
+    ('8bf8df04-f89d-4a04-bae6-646124a4ba8d', 'Smart Choice Frozen Rabbitfish 500/700', '得寶急凍𩸽子魚(混裝)', 'lb', null, 'Seafood',
+     '960bea39ede8f5eaa75e5b69ef39663668f7c173234895c237a76e3c024ca7ae.webp'),
+    ('91d2081b-fdd7-4052-89b6-5ac2a07fe7c3', 'Melona Non-Dairy Dessert Bar Pistachio (8 x 70 ml)', '', '8 x 70 mL', null, 'Frozen Food',
+     '60fe0f78a5c8d19d55c72e80ad4f03ae50b363b7ff81dcbf83df47b3c7d62372.webp'),
+    ('92bfc030-8eb1-4631-baa5-58f878f4ea87', 'Oatly The Original Oat Drink', '오틀리 오리지널 오트 드링크', '946ml', null, 'Beverages',
+     '672a9b16cca1f6a9e0d8fe1ec0d2c93402cf644f41f1f652018ed2601063335e.webp'),
+    ('934d6627-1a9d-4f5e-ba1e-8c155b73aee0', 'Savoury Choice Pork Belly Skinless (350 g)', '', '350g', null, 'Meat',
+     '2a3137267d3dde12cce679f8df204b44d2fdc1f0627ff293d4f8975363cfa630.webp'),
+    ('9903cf96-cdda-40b8-a208-112dfd076a4f', 'Snake River Farm Wagyu Beef Patties', '', 'each', null, 'Meat',
+     '55bd8cdfae2aefef8d28cc0cbd8839653197479c4c2c16d2bde26114045696ce.webp'),
+    ('a9389aeb-27dd-411e-89ca-73d7e733b24b', 'CP Pork Potstickers (454 g)', '', '454g', null, 'Frozen Food',
+     '0676a60d7a26ce357880d5a952eb4fbb803d084bbc1a2d6a2535d3f6632a73f0.webp'),
+    ('aff031da-0260-4c28-bbb4-1cfa55163ba9', 'Watson Cereal Cracker Hot Spicy (210 g)', '', '210 g', null, 'Snacks',
+     '9249930dcec2c56ccdbf7a148555a49a13e8aaab2f543430ba6bbe53f3f5e1bc.webp'),
+    ('be84a130-b88f-4340-927e-ab5ad803e7a5', 'Master Kong Braised Beef Flavour Soup Noodle (530 g)', '', '530 g', null, 'Noodles',
+     '7c1241c4df90a1a5784fbcb5054c9950d274cc92c4df37ed84ef130c8b0451ff.webp'),
+    ('c255b20e-3585-46d1-af36-ce9696475d0e', 'Purex Double Roll Toilet Paper (12 pk)', '', '12 pk', null, 'Grocery',
+     '215304e81b165c56b601dae2e41677cb1a4f5cdcc0fa2353b03b4379c490eb26.webp'),
+    ('c6d0758c-ff34-4ec2-931f-848d837d7302', 'Benylin All in One Night (270 ml)', '', '270 mL', null, 'Grocery',
+     '0ae98dd44c2cac953ff079db0ea7359d45bef3edc251123e793c09030c7e83b2.webp'),
+    ('c90dfeee-a275-4e4a-9ecf-77904108699d', 'Premium Red Brazilian Red Papaya', '', 'lb', null, 'Produce',
+     'c40051ad6c00a4d3181e2c798509e57e6850b89c5a9e3a0d0fc4d85d4bc50abf.webp'),
+    ('caa987bf-41ff-4d80-88f7-dee59f7e2b37', 'Want-Want Senbei Rice Crackers (150 g)', '', '150 g', null, 'Snacks',
+     '17a10b9a9cdd99696baf81f0a3ae0923e467f3f041c6b16bdbfb91c00eb15580.webp'),
+    ('cf319c45-94e4-4069-bca8-9eec7f38e377', 'Frozen Yellow Eel Chunk (400 g)', '', '400g', null, 'Seafood',
+     '41d280c4a281349e6ebd814f26599dbaf9a04cb921f6514764a25e9bad8a7ce1.webp'),
+    ('cffa93c4-b559-404d-b430-189d7d290707', 'Gai Lan Mue', '', 'lb', null, 'Produce',
+     '59be536b438e155285c8e39ebc24ae906763b5658088b50749b68d4979bd78a0.webp'),
+    ('d0f9da26-0281-42ab-8661-f01ffcbffd22', 'CP Pork Potstickers', '豬肉鍋貼 454g', 'ea', null, 'Frozen Food',
+     '0676a60d7a26ce357880d5a952eb4fbb803d084bbc1a2d6a2535d3f6632a73f0.webp'),
+    ('dc487530-551a-4835-9e1c-e7771c51de24', 'Gia Jasmine Rice (40 lb)', '', '40 lb', null, 'Rice & Grains',
+     '5a0486a352a895dd001d6f0c08aa5e766189e4efc3c8a991c2353d93d964a933.webp'),
+    ('de357767-5745-47eb-9d63-8e418409b206', 'Yu Lu Fragrant Pear (3pc)', '', '3pc', null, 'Produce',
+     'd141a7ea1a71bc71c4a58c0b6c5b27d9c9002605fc1cd66309559b62517034c4.webp'),
+    ('e53d6eda-254c-4c53-8f32-9588c74bf745', 'Kangaroo Long Grain Rice (8 kg)', '', '8 kg', null, 'Rice & Grains',
+     '729ae3c52f70f1d466dfab952cca7ba435d2ae0ef0f005d9c6d69c173ae38af3.webp'),
+    ('e6503f6c-33a7-4efe-a9ac-c5a920e1db99', 'TaiwanWay Taiwanese Pork Sausage - Original', '타이완웨이 대만식 돼지고기 소시지 오리지널', '375 g; first 2 $7.29 with My Offers', null, 'Meat',
+     'cfc6d37f675c25957bed1a00d974c87c54ebfd65d83427904d9a3d01cab6e74b.webp'),
+    ('e727df5e-c774-4deb-ae68-6e71170a82ac', 'OOTD Peptide Skin Barrier Cream (50 ml)', '', '50 mL', null, 'Grocery',
+     '129ff9d73e03044548d222a48e2a0bcf5c8b8f54e6e7e7eb767a19ae09b90887.webp'),
+    ('e740cbe0-f6b7-4963-9229-11d9ea49f8e0', 'Thai Gold Frozen Raw Shrimp Meat 51/60 (380 g)', '', '380g', null, 'Seafood',
+     '2e14f741a595f98b1abc8d3ca8c4de14ddd7aac9a0f5d976017dbc24f459f8ad.webp'),
+    ('e7446303-9252-4dc7-b9cb-5b3d73cf5a79', 'Savoury Choice Frozen Shabu Beef Inside Blade Boneless Slice (210 g)', '', '210g', null, 'Meat',
+     'ddfbbd2cdeeedeb365668527bba1d2d1b68bd93ec13139f13d4a1b68e0314543.webp'),
+    ('ee0fe35a-d016-4b8c-a2f8-63976b0befd7', 'Jongga Sliced Napa Cabbage Kimchi (80 g)', '', '80 g', null, 'Prepared Foods',
+     'cbfa3356f0d4bcab967c1f7b8c12c17c90023d5e8f623101c2462cb6cdcd604a.webp'),
+    ('efea0a1a-59d5-4291-b8e8-fc53441d13b8', 'Korean Shine Muscat Grapes (450 g)', '', '450g', null, 'Produce',
+     '950560628c27c179dc0608f3d94f98873f01578c4d2c29350a9cc68b8621f6fa.webp'),
+    ('f69fd39e-de3d-46af-8982-57b5b287596d', 'OOTD Ceramide Glow Moisture Cream (50 ml)', '', '50 mL', null, 'Grocery',
+     '28a0078ceb3ee47fae1b15c939c3cfb44c3b17980922464c8766f2869bc17e6b.webp'),
+    ('fbda13ff-4ea7-4ce2-82af-7a2ac5c1b329', 'Mixed Mushroom (300 g)', '', '300g', null, 'Produce',
+     'c0d967e8404d1a2f3f87cc4148df170da1100a6923746f62d2b1f17889ef77b2.webp')
+)
+update public.products as product
+set thumbnail_url = 'https://jmxbvqrvxshlybeomagw.supabase.co/storage/v1/object/public/product-images/verified-sale/20261130050000/' || reviewed.filename
+from reviewed_images as reviewed
+where product.id = reviewed.id::uuid
+  and nullif(btrim(product.thumbnail_url), '') is null
+  and product.english_name is not distinct from reviewed.expected_english_name
+  and product.korean_name is not distinct from reviewed.expected_korean_name
+  and product.unit is not distinct from reviewed.expected_unit
+  and product.brand is not distinct from reviewed.expected_brand
+  and product.category is not distinct from reviewed.expected_category
+  and exists (
+    select 1 from storage.objects as image
+    where image.bucket_id = 'product-images'
+      and image.name = 'verified-sale/20261130050000/' || reviewed.filename
+  );
