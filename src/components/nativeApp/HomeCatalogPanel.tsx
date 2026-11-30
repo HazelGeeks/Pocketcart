@@ -1,5 +1,5 @@
 import type { CatalogStoreFilter } from "../../services/catalogStoreFilters";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct } from "../../services/marketData";
 import { HomeCatalogControls } from "./HomeCatalogControls";
@@ -21,11 +21,14 @@ type Props = {
   actionMessage: string | null;
   loading: boolean;
   products: MarketProduct[];
+  findSuggestionNames: (term: string) => Promise<string[]>;
   favoriteStoreIds: string[];
   sortMode: HomeSortMode;
   onSaleOnly: boolean;
   shoppingProductIds: Set<string>;
-  loadMoreSignal: number;
+  total: number;
+  hasMore: boolean;
+  onLoadMore: () => void;
   storeFilterName: string | null;
   onClearStoreFilter: () => void;
   onChangeQuery: (value: string) => void;
@@ -37,7 +40,6 @@ type Props = {
 };
 
 export function HomeCatalogPanel(props: Props) {
-  const resetKey = `${props.category}|${props.query}|${props.sortMode}|${props.onSaleOnly}|${props.storeFilterIds?.join(",") ?? ""}`;
   return (
     <View style={st.sectionStack}>
       <HomePhotoBanner />
@@ -49,6 +51,7 @@ export function HomeCatalogPanel(props: Props) {
         storeFilterReady={props.storeFilterReady}
         onApplyStoreFilter={props.onApplyStoreFilter}
         products={props.products}
+        findSuggestionNames={props.findSuggestionNames}
         favoriteStoreIds={props.favoriteStoreIds}
         onSelectRetailer={props.onSelectRetailer}
         query={props.query}
@@ -66,6 +69,7 @@ export function HomeCatalogPanel(props: Props) {
       {props.message ? (
         <View style={st.rowCard}>
           <Text style={st.itemMeta}>{props.message}</Text>
+          <Pressable accessibilityRole="button" onPress={props.onLoadMore}><Text style={st.inlinePillText}>Try again</Text></Pressable>
         </View>
       ) : null}
       {props.actionMessage ? (
@@ -77,7 +81,7 @@ export function HomeCatalogPanel(props: Props) {
         <View style={st.rowCard}>
           <Text style={st.itemMeta}>Loading products...</Text>
         </View>
-      ) : props.products.length === 0 ? (
+      ) : props.products.length === 0 && props.message ? null : props.products.length === 0 ? (
         <View style={st.rowCard}>
           <Text style={st.itemMeta}>
             {props.storeFilterName && props.onSaleOnly
@@ -92,9 +96,10 @@ export function HomeCatalogPanel(props: Props) {
           products={props.products}
           favoriteStoreIds={props.favoriteStoreIds}
           shoppingProductIds={props.shoppingProductIds}
-          sortMode={props.sortMode}
-          resetKey={resetKey}
-          loadMoreSignal={props.loadMoreSignal}
+          total={props.total}
+          hasMore={props.hasMore}
+          loading={props.loading}
+          onLoadMore={props.onLoadMore}
           onSelectProduct={props.onSelectProduct}
           onAddToShoppingList={props.onAddToShoppingList}
         />

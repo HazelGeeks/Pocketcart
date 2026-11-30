@@ -15,7 +15,6 @@ type Props = {
   onAddShoppingProductFromHome: (productId: string) => void;
   onOpenStoreOnMap: (storeId: string, storeName?: string) => void;
   shopping: ReturnType<typeof useNativeShoppingPlan>;
-  loadMoreSignal: number;
 };
 
 export function NativeHomeTab({
@@ -29,7 +28,6 @@ export function NativeHomeTab({
   onAddShoppingProductFromHome,
   onOpenStoreOnMap,
   shopping,
-  loadMoreSignal,
 }: Props) {
   if (catalog.route === "catalog") {
     return (
@@ -51,9 +49,12 @@ export function NativeHomeTab({
         actionMessage={catalog.actionMessage}
         loading={catalog.loading}
         products={catalog.filteredProducts}
+        findSuggestionNames={catalog.findSuggestionNames}
         favoriteStoreIds={favoriteStoreIds}
         shoppingProductIds={shopping.productIds}
-        loadMoreSignal={loadMoreSignal}
+        total={catalog.total}
+        hasMore={catalog.hasMore}
+        onLoadMore={catalog.loadMore}
         sortMode={catalog.sortMode}
         onSaleOnly={catalog.onSaleOnly}
         storeFilterName={catalog.storeFilterName}

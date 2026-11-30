@@ -2,6 +2,7 @@ import { collectPagedRows } from "../../utils/paginatedQuery";
 import { canonicalProductCategory, productCategoryQueryValues } from "../../utils/productCategory";
 import { hasSupabaseEnv, supabase } from "../supabaseClient";
 import { FALLBACK_PRODUCTS } from "./fallbacks";
+import type { ProductPriceSummary } from "./priceSummaries";
 import { listProductPriceSummaries } from "./prices";
 import { matchesProductFilter } from "./shared";
 import type { MarketProduct, ProductRow, ServiceResult } from "./types";
@@ -27,7 +28,7 @@ const productResultCache = new Map<
 const productRequestCache = new Map<string, Promise<ServiceResult<MarketProduct[]>>>();
 let categoryResultCache: { expiresAt: number; result: ServiceResult<string[]> } | null = null;
 
-function normalizeProductSearch(value?: string): string {
+export function normalizeProductSearch(value?: string): string {
   return (value ?? "")
     .trim()
     .replace(/[^\p{L}\p{N}\s.-]/gu, " ")
@@ -89,6 +90,37 @@ function inferUnitFromName(name: string): string | null {
   }
 
   return null;
+}
+
+export function marketProductWithPrices(
+  row: ProductRow,
+  summary?: ProductPriceSummary,
+  preferredSummary?: ProductPriceSummary,
+): MarketProduct {
+  const base = normalizeProductRow(row);
+  return {
+    ...base,
+    current_price: summary?.current_price ?? null,
+    previous_price: summary?.previous_price ?? null,
+    price_delta: summary?.price_delta ?? null,
+    price_delta_percent: summary?.price_delta_percent ?? null,
+    price_compare_label: summary?.price_compare_label ?? "First tracked sale price",
+    price_compare_current_batch: summary?.price_compare_current_batch ?? null,
+    price_compare_previous_batch: summary?.price_compare_previous_batch ?? null,
+    best_store_id: summary?.best_store_id ?? null,
+    best_store_name: summary?.best_store_name ?? null,
+    best_store_area: summary?.best_store_area ?? null,
+    best_store_price: summary?.best_store_price ?? null,
+    preferred_store_id: preferredSummary?.best_store_id ?? null,
+    preferred_store_name: preferredSummary?.best_store_name ?? null,
+    preferred_store_area: preferredSummary?.best_store_area ?? null,
+    preferred_store_price: preferredSummary?.best_store_price ?? null,
+    preferred_previous_price: preferredSummary?.previous_price ?? null,
+    preferred_price_delta: preferredSummary?.price_delta ?? null,
+    preferred_price_delta_percent: preferredSummary?.price_delta_percent ?? null,
+    preferred_price_compare_current_batch:
+      preferredSummary?.price_compare_current_batch ?? null,
+  };
 }
 
 async function loadProducts(params?: ProductListParams): Promise<ServiceResult<MarketProduct[]>> {
@@ -204,30 +236,7 @@ async function loadProducts(params?: ProductListParams): Promise<ServiceResult<M
     .map((row) => {
       const summary = priceSummaries.data.get(row.id);
       const preferredSummary = preferredPriceSummaries.data.get(row.id);
-      const base = normalizeProductRow(row);
-      return {
-        ...base,
-        current_price: summary?.current_price ?? null,
-        previous_price: summary?.previous_price ?? null,
-        price_delta: summary?.price_delta ?? null,
-        price_delta_percent: summary?.price_delta_percent ?? null,
-        price_compare_label: summary?.price_compare_label ?? "First tracked sale price",
-        price_compare_current_batch: summary?.price_compare_current_batch ?? null,
-        price_compare_previous_batch: summary?.price_compare_previous_batch ?? null,
-        best_store_id: summary?.best_store_id ?? null,
-        best_store_name: summary?.best_store_name ?? null,
-        best_store_area: summary?.best_store_area ?? null,
-        best_store_price: summary?.best_store_price ?? null,
-        preferred_store_id: preferredSummary?.best_store_id ?? null,
-        preferred_store_name: preferredSummary?.best_store_name ?? null,
-        preferred_store_area: preferredSummary?.best_store_area ?? null,
-        preferred_store_price: preferredSummary?.best_store_price ?? null,
-        preferred_previous_price: preferredSummary?.previous_price ?? null,
-        preferred_price_delta: preferredSummary?.price_delta ?? null,
-        preferred_price_delta_percent: preferredSummary?.price_delta_percent ?? null,
-        preferred_price_compare_current_batch:
-          preferredSummary?.price_compare_current_batch ?? null,
-      };
+      return marketProductWithPrices(row, summary, preferredSummary);
     })
     .filter(
       (product) =>

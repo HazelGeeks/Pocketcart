@@ -10,7 +10,12 @@ const lib = import("../scripts/supabase-release-lib.mjs");
 test("release inventory covers all SQL and configured handlers", async () => {
   const { loadRelease } = await lib;
   const release = await loadRelease(root);
-  assert.equal(release.migrations.length, 44);
+  assert.equal(release.migrations.length, 49);
+  assert.ok(release.migrations.some(migration => migration.version === "20261130041000"));
+  assert.ok(release.migrations.some(migration => migration.version === "20261130040000"));
+  assert.ok(release.migrations.some(migration => migration.version === "20261130030000"));
+  assert.ok(release.migrations.some(migration => migration.version === "20261130020000"));
+  assert.ok(release.migrations.some(migration => migration.version === "20261130010000"));
   assert.ok(release.migrations.some(migration => migration.version === "20261111040000"));
   assert.ok(release.migrations.some(migration => migration.version === "20261007010000"));
   assert.equal(release.functions.length, 11);

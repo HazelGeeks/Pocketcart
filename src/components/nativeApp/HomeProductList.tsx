@@ -4,7 +4,7 @@ import { money } from "../../screens/nativeAppData";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct } from "../../services/marketData";
 import { categoryToIconVariant } from "../../utils/categoryIcon";
-import { HOME_PRODUCT_BATCH_SIZE, nextVisibleProductCount } from "../../utils/infiniteScroll";
+import { HOME_PRODUCT_BATCH_SIZE } from "../../utils/infiniteScroll";
 import { retailerNameFromStoreDisplayName } from "../../utils/retailerPriceDisplay";
 import { HomeProductReveal } from "./HomeProductReveal";
 import { CategoryPlaceholderIcon } from "./CategoryPlaceholderIcon";
@@ -12,17 +12,16 @@ import {
   displayPriceForProduct,
   formatPriceLabel,
   formatTrendLabel,
-  type HomeSortMode,
-  sortHomeProducts,
 } from "./homeCatalogUtils";
 
 type Props = {
   products: MarketProduct[];
   favoriteStoreIds: string[];
   shoppingProductIds: Set<string>;
-  sortMode: HomeSortMode;
-  resetKey: string;
-  loadMoreSignal: number;
+  total: number;
+  hasMore: boolean;
+  loading: boolean;
+  onLoadMore: () => void;
   onSelectProduct: (productId: string) => void;
   onAddToShoppingList: (productId: string) => void;
 };
@@ -31,14 +30,14 @@ export function HomeProductList({
   products,
   favoriteStoreIds,
   shoppingProductIds,
-  sortMode,
-  resetKey,
-  loadMoreSignal,
+  total,
+  hasMore,
+  loading,
+  onLoadMore,
   onSelectProduct,
   onAddToShoppingList,
 }: Props) {
-  const [visibleCount, setVisibleCount] = React.useState(() => HOME_PRODUCT_BATCH_SIZE * (loadMoreSignal + 1));
-  const initialVisibleCount = React.useRef(visibleCount).current;
+  const initialVisibleCount = React.useRef(products.length).current;
   const [reduceMotion, setReduceMotion] = React.useState(true);
   React.useEffect(() => {
     let active = true;
@@ -48,33 +47,16 @@ export function HomeProductList({
     const subscription = AccessibilityInfo.addEventListener("reduceMotionChanged", setReduceMotion);
     return () => { active = false; subscription.remove(); };
   }, []);
-  const previousResetKey = React.useRef(resetKey);
-  const lastLoadMoreSignalRef = React.useRef(loadMoreSignal);
   const favoriteStoreIdSet = React.useMemo(() => new Set(favoriteStoreIds), [favoriteStoreIds]);
-  const sortedProducts = React.useMemo(
-    () => sortHomeProducts(products, sortMode),
-    [products, sortMode],
-  );
-  React.useEffect(() => {
-    if (previousResetKey.current === resetKey) return;
-    previousResetKey.current = resetKey;
-    setVisibleCount(HOME_PRODUCT_BATCH_SIZE);
-    lastLoadMoreSignalRef.current = loadMoreSignal;
-  }, [resetKey, loadMoreSignal]);
-  React.useEffect(() => {
-    if (loadMoreSignal === lastLoadMoreSignalRef.current) return;
-    lastLoadMoreSignalRef.current = loadMoreSignal;
-    setVisibleCount((count) => nextVisibleProductCount(count, sortedProducts.length));
-  }, [loadMoreSignal, sortedProducts.length]);
 
   return (
     <View style={st.homeProductList}>
       <View style={st.homeResultsRow}>
         <Text style={st.itemMeta}>
-          Showing {Math.min(visibleCount, sortedProducts.length)} of {sortedProducts.length}
+          Showing {products.length} of {total}
         </Text>
       </View>
-      {sortedProducts.slice(0, visibleCount).map((product, index) => {
+      {products.map((product, index) => {
         const displayName = product.english_name?.trim() || "Unnamed product";
         const preferred = product.preferred_store_price !== null;
         const effectiveDelta = preferred ? product.preferred_price_delta : product.price_delta;
@@ -159,11 +141,11 @@ export function HomeProductList({
           </HomeProductReveal>
         );
       })}
-      {visibleCount < sortedProducts.length ? (
-        <View style={st.homeFeedFooter}>
-          <Text style={st.itemMeta}>Scroll for more</Text>
-        </View>
-      ) : sortedProducts.length > HOME_PRODUCT_BATCH_SIZE ? (
+      {hasMore ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Load more products" disabled={loading} onPress={onLoadMore} style={st.homeFeedFooter}>
+          <Text style={st.itemMeta}>{loading ? "Loading more…" : "Load more"}</Text>
+        </Pressable>
+      ) : products.length > HOME_PRODUCT_BATCH_SIZE ? (
         <View style={st.homeFeedFooter}><Text style={st.itemMeta}>You're all caught up</Text></View>
       ) : null}
     </View>

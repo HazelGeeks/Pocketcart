@@ -1,4 +1,6 @@
 import React from "react";
+import { productNameSearchText } from "../utils/productNames";
+import { useHomeCatalogPages } from "./useHomeCatalogPages";
 import { useCatalogStoreFilter } from "./useCatalogStoreFilter";
 import {
   buildPreviousPriceRows,
@@ -9,6 +11,7 @@ import {
 import {
   listProductPriceDetails,
   listProducts,
+  type HomeCatalogQuery,
   type MarketProduct,
 } from "../services/marketData";
 
@@ -37,10 +40,6 @@ export default function useNativeCatalog({
   const [query, setQuery] = React.useState("");
   const [debouncedQuery, setDebouncedQuery] = React.useState("");
   const [category, setCategory] = React.useState("All");
-  const [products, setProducts] = React.useState<MarketProduct[]>([]);
-  const [productsOwner, setProductsOwner] = React.useState(profileId);
-  const [loading, setLoading] = React.useState(false);
-  const [message, setMessage] = React.useState<string | null>(null);
   const [selectedProductId, setSelectedProductId] = React.useState("");
   const [linkedProduct, setLinkedProduct] = React.useState<MarketProduct | null>(null);
   const [priceHistory, setPriceHistory] = React.useState<
@@ -57,32 +56,35 @@ export default function useNativeCatalog({
   const storeFilter = useCatalogStoreFilter(profileId, showToast);
   const storeFilterIds = storeFilter.value?.ids ?? null;
   const storeFilterName = storeFilter.value?.name ?? null;
-  const productsRequestIdRef = React.useRef(0);
   const priceDetailsRequestIdRef = React.useRef(0);
   const pendingProductOpenRef = React.useRef(false);
 
-  const scopedProducts = React.useMemo(() => {
-    if (!storeFilter.ready || productsOwner !== profileId) return [];
-    if (!storeFilterIds) return products;
-    return products.filter((product) => storeFilterIds.includes(product.preferred_store_id ?? ""));
-  }, [products, productsOwner, profileId, storeFilterIds, storeFilter.ready]);
-
-  const categories = React.useMemo(
-    () => [...new Set(scopedProducts.map((product) => product.category).filter(Boolean))]
-      .sort((a, b) => a.localeCompare(b)),
-    [scopedProducts],
-  );
-  const visibleCategory = categories.includes(category) ? category : "All";
-  const filteredProducts = React.useMemo(
-    () => visibleCategory === "All"
-      ? scopedProducts
-      : scopedProducts.filter((product) => product.category === visibleCategory),
-    [scopedProducts, visibleCategory],
-  );
+  const storeIdsKey = [...new Set(storeFilterIds ?? favoriteStoreIds)].sort().join("|");
+  const filterStores = storeFilterIds !== null;
+  const pageQuery = React.useMemo<HomeCatalogQuery>(() => ({
+    search: debouncedQuery, category, sort: sortMode, onSaleOnly, filterStores,
+    preferredStoreIds: storeIdsKey ? storeIdsKey.split("|") : [],
+  }), [debouncedQuery, category, sortMode, onSaleOnly, filterStores, storeIdsKey]);
+  const { page, products: filteredProducts, loading, message, loadMore } =
+    useHomeCatalogPages(profileId, pageQuery, activeTab === "home" && storeFilter.ready);
 
   React.useEffect(() => {
-    if (!loading && !message && category !== visibleCategory) setCategory(visibleCategory);
-  }, [category, loading, message, visibleCategory]);
+    if (page && category !== "All" && !page.categories.includes(category)) setCategory("All");
+  }, [category, page]);
+
+  // The search sheet also suggests names outside the pages already scrolled into view.
+  const findSuggestionNames = React.useCallback(async (term: string) => {
+    const { data } = await listProducts({
+      search: term, onSaleOnly: pageQuery.onSaleOnly,
+      preferredStoreIds: pageQuery.preferredStoreIds,
+    });
+    const originalSearch = pageQuery.search.toLowerCase();
+    return data.filter((p) =>
+      (!pageQuery.filterStores || pageQuery.preferredStoreIds.includes(p.preferred_store_id ?? "")) &&
+      (pageQuery.category === "All" || p.category === pageQuery.category) &&
+      (!originalSearch || (productNameSearchText(p) + " " + p.category).toLowerCase().includes(originalSearch))
+    ).map((p) => p.english_name ?? "");
+  }, [pageQuery]);
 
   const selectedProduct = React.useMemo(
     () =>
@@ -96,12 +98,12 @@ export default function useNativeCatalog({
   const productById = React.useMemo(
     () =>
       new Map(
-        [...products, ...(linkedProduct ? [linkedProduct] : [])].map((product) => [
+        [...(page?.products ?? []), ...(linkedProduct ? [linkedProduct] : [])].map((product) => [
           product.id,
           product,
         ]),
       ),
-    [linkedProduct, products],
+    [linkedProduct, page],
   );
 
   React.useEffect(() => {
@@ -115,30 +117,6 @@ export default function useNativeCatalog({
   }, [horizontalPad, priceHistory, selectedProduct, width]);
 
   const previousPriceRows = React.useMemo(() => buildPreviousPriceRows(chart), [chart]);
-
-  const loadProducts = React.useCallback(async () => {
-    if (!storeFilter.ready) return;
-    const requestId = productsRequestIdRef.current + 1;
-    productsRequestIdRef.current = requestId;
-    setLoading(true);
-    try {
-      const { data, error } = await listProducts({
-        search: debouncedQuery,
-        preferredStoreIds: storeFilterIds ?? favoriteStoreIds,
-        onSaleOnly,
-      });
-      if (productsRequestIdRef.current !== requestId) return;
-      setProducts(data);
-      setProductsOwner(profileId);
-      setMessage(error ?? null);
-    } catch {
-      if (productsRequestIdRef.current === requestId) {
-        setMessage("Products couldn't be loaded. Please try again.");
-      }
-    } finally {
-      if (productsRequestIdRef.current === requestId) setLoading(false);
-    }
-  }, [debouncedQuery, favoriteStoreIds, onSaleOnly, profileId, storeFilterIds, storeFilter.ready]);
 
   const loadProductPriceDetails = React.useCallback(async (productId: string) => {
     const requestId = priceDetailsRequestIdRef.current + 1;
@@ -178,12 +156,6 @@ export default function useNativeCatalog({
     if (pendingProductOpenRef.current) pendingProductOpenRef.current = false;
     else setRoute("catalog");
   }, [activeTab]);
-
-  React.useEffect(() => {
-    if (activeTab !== "home") return;
-    void loadProducts();
-    return () => { productsRequestIdRef.current += 1; };
-  }, [activeTab, loadProducts]);
 
   React.useEffect(() => {
     if (linkedProduct?.id === selectedProductId) return;
@@ -244,11 +216,15 @@ export default function useNativeCatalog({
   return {
     actionMessage,
     addSubmitting,
-    categories,
-    category: visibleCategory,
+    categories: page?.categories ?? [],
+    category,
+    total: page?.total ?? 0,
+    hasMore: Boolean(page && (page.next || page.visible < page.products.length)),
+    loadMore,
     chart,
     clearStoreFilter,
     filteredProducts,
+    findSuggestionNames,
     historyLoading,
     historyMessage,
     loading: loading || !storeFilter.ready,
