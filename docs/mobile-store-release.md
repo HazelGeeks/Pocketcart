@@ -31,7 +31,7 @@ not commit certificates, service account JSON files, keystores, or API keys.
 
 ## Pre-Submission Gate
 
-Run this before every store build:
+For a local store build, run:
 
 ```bash
 npm run release:native:check
@@ -97,6 +97,18 @@ The repository includes these release and verification workflows:
   development dependencies, without advisory exceptions. It also verifies the
   maintained security forks and Metro compatibility patch. Lower-severity
   findings should still be reviewed in the full audit output.
+- In `TestFlight Release`, choose **Run workflow** on `main` to build, submit,
+  and confirm Apple internal testing. The release waits for the push check at
+  the selected commit. A successful run satisfies the gate, a failed or cancelled
+  run stops the release, and a missing record runs the same CI workflow once.
+  The release checks the live store URLs, production Expo variables and Apple
+  credentials before starting a signed cloud build. It sets the iOS build number
+  in the runner checkout using the committed number and the recent Apple uploads.
+  It verifies the finished artifact's project, commit, bundle ID, version and
+  build number, then passes its UUID directly to the submission job. Use
+  **Re-run failed jobs** to retry an upload or Apple availability check with
+  the same artifact. Select **Check release readiness without building or
+  submitting** to exercise the CI gate and preflight alone.
 - `EAS Native Build`: manually starts iOS, Android, or all-platform EAS builds.
   It runs `npm run release:native:check` and `npm run audit:ci` first and waits for native artifact
   completion. Production builds fail before starting if required EAS production
@@ -189,8 +201,9 @@ production signing credentials. This uses local compilation rather than the EAS
 cloud build queue; it still requires Expo/Apple authentication and network access.
 
 1. Run the release checks above.
-2. For a new upload, increment `expo.ios.buildNumber` in `app.json` and
-   `CFBundleVersion` in `ios/PocketCart/Info.plist` together. Keep the same number
+2. For a new local upload, choose a number above the latest Apple upload and set
+   `expo.ios.buildNumber` in `app.json` and `CFBundleVersion` in
+   `ios/PocketCart/Info.plist` together. Keep the same number
    when retrying a failed local build that was not uploaded.
 3. Supply the production environment locally, including any secret EAS values
    unavailable to local builds. Keep secret values and files out of Git.

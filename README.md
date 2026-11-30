@@ -152,6 +152,10 @@ website download section.
 Follow the [mobile release guide](docs/mobile-store-release.md) for preflight,
 credentials, environment setup, and Apple/Google checks.
 
+For an internal iOS release, open **GitHub Actions → TestFlight Release → Run
+workflow** on `main`. The workflow reuses the push check for that commit,
+builds and submits its signed iOS artifact, and waits for internal testing.
+
 For a local iOS build, prepare Xcode, CocoaPods, Fastlane, signing credentials,
 and production environment values. Increment the iOS build number in `app.json`
 and `ios/PocketCart/Info.plist` together for each new upload.
