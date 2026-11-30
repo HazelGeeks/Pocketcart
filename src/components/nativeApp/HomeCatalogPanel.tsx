@@ -8,6 +8,7 @@ import { HomeProductList } from "./HomeProductList";
 import type { HomeSortMode } from "./homeCatalogUtils";
 
 type Props = {
+  onOpenMap: () => void;
   storeFilterIds: string[] | null;
   storeFilterReady: boolean;
   onApplyStoreFilter: (value: CatalogStoreFilter) => void;
@@ -41,6 +42,7 @@ export function HomeCatalogPanel(props: Props) {
     <View style={st.sectionStack}>
       <HomePhotoBanner />
       <HomeCatalogControls
+        onOpenMap={props.onOpenMap}
         key={props.profileId ?? "guest"}
         profileId={props.profileId}
         storeFilterIds={props.storeFilterIds}

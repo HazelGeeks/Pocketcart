@@ -58,7 +58,7 @@ export function MorePanel(props: MorePanelProps) {
 
       {props.profile ? <MyAccountSection {...props} /> : null}
       <SettingsSection label="Features">
-        <SettingsLinkRow label="Map" value="Find nearby stores" icon="map" onPress={props.onOpenMap} />
+        <SettingsLinkRow label="Store map" value="Find nearby stores" icon="map" onPress={props.onOpenMap} />
         <View style={st.settingsDivider} />
         {FOOD_SCAN_ENABLED ? <>
           <SettingsLinkRow label="Scan" value="Food & ingredient scanner" icon="scan" onPress={props.onOpenScan} />

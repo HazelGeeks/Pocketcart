@@ -64,7 +64,7 @@ export function ShoppingListPanel(props: ShoppingListPanelProps) {
           setTransferMessage(warning ? `Saved to My Freezer. ${warning}` : "Added to My Freezer.");
         }} /> : null}
       {transferMessage ? <Text accessibilityLiveRegion="polite" style={st.shoppingRefreshText}>{transferMessage}</Text> : null}
-      <CartSummary familyName={props.familyName} pendingCount={pending.length} total={plan?.total ?? null}
+      <CartSummary itemCount={items.length} familyName={props.familyName} pendingCount={pending.length} total={plan?.total ?? null}
         unpricedCount={recommendation.unpricedProductIds.length} loading={loading} listLoading={listLoading} />
       {props.message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{props.message}</Text> : null}
       {props.undoCount > 0 ? <View style={st.shoppingUndoBar}>

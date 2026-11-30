@@ -75,7 +75,7 @@ test("Freezer replaces Map in bottom tabs and Map is available in Settings", () 
 
   assert.match(tabs, /id: "freezer", label: "Freezer"/);
   assert.doesNotMatch(tabs, /id: "map"/);
-  assert.match(settings, /label="Map"[^>]*onPress=\{props.onOpenMap\}/);
+  assert.match(settings, /label="Store map"[^>]*onPress=\{props.onOpenMap\}/);
 });
 
 test("My Freezer service scopes reads and writes to the signed-in user", () => {

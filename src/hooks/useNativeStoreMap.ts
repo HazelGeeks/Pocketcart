@@ -15,12 +15,11 @@ type UseNativeStoreMapOptions = {
   favoriteStoreIds: string[];
   onboardingState: NativeOnboardingState;
   onHideOnboarding: () => void;
-  onOpenMap: () => void;
   showToast: (message: string) => void;
 };
 
 export default function useNativeStoreMap({
-  activeTab, favoriteStoreIds, onboardingState, onHideOnboarding, onOpenMap, showToast,
+  activeTab, favoriteStoreIds, onboardingState, onHideOnboarding, showToast,
 }: UseNativeStoreMapOptions) {
   const mapRef = React.useRef<MapView | null>(null);
   const [query, updateQuery] = React.useState("");
@@ -154,15 +153,14 @@ export default function useNativeStoreMap({
     setPendingStoreId(null);
     showToast(`Open ${target.name} on map.`);
   }, [stores, pendingStoreId, focusStore, showToast]);
-  const openStore = React.useCallback((storeId: string, _storeName?: string) => {
+  const openStore = React.useCallback((storeId: string) => {
     if (!storeId || storeId === "unlinked-store") return;
     setQuery("");
     setPendingStoreId(storeId);
     setFocusMode("store");
     setFavoriteFilterActive(false);
-    onOpenMap();
     onHideOnboarding();
-  }, [setQuery, onHideOnboarding, onOpenMap]);
+  }, [setQuery, onHideOnboarding]);
   const focusUserLocation = React.useCallback((latitude: number, longitude: number) => {
     setQuery("");
     setFavoriteFilterActive(false);
