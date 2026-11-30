@@ -100,14 +100,13 @@ if (!simulator) {
   process.exit(1);
 }
 
-const installed = developmentBuildIsInstalled(simulator.udid);
-console.log(
-  `Using ${simulator.name} (${simulator.udid}) - ${simulator.state}; development build ${
-    installed ? "installed" : "not installed"
-  }.`,
-);
-
-if (inspectOnly) process.exit(0);
+if (inspectOnly) {
+  const installation = simulator.state === "Booted"
+    ? (developmentBuildIsInstalled(simulator.udid) ? "installed" : "not installed")
+    : "not checked while shut down";
+  console.log(`Using ${simulator.name} (${simulator.udid}) - ${simulator.state}; development build ${installation}.`);
+  process.exit(0);
+}
 
 if (simulator.state !== "Booted") {
   execFileSync("xcrun", ["simctl", "boot", simulator.udid], { stdio: "inherit" });
@@ -131,6 +130,7 @@ execFileSync("xcrun", ["simctl", "bootstatus", simulator.udid, "-b"], {
   stdio: "inherit",
 });
 
+const installed = developmentBuildIsInstalled(simulator.udid);
 const missingKeychainAccess = installed && !simulatorHasKeychainAccess(simulator.udid, bundleIdentifier);
 if (forceBuild || !installed || missingKeychainAccess) {
   console.log(
@@ -159,24 +159,32 @@ if (existsSync(deviceHub)) {
   const port = portIndex >= 0 ? expoStartArgs[portIndex + 1] : "8081";
   const serverUrl = `http://localhost:${port}`;
   const clientUrl = `${scheme}://expo-development-client/?url=${encodeURIComponent(serverUrl)}`;
-  try {
-    const response = await fetch(`${serverUrl}/json/list`, { signal: AbortSignal.timeout(1000) });
-    const clients = response.ok ? await response.json() : [];
-    if (clients.some((client) => client.appId === bundleIdentifier)) {
-      execFileSync("xcrun", ["simctl", "openurl", simulator.udid, clientUrl], { stdio: "inherit", timeout: 30000 });
-      console.log("PocketCart opened using the existing development server.");
-      process.exit(0);
+  async function runningProject() {
+    try {
+      const response = await fetch(`${serverUrl}/status`, { signal: AbortSignal.timeout(1000) });
+      return response.ok ? response.headers.get("x-react-native-project-root") : null;
+    } catch {
+      return null;
     }
-  } catch { /* No matching development client is connected yet. */ }
+  }
+
+  const runningRoot = await runningProject();
+  if (runningRoot && resolve(runningRoot) !== process.cwd()) {
+    console.error(`Port ${port} is serving another project. Choose another port with --port.`);
+    process.exit(1);
+  }
+  if (runningRoot) {
+    execFileSync("xcrun", ["simctl", "openurl", simulator.udid, clientUrl], { stdio: "inherit", timeout: 30000 });
+    console.log("PocketCart opened using the existing development server.");
+    process.exit(0);
+  }
   const metro = spawn("npx", ["expo", "start", "--dev-client", "--scheme", scheme, ...expoStartArgs], { stdio: "inherit" });
   metro.on("error", (error) => { console.error(error.message); process.exit(1); });
   metro.on("exit", (code) => process.exit(code ?? 1));
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt++) {
-    try {
-      const response = await fetch(`${serverUrl}/status`, { signal: AbortSignal.timeout(1000) });
-      if (response.ok && (await response.text()).includes("packager-status:running")) { ready = true; break; }
-    } catch { /* Metro is still starting. */ }
+    const root = await runningProject();
+    if (root && resolve(root) === process.cwd()) { ready = true; break; }
     await new Promise((done) => setTimeout(done, 1000));
   }
   if (ready) {

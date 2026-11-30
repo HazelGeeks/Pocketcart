@@ -41,6 +41,18 @@ export default function useNativeBackNavigation({
 }: Options) {
   const backTranslateX = React.useRef(new Animated.Value(0)).current;
   const [forwardProduct, setForwardProduct] = useScopedState<MarketProduct | null>(JSON.stringify([shell.activeTab, catalog.query, catalog.category, catalog.onSaleOnly, catalog.sortMode, catalog.storeFilterName, account.profile?.id]), null);
+  const [mapOrigin, setMapOrigin] = React.useState<{ tab: NativeTabId; product: MarketProduct | null }>({
+    tab: "home", product: null,
+  });
+  const openMap = (storeId?: string) => {
+    setMapOrigin({
+      tab: shell.activeTab,
+      product: shell.activeTab === "home" && catalog.route === "detail" ? catalog.selectedProduct : null,
+    });
+    if (storeId) map.openStore(storeId);
+    else if (map.userLocation) map.setFocusMode("user");
+    shell.openMap();
+  };
   const gestureDirection = React.useRef<"back" | "forward">("back");
   const animating = React.useRef(false);
   const canNavigateForward = shell.activeTab === "home" && catalog.route === "catalog" && Boolean(forwardProduct);
@@ -61,7 +73,12 @@ export default function useNativeBackNavigation({
     account.accountRoute,
   );
   const navigateBack = React.useCallback(() => {
-    if (shell.activeTab === "map" || shell.activeTab === "scan" || shell.activeTab === "receipts") {
+    if (shell.activeTab === "map") {
+      if (mapOrigin.product) catalog.openProduct(mapOrigin.product);
+      else shell.setActiveTab(mapOrigin.tab);
+      return true;
+    }
+    if (shell.activeTab === "scan" || shell.activeTab === "receipts") {
       account.setAccountRoute("settings");
       shell.openMore();
       return true;
@@ -84,6 +101,9 @@ export default function useNativeBackNavigation({
     account.accountRoute,
     account.closeSubpage,
     account.setAccountRoute,
+    mapOrigin,
+    catalog.openProduct,
+    shell.setActiveTab,
     shell.openMore,
     catalog.route,
     catalog.selectedProduct,
@@ -157,7 +177,6 @@ export default function useNativeBackNavigation({
   const selectTab = React.useCallback(
     (tabId: NativeTabId) => {
       if (tabId === "scan" && !FOOD_SCAN_ENABLED) return;
-      if (tabId === "map" && map.userLocation) map.setFocusMode("user");
       if (tabId === "more") {
         account.setAccountRoute("settings");
         if (!account.pendingEmailVerification) account.setMoreMessage(null);
@@ -168,11 +187,9 @@ export default function useNativeBackNavigation({
       account.pendingEmailVerification,
       account.setAccountRoute,
       account.setMoreMessage,
-      map.setFocusMode,
-      map.userLocation,
       shell.setActiveTab,
     ],
   );
 
-  return { backPanHandlers, backTranslateX, selectTab };
+  return { backPanHandlers, backTranslateX, selectTab, openMap, mapOriginTab: mapOrigin.tab, onBack: canNavigateBack ? navigateBack : undefined };
 }

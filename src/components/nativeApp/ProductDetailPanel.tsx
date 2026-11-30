@@ -91,7 +91,7 @@ function ProductDetailContent({
   onOpenStoreOnMap,
 }: ProductDetailContentProps) {
   const priceView = getProductPriceView(product);
-  const canOpenStore = Boolean(priceView.bestStoreId && onOpenStoreOnMap);
+  const canOpenStore = Boolean(priceView.bestStoreId && priceView.bestStoreId !== "unlinked-store" && onOpenStoreOnMap);
   const openStore = () => {
     if (!priceView.bestStoreId) return;
     onOpenStoreOnMap?.(priceView.bestStoreId, priceView.bestStoreName ?? undefined);

@@ -43,3 +43,35 @@ test('cancelled and disabled forward gestures do not change the route or consume
   h.options.gestureEnabled = true; nav = await h.render(); assert.equal(swipe(nav, forward), true);
   h.hook.unmount();
 });
+
+test('map back restores its entry tab and the exact product for a detail entry', async () => {
+  for (const origin of ['detail', 'catalog', 'guestSettings']) {
+    const h = setup();
+    const { shell, catalog, account, map } = h.options;
+    shell.setActiveTab = tab => { shell.activeTab = tab; };
+    shell.openMap = () => shell.setActiveTab('map');
+    map.openStore = id => { assert.equal(id, 'store-id'); };
+    if (origin === 'guestSettings') {
+      shell.activeTab = 'more';
+      account.accountRoute = 'guestSettings';
+    } else catalog.route = origin;
+    const start = shell.activeTab;
+    let nav = await h.render();
+    nav.openMap(origin === 'detail' ? 'store-id' : undefined);
+    assert.equal(shell.activeTab, 'map');
+    nav = await h.render();
+    assert.equal(nav.mapOriginTab, start);
+    if (origin === 'detail') {
+      catalog.selectedProduct = null;
+      catalog.openProduct = product => {
+        assert.equal(product, h.product);
+        shell.setActiveTab('home');
+      };
+      nav = await h.render();
+      assert.equal(swipe(nav, back), true);
+    } else nav.onBack();
+    assert.equal(shell.activeTab, start);
+    if (origin === 'guestSettings') assert.equal(account.accountRoute, 'guestSettings');
+    h.hook.unmount();
+  }
+});

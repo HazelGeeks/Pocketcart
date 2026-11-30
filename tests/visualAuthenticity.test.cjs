@@ -120,7 +120,7 @@ test("home header uses one notification action instead of a live-price status pi
 
   assert.doesNotMatch(headerCopy, /Live prices/);
   assert.match(shell, /<AppIcon name="bell"/);
-  assert.match(shell, /<AppIcon name="menu"/);
+  assert.doesNotMatch(shell, /<AppIcon name="menu"/);
   assert.doesNotMatch(shell, /contextBrandMark|contextStatusPill/);
   assert.match(screen, /onOpenAlerts=\{/);
   assert.match(screen, /unreadAlertCount=\{alerts\.unreadAlertCount\}/);

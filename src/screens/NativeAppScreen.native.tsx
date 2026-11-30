@@ -82,7 +82,6 @@ function NativeAppContent() {
     favoriteStoreIds: favoriteStores.storeIds,
     onboardingState: onboarding.state,
     onHideOnboarding: hideOnboarding,
-    onOpenMap: shell.openMap,
     showToast: shell.showToast,
   });
   const permissions = useNativePermissions({
@@ -183,28 +182,13 @@ function NativeAppContent() {
         title={header.title}
         topInset={insets.top}
         pad={pad}
-        onBack={
-          shell.activeTab === "home" && catalog.route === "detail"
-            ? () => catalog.setRoute("catalog")
-            : shell.activeTab === "map" || shell.activeTab === "scan" || shell.activeTab === "receipts"
-            ? () => navigation.selectTab("more")
-            : shell.activeTab === "alerts"
-            ? shell.closeAlerts
-            : shell.activeTab === "more" && account.displayRoute !== "settings"
-              ? account.closeSubpage
-              : undefined
-        }
+        onBack={navigation.onBack}
         onOpenAlerts={
           (shell.activeTab === "home" && catalog.route === "catalog") ||
-          shell.activeTab === "shopping" || shell.activeTab === "freezer" || shell.activeTab === "receipts"
+          (shell.activeTab === "more" && account.displayRoute === "settings") ||
+          shell.activeTab === "shopping" || shell.activeTab === "feed" ||
+          shell.activeTab === "freezer" || shell.activeTab === "receipts"
             ? openAlerts : undefined
-        }
-        onOpenMenu={
-          shell.activeTab !== "map" && shell.activeTab !== "more" &&
-          shell.activeTab !== "alerts" &&
-          (shell.activeTab !== "home" || catalog.route === "catalog")
-            ? () => navigation.selectTab("more")
-            : undefined
         }
         unreadAlertCount={alerts.unreadAlertCount}
       />
@@ -253,7 +237,8 @@ function NativeAppContent() {
               onAddProductToShoppingList={productActions.addProductToShoppingList}
               onAddSelectedToWatchlist={productActions.addSelectedToWatchlist}
               onAddShoppingProductFromHome={productActions.addShoppingProductFromHome}
-              onOpenStoreOnMap={map.openStore}
+              onOpenMap={() => navigation.openMap()}
+              onOpenStoreOnMap={navigation.openMap}
               shopping={shopping}
               loadMoreSignal={homeLoadMoreSignal}
             />
@@ -271,7 +256,7 @@ function NativeAppContent() {
           {shell.activeTab === "more" ? (
             <NativeAccountTab
               account={account}
-              onOpenMap={() => navigation.selectTab("map")}
+              onOpenMap={() => navigation.openMap()}
               onOpenScan={() => navigation.selectTab("scan")}
               onOpenReceipts={() => navigation.selectTab("receipts")}
               onboarding={onboarding}
@@ -283,7 +268,7 @@ function NativeAppContent() {
       )}
       {shell.activeTab !== "more" || account.displayRoute === "settings" ? (
         <NativeBottomTabs
-          activeTab={shell.activeTab === "map" || shell.activeTab === "scan" ? "more" : shell.activeTab}
+          activeTab={shell.activeTab === "map" ? navigation.mapOriginTab : shell.activeTab}
           bottomInset={insets.bottom}
           hidden={bottomBar.hidden}
           pad={pad}

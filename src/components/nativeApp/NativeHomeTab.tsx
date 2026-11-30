@@ -5,6 +5,7 @@ import { HomeCatalogPanel } from "./HomeCatalogPanel";
 import { ProductDetailPanel } from "./ProductDetailPanel";
 
 type Props = {
+  onOpenMap: () => void;
   alertEnabled: boolean;
   onManageAlerts: () => void;
   catalog: ReturnType<typeof useNativeCatalog>;
@@ -18,6 +19,7 @@ type Props = {
 };
 
 export function NativeHomeTab({
+  onOpenMap,
   alertEnabled,
   onManageAlerts,
   catalog,
@@ -32,6 +34,7 @@ export function NativeHomeTab({
   if (catalog.route === "catalog") {
     return (
       <HomeCatalogPanel
+        onOpenMap={onOpenMap}
         profileId={shopping.profileId}
         storeFilterIds={catalog.storeFilterIds}
         storeFilterReady={catalog.storeFilterReady}

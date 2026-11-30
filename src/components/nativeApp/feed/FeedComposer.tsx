@@ -23,6 +23,8 @@ import {
 } from "../../../services/communityFeed";
 import Camera from "lucide-react-native/icons/camera";
 import { marketingPalette as C } from "../../../shared/design/palette";
+import { F } from "../../../screens/nativeAppStyles/fonts";
+import { st } from "../../../screens/nativeAppStyles";
 import { rs } from "../receipts/receiptStyles";
 
 export function FeedComposer({
@@ -140,7 +142,7 @@ export function FeedComposer({
               >
                 <Text style={styles.cancel}>Cancel</Text>
               </Pressable>
-              <Text accessibilityRole="header" style={styles.title}>
+              <Text accessibilityRole="header" style={st.shoppingSectionTitle}>
                 New post
               </Text>
               <Pressable
@@ -150,8 +152,8 @@ export function FeedComposer({
                 onPress={() => void submit()}
                 style={styles.tool}
               >
-                <View style={[styles.post, postDisabled && { opacity: 0.45 }]}>
-                  <Text style={styles.postText}>
+                <View style={[st.settingsButtonPrimary, styles.post, postDisabled && { opacity: 0.45 }]}>
+                  <Text style={st.settingsButtonPrimaryText}>
                     {busy === "publish" ? "Posting…" : userId ? "Post" : "Sign in to post"}
                   </Text>
                 </View>
@@ -241,7 +243,7 @@ export function FeedComposer({
                 </View>
                 <Text style={styles.photoLabel}>Post anonymously</Text>
               </Pressable>
-              <Text style={rs.muted}>
+              <Text style={[rs.muted, styles.copy]}>
                 {draft.anonymous
                   ? "Posted as Anonymous"
                   : byline
@@ -249,7 +251,7 @@ export function FeedComposer({
                     : "Your profile name will appear on this post."}
               </Text>
               {error ? (
-                <Text accessibilityRole="alert" style={rs.error}>
+                <Text accessibilityRole="alert" style={[rs.error, styles.copy]}>
                   {error}
                 </Text>
               ) : null}
@@ -262,7 +264,8 @@ export function FeedComposer({
 }
 
 const styles = StyleSheet.create({
-  body: { minHeight: 110, color: C.text, fontSize: 18, lineHeight: 25, paddingVertical: 8 },
+  copy: { fontFamily: F.regular },
+  body: { fontFamily: F.regular, minHeight: 110, color: C.text, fontSize: 18, lineHeight: 25, paddingVertical: 8 },
   backdrop: { flex: 1, backgroundColor: "rgba(12, 24, 18, 0.42)" },
   center: { flex: 1, justifyContent: "center", alignItems: "center", paddingHorizontal: 18 },
   dialog: {
@@ -273,12 +276,11 @@ const styles = StyleSheet.create({
     maxHeight: "94%",
     overflow: "hidden",
   },
-  title: { fontSize: 16, fontWeight: "700", color: C.text },
   scroll: { flexGrow: 0, flexShrink: 1 },
   content: { paddingHorizontal: 16, paddingVertical: 10, gap: 8 },
   footer: { flexDirection: "row", alignItems: "center", flexWrap: "wrap", gap: 12 },
-  count: { marginLeft: "auto", color: C.textMuted, fontSize: 13, fontVariant: ["tabular-nums"] },
-  remove: { color: C.textMuted, fontSize: 14 },
+  count: { fontFamily: F.semibold, marginLeft: "auto", color: C.textMuted, fontSize: 13, fontVariant: ["tabular-nums"] },
+  remove: { fontFamily: F.bold, color: C.textMuted, fontSize: 14 },
   preview: { width: "100%", height: 150, borderRadius: 10, backgroundColor: C.primaryGhost },
   bar: {
     flexDirection: "row",
@@ -289,14 +291,12 @@ const styles = StyleSheet.create({
     borderBottomColor: C.line,
   },
   tool: { minHeight: 48, justifyContent: "center" },
-  cancel: { color: C.text, fontSize: 16 },
+  cancel: { fontFamily: F.bold, color: C.primaryDeep, fontSize: 16 },
   post: {
-    backgroundColor: C.primaryDeep,
-    borderRadius: 18,
+    borderRadius: 12,
     paddingHorizontal: 18,
     paddingVertical: 6,
   },
-  postText: { color: C.white, fontSize: 15, fontWeight: "700" },
   photoAction: {
     alignSelf: "flex-start",
     minHeight: 44,
@@ -304,5 +304,5 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 7,
   },
-  photoLabel: { color: C.primaryDeep, fontSize: 15, fontWeight: "600" },
+  photoLabel: { color: C.primaryDeep, fontSize: 15, fontFamily: F.bold },
 });

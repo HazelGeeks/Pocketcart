@@ -11,6 +11,7 @@ import { HomeCatalogFilterSheet } from "./HomeCatalogFilterSheet";
 import type { HomeSortMode } from "./homeCatalogUtils";
 
 type Props = {
+  onOpenMap: () => void;
   storeFilterIds: string[] | null;
   storeFilterReady: boolean;
   onApplyStoreFilter: (value: CatalogStoreFilter) => void;
@@ -32,6 +33,7 @@ type Props = {
 };
 
 export function HomeCatalogControls({
+  onOpenMap,
   profileId, products, favoriteStoreIds, onSelectRetailer, storeFilterIds, storeFilterReady, onApplyStoreFilter,
   query,
   category,
@@ -73,6 +75,9 @@ export function HomeCatalogControls({
             <Text numberOfLines={1} style={[st.searchInput, { paddingVertical: 10, color: query ? C.text : C.textMuted }]}>
               {query || "Search products and stores"}
             </Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Store map" onPress={onOpenMap} style={st.homeFilterButton}>
+            <AppIcon name="map" color={C.primaryDeep} size={21} />
           </Pressable>
           <Pressable
             accessibilityRole="button"

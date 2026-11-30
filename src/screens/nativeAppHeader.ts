@@ -19,7 +19,7 @@ export function getNativeHeaderContent(options: HeaderOptions) {
   if (options.activeTab === "freezer") return { title: "My Freezer" };
   if (options.activeTab === "receipts") return { title: "Receipts" };
   if (options.activeTab === "map") {
-    return { title: "Stores" };
+    return { title: "Store map" };
   }
   if (options.activeTab === "alerts") {
     return { title: "Notifications" };
