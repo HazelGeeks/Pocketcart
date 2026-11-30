@@ -1,0 +1,141 @@
+name: TestFlight Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      preflight_only:
+        description: Check release readiness without building or submitting
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Find the main push check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 25
+    outputs:
+      reuse: ${{ steps.check.outputs.reuse }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/testflight-ci.sh
+
+  check:
+    name: Run missing release check
+    needs: ci
+    if: needs.ci.outputs.reuse == 'false'
+    uses: ./.github/workflows/mobile-release-check.yml
+
+  build:
+    name: Prepare and build iOS
+    needs: [ci, check]
+    if: >-
+      ${{ !cancelled() && needs.ci.result == 'success' &&
+      (needs.ci.outputs.reuse == 'true' || needs.check.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      build_id: ${{ steps.artifact.outputs.build_id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check live support and legal URLs
+        run: node scripts/check-store-submission-assets.mjs --live-only
+      - name: Verify production settings and prepare the next iOS build number
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          FORCE_COLOR: "0"
+        shell: bash
+        run: |
+          test -n "$EXPO_TOKEN"
+          node scripts/eas-cli.mjs env:list production --format short | cut -s -d= -f1 > "$RUNNER_TEMP/eas-names"
+          for name in EXPO_PUBLIC_SUPABASE_URL EXPO_PUBLIC_SUPABASE_ANON_KEY EXPO_PUBLIC_AUTH_REDIRECT_URL; do
+            grep -Fxq "$name" "$RUNNER_TEMP/eas-names" || { echo "Missing EAS production variable: $name"; exit 1; }
+          done
+          node scripts/eas-cli.mjs submit:status --platform ios --profile production --json --non-interactive > "$RUNNER_TEMP/apple.json"
+          python3 .github/scripts/testflight_build.py prepare "$RUNNER_TEMP/apple.json"
+      - name: Build and verify the signed artifact
+        id: artifact
+        if: ${{ !inputs.preflight_only }}
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          node scripts/eas-cli.mjs build --platform ios --profile production-local --wait --non-interactive --json > "$RUNNER_TEMP/build.json"
+          id=$(python3 .github/scripts/testflight_build.py artifact "$RUNNER_TEMP/build.json")
+          echo "build_id=$id" >> "$GITHUB_OUTPUT"
+          echo "Verified iOS EAS build $id for $GITHUB_SHA." >> "$GITHUB_STEP_SUMMARY"
+
+  submit:
+    name: Submit the verified build to TestFlight
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && !inputs.preflight_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Upload the exact build
+        timeout-minutes: 30
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_BUILD_ID: ${{ needs.build.outputs.build_id }}
+        run: |
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then
+            # An interrupted runner may have already handed the upload to EAS.
+            while true; do
+              node scripts/eas-cli.mjs submit:list --platform ios --limit 50 --non-interactive --json > "$RUNNER_TEMP/submissions.json"
+              status=$(jq -r --arg id "$EAS_BUILD_ID" 'first(.[] | select(.submittedBuild.id == $id) | .status) // "NONE"' "$RUNNER_TEMP/submissions.json")
+              case "$status" in
+                FINISHED) echo "EAS already uploaded $EAS_BUILD_ID"; exit 0 ;;
+                IN_QUEUE|IN_PROGRESS|AWAITING_BUILD) sleep 30 ;;
+                *) break ;;
+              esac
+            done
+            node scripts/eas-cli.mjs submit:status --platform ios --profile production --non-interactive --json > "$RUNNER_TEMP/apple.json"
+            if jq -e --arg id "$EAS_BUILD_ID" 'any(.ios.testFlightBuilds[]; .easBuildId == $id)' "$RUNNER_TEMP/apple.json" > /dev/null; then
+              echo "Apple already received $EAS_BUILD_ID"; exit 0
+            fi
+          fi
+          node scripts/submit-store.mjs ios --id "$EAS_BUILD_ID" --non-interactive
+
+      - name: Wait for this build in TestFlight
+        timeout-minutes: 35
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EAS_BUILD_ID: ${{ needs.build.outputs.build_id }}
+        run: |
+          while true; do
+            node scripts/eas-cli.mjs submit:status --platform ios --profile production --json --non-interactive > "$RUNNER_TEMP/status.json"
+            build=$(jq -c --arg id "$EAS_BUILD_ID" '.ios.testFlightBuilds[] | select(.easBuildId == $id)' "$RUNNER_TEMP/status.json")
+            if [[ -n "$build" ]]; then
+              if jq -e '.expired or (.processingState == "INVALID" or .processingState == "FAILED")' <<< "$build" > /dev/null; then
+                echo "Apple rejected or expired EAS build $EAS_BUILD_ID"; exit 1
+              fi
+              if jq -e '.processingState == "VALID" and .internalState == "IN_BETA_TESTING"' <<< "$build" > /dev/null; then
+                jq -r '"TestFlight " + .appVersion + " (" + .buildNumber + ") is available for internal testing."' <<< "$build" | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0
+              fi
+            fi
+            sleep 30
+          done

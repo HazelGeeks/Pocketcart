@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 
 const args = new Set(process.argv.slice(2));
-const checkLiveUrls = args.has("--live");
+const liveOnly = args.has("--live-only");
+const checkLiveUrls = liveOnly || args.has("--live");
 const findings = [];
 
 function pass(message) {
@@ -145,17 +146,26 @@ async function expectLiveUrl(url, label) {
   }
 }
 
-expectImageSize("assets/icon.png", 1024, 1024, "App icon");
-expectImageSize("assets/adaptive-icon.png", 1024, 1024, "Android adaptive icon foreground");
-expectMinPortrait("assets/splash.png", 1000, 2000, "Splash image");
-expectImageSize("store-assets/google-play/feature-graphic.jpg", 1024, 500, "Google Play feature graphic");
-requireFile("store-assets/google-play/feature-graphic.svg");
-requireFile("store-assets/screenshots/README.md");
+if (!liveOnly) {
+  expectImageSize("assets/icon.png", 1024, 1024, "App icon");
+  expectImageSize("assets/adaptive-icon.png", 1024, 1024, "Android adaptive icon foreground");
+  expectMinPortrait("assets/splash.png", 1000, 2000, "Splash image");
+  expectImageSize("store-assets/google-play/feature-graphic.jpg", 1024, 500, "Google Play feature graphic");
+  requireFile("store-assets/google-play/feature-graphic.svg");
+  requireFile("store-assets/screenshots/README.md");
+}
 
 let metadata = null;
 
 if (requireFile("store-assets/metadata/en-US.json")) {
   metadata = readJson("store-assets/metadata/en-US.json");
+  if (!metadata || typeof metadata !== "object" || Array.isArray(metadata)) {
+    fail("Store metadata must be a JSON object");
+    metadata = null;
+  }
+}
+
+if (metadata && !liveOnly) {
   expectTextLength(metadata.appName, 30, "Store app name");
   expectTextLength(metadata.subtitle, 30, "App Store subtitle");
   expectTextLength(metadata.shortDescription, 80, "Google Play short description");
@@ -203,11 +213,13 @@ if (checkLiveUrls && metadata) {
   ]) {
     if (typeof metadata[field] === "string" && metadata[field].startsWith("https://")) {
       await expectLiveUrl(metadata[field], label);
+    } else {
+      fail(`${label} must be an HTTPS URL`);
     }
   }
 }
 
-warn("Real iOS and Android screenshots still need to be captured from release/TestFlight/internal testing builds before store submission.");
+if (!liveOnly) warn("Real iOS and Android screenshots still need to be captured from release/TestFlight/internal testing builds before store submission.");
 
 for (const item of findings) {
   const marker = item.level === "pass" ? "PASS" : item.level === "warn" ? "WARN" : "FAIL";
