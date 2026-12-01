@@ -1,4 +1,4 @@
-# Supabase 운영 검토와 권한 수정
+# Supabase 운영 검토와 권한 수정 (2026-10-03)
 
 2026-10-03 America/Vancouver 기준 Pocketcart 프로젝트
 `jmxbvqrvxshlybeomagw`의 실제 운영 상태를 조회하고 제한된 후속 변경을 적용한

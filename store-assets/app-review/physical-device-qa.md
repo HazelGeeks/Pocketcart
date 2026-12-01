@@ -1,8 +1,8 @@
-# App Review physical-device QA and recording
+# App Review physical-device QA and recording (2026-09-25 to 2026-10-03)
 
 This ledger separates dated observations from the exact binary tested. A previous TestFlight result does not verify later local changes or the currently selected App Store submission.
 
-## October 3, 2026 — current QA
+## October 3, 2026 — builds 19 through 21
 
 Status: Core navigation/persistence checks completed on build 19; owner-confirmed preview and local photo capture passed on development-signed build 21 with screen sharing off. Remaining coverage is listed below. Physical iPhone 17 Pro, iOS 27.0.1 (24A446), Developer Mode enabled. Local Release 1.0.0 (21) is development-signed, installed as an update and launched. Before publication, the owner reported TestFlight build 18. The later distribution-signed build 21 is recorded separately below.
 
