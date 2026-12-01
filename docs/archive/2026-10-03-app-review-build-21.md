@@ -1,4 +1,4 @@
-# App Store 재심사 준비
+# App Store 빌드 21 카메라 권한·후원 반려 대응 기록 (2026-10-03)
 
 사용자가 전달한 카메라 권한 안내와 외부 후원 결제 반려 사유를 코드·연결된 웹
 페이지·스토어 자료와 대조한 결과입니다. 코드 및 공개 지원 페이지 확인일:
@@ -30,13 +30,13 @@ Apple의 [권한 안내](https://developer.apple.com/design/human-interface-guid
 판단하지 않습니다. 현재 앱에서는 후원을 제거했습니다. 향후 도입한다면 StoreKit/IAP
 상품, 실제 결제 검증, 심사 자료까지 별도로 구현해야 합니다.
 
-## 재제출 전에 남은 확인
+## 2026-10-03 당시 재제출 점검 결과와 남은 항목
 
 1. **운영 웹 배포**: 2026-10-03에 수정한 웹을 Cloudflare에 배포했습니다. 버전은
    `baa63231-e353-4d1f-9e01-bf91ec7c013e`이며 운영 entry JavaScript에
    `ko-fi.com`이 없는 것을 확인했습니다. 실제 지원 페이지에서도 후원 카드가
    제거됐습니다. 지원·Privacy·Terms·계정 삭제 URL은 HTTP 200입니다. 배포 근거는
-   [QA 기록](../store-assets/app-review/physical-device-qa.md)에 남깁니다.
+   [QA 기록](../../store-assets/app-review/physical-device-qa.md)에 남겼습니다.
 2. **정확한 제출 빌드**: 2026-10-03에 커밋 `a3e425a25fac54dc032f373296099027ce468122`로
    App Store 배포 서명한 1.0.0 (21)을 로컬에서 빌드하고 TestFlight에 업로드했습니다.
    Apple build ID는 `5e575bc5-9ecc-439d-819a-ca1e15aca993`이며 `VALID`,
@@ -51,10 +51,9 @@ Apple의 [권한 안내](https://developer.apple.com/design/human-interface-guid
    거부 안내·설정 이동·수동 입력,
    권한 ON 복원은 확인했습니다. 최초 Continue → 시스템 창과 OpenAI 전송
    동의·추출·사진 저장 정리는 별도 검증이 필요합니다. 위치·알림 거부 흐름도 별도로 확인합니다.
-4. **문안·촬영 증거**: [답변 원본](../store-assets/app-review/response-draft.txt)의
-   영상·빌드·기기·데이터 출처·권리 근거 입력란을 채우고 Notes의 4,000자 한도를
-   재확인합니다. 이전 빌드 18 QA 기록은 새 빌드 QA로 재사용하지 않습니다.
-   [촬영 순서](../store-assets/app-review/recording-checklist-ko.md)를 따릅니다.
+4. **문안·촬영 증거**: 당시 답변 초안에는 빌드 21의 영상·기기·데이터 출처·권리
+   근거를 채우고 Notes의 4,000자 한도를 확인하는 작업이 남았습니다.
+   빌드 18의 QA 기록은 해당 빌드에서 직접 확인한 범위만 다룹니다.
 5. **스토어·외부 설정**: 개인정보 설문은 영수증의 계정 연결 사진 수집이 남으므로
    Photos or Videos를 일괄 제거하지 않습니다. 실제 로그인·계정 삭제·사진 정리,
    전용 일반 심사 계정, 선택한 빌드의 screenshots와 등록 문구를 확인합니다.
@@ -78,10 +77,10 @@ release 검사에는 사전 안내 버튼 문구, 후원 경로 잔존 여부, �
 
 개발 서명한 최신 iOS 빌드의 컴파일·서명 검증·실기기 설치와 실행을 확인했습니다.
 실제 기기에서 확인한 동작과 미검증 항목은
-[날짜별 QA 기록](../store-assets/app-review/physical-device-qa.md)을 기준으로 합니다.
+[날짜별 QA 기록](../../store-assets/app-review/physical-device-qa.md)을 기준으로 합니다.
 운영 웹 배포와 지원 페이지 확인을 완료했습니다. 현재 작업을 main에 커밋·푸시하고
 463개 테스트를 포함한 로컬 release 검사, 보안 검사(전체 심각도 0건), GitHub CI와
 Cloudflare 배포 검사를 통과했습니다. TestFlight 빌드 21의 내부 테스트 가능 상태와
 테스트 안내 저장은 확인했습니다. App Store 심사 Notes 수정·빌드 선택·재심사 제출은
 수행하지 않았으며, 사용자의 TestFlight 앱 업데이트·설치는 별도 확인이 필요합니다. 자세한 명령은
-[모바일 배포 가이드](mobile-store-release.md)를 참조합니다.
+[모바일 배포 가이드](../mobile-store-release.md)를 참조합니다.

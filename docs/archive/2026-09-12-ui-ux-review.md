@@ -1,4 +1,4 @@
-# Home·Cart 기준 UI/UX 점검
+# Home·Cart 기준 UI/UX 점검 (2026-09-12)
 
 > Historical record. Statements, test counts, source line numbers, and external
 > service status describe the recorded work, not the current deployment.

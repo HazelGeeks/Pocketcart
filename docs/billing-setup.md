@@ -1,7 +1,4 @@
-# Product alerts and existing subscriptions
-
-> Maintained guide · repository code checked on 2026-09-24.
-> Local validation does not imply production deployment.
+# Product alerts and existing subscriptions (code reviewed 2026-11-30)
 
 Product sale alerts are free, with no product-count limit or Plus requirement.
 Cart is separate and permits adding up to ten different products. My Freezer
@@ -44,5 +41,23 @@ more than ten alerts, duplicate updates and service-only permissions.
 `scripts/test-live-alert-plan.mjs` creates and deletes a disposable account; run only
 as part of an authorized backend rollout. It does not send push notifications.
 
-Previous subscription setup is retained in the
-[historical paid-alert plan](archive/2026-09-24-paid-alert-plan.md).
+### Restore an existing subscription
+
+Use a store sandbox purchase and two test PocketCart accounts. The intended
+restore behavior keeps the purchase with the original PocketCart account.
+Confirm the test project's RevenueCat transfer setting before starting. The SDK
+identifies each account by its Supabase user ID. Configure the platform's public
+SDK key in the test build and use a sandbox-enabled test backend for entitlement
+verification.
+
+1. Reinstall the app, sign in to the original PocketCart account, and open
+   **Account → My account → Pocketcart Plus**. Select **Restore purchases**,
+   then **Refresh status**. Check that an active purchase appears for that account.
+2. Switch to the second account on the same device. Check that the first account's
+   status clears. Restore again and compare the result with the project's transfer
+   setting. Record which account holds the entitlement.
+3. Return to the entitled account. Open **Manage subscription**, return to the
+   app, and check the refreshed status. Product alerts stay available to both accounts.
+
+See the [billing client](../src/services/billingClient.ts) for SDK identity and
+the [billing hook](../src/hooks/useBilling.ts) for account changes and status refresh.

@@ -17,10 +17,11 @@ Play service account files, keystores, or private reviewer credentials.
 - `app-review/`: review response drafts, recording checklist and dated device QA
   or crash evidence. Draft placeholders are not ready for submission.
 
-Listing fields belong in `metadata/en-US.json`. Build-specific review responses
-and evidence belong in `app-review/`; use `response-draft.txt` as the single source
-for both the review reply and Notes. Historical upload or QA records do
-not confirm the currently selected submission build.
+Listing fields belong in `metadata/en-US.json`. For a build with the public Feed
+tab, use the [2026-11-30 App Review draft](app-review/response-draft.txt) and the
+[recording checklist](app-review/recording-checklist-ko.md). Match the feature
+descriptions, footage and completed placeholders to the selected binary before
+copying the reply or Notes into App Store Connect.
 
 ## Validate
 
@@ -33,6 +34,5 @@ not enforce screenshot completeness, review placeholder removal, or consistency
 with the selected submission build. A passing check is not final submission
 approval. See the [operations guide](../docs/operations-guide.md) for the current
 review and remaining maintenance work.
-For the camera permission and external donation rejection, follow
-[App Review readiness](../docs/app-review-readiness.md). The revised local copy
-still needs the matching website and native build to be deployed before submission.
+The [2026-10-03 build 21 record](../docs/archive/2026-10-03-app-review-build-21.md)
+contains the original camera permission and donation rejection, fixes and QA evidence.

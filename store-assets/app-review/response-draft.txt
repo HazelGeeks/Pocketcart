@@ -1,33 +1,31 @@
-Hello App Review Team,
+PocketCart App Review notes for builds with Feed (drafted 2026-11-30)
 
-Thank you for your feedback. In the revised build:
-- Camera pre-permission buttons use “Continue”. Users can decline camera access and enter receipts manually. Settings guidance appears when camera access is off.
-- External donation buttons and payment links have been removed from the app and the linked Help & Support page.
+Hello App Review Team,
 
 1. Recording and testing
 Recording: [VIDEO LINK OR ATTACHMENT NAME]
-Revised version/build: [VERSION AND BUILD NUMBER]
+Version/build shown in the recording: [VERSION AND BUILD NUMBER]
 Device/OS: [DEVICE AND OS]
-The recording and QA must cover the revised build. Previous build 18 device evidence is recorded separately and is not evidence for this build.
 
 2. Purpose and audience
 PocketCart helps shoppers at supported Canadian grocery stores compare available prices, plan shopping, and track food at home. Coverage and prices vary by retailer, location and date. It does not sell groceries or process grocery orders.
 
 3. Access and features
 Browse Home without an account. Cart supports up to 10 distinct products. Product alerts, food storage and expiry reminders are free.
-Sign in from Account with the dedicated review credentials in App Review Information. Account > Features contains Map and Receipts. Food Scan is temporarily unavailable. Map supports city/postal-code search without location access. Receipts supports manual entry and optional photos; users confirm OpenAI photo extraction and review the result before saving.
-Account > Family provides invitation-only Cart/food-inventory sharing, with removal, invitation cancellation and leaving. Receipts remain personal. There is no public feed or public messaging.
+Open Feed to browse public posts. Signed-in shoppers can publish text or photos, comment and like posts. Open a post’s options and choose Share to view its public link in a browser. Authors can delete their own posts from the same menu.
+Sign in from Account with the dedicated review credentials in App Review Information. Under Account > Features, Store map supports city or postal-code search. Receipts supports manual entry and optional photos. Continue opens the camera permission request. If access is declined, manual entry remains available. Users confirm before sending a photo to OpenAI and can correct the extracted items before saving.
+Account > Family provides invitation-only Cart and food-inventory sharing. Members can leave, and the family owner can remove members or cancel invitations. Receipts remain personal.
 Account > Account actions > Delete Account removes the account. The subscription screen retains Restore purchases and Manage subscription for existing users; it offers no new purchase button. There are no external donations or payment links.
 
 4. External services
 Supabase: authentication, database, private receipt storage and server functions.
 Apple/Google: sign-in. OpenAI: optional receipt extraction after confirmation.
 Expo/APNs: optional notifications. Platform maps: store search.
-Cloudflare: public website and legal/support pages. RevenueCat/Apple: existing subscription status/restoration.
+Cloudflare: public website, shared Feed posts and legal/support pages. RevenueCat/Apple: existing subscription status/restoration.
 Grocery price, image and flyer sources: [ACTUAL SOURCES AND HOW DATA IS OBTAINED].
 
 5. Regional differences
-Availability is configured for Canada; coverage varies by store and date. Main features are consistent across supported Canadian regions. Confirm the selected submission’s availability before sending these notes.
+Store availability: [TERRITORIES VERIFIED FOR THIS SUBMISSION]. Grocery coverage varies by store and date.
 
 6. Third-party content rights
 PocketCart does not provide regulated medical or financial services.

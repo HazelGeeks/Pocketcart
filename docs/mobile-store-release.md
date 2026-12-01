@@ -3,9 +3,10 @@
 > Maintained guide · checked against repository code on 2026-10-03.
 > External account settings and deployed service status require separate verification.
 
-For the camera permission and external donation rejection, complete
-[App Review readiness](app-review-readiness.md) with the revised native build and
-deployed support website before resubmitting.
+Prepare review notes and a recording for the selected binary using the
+[store submission materials](../store-assets/README.md). The
+[2026-10-03 build 21 record](archive/2026-10-03-app-review-build-21.md)
+documents the camera permission and donation review for that build.
 
 This document tracks the required steps for iOS App Store and Google Play
 submission. Keep secrets in Apple, Google, Expo, Supabase, or CI settings. Do

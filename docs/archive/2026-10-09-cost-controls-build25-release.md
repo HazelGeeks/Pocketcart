@@ -1,4 +1,4 @@
-# Operating cost controls and TestFlight build 25
+# Operating cost controls and TestFlight build 25 (2026-10-09)
 
 Release observations on October 9, 2026, America/Vancouver. The owner authorized
 committing, pushing and deploying the completed cost controls and blue price-drop
