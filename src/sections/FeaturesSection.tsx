@@ -53,13 +53,11 @@ export default function FeaturesSection() {
             <div className="pc-list-preview">
               <strong>{c.list}</strong>
               {c.listItems.map((item, i) => (
-                <div key={item}>
-                  <span className={i === 0 ? "pc-check pc-checked" : "pc-check"}>
-                    {i === 0 ? "✓" : ""}
-                  </span>
+                <label key={item}>
+                  <input type="checkbox" className="pc-check" defaultChecked={i === 0} />
                   <span>{item}</span>
                   <small>× 1</small>
-                </div>
+                </label>
               ))}
               <span className="pc-list-caption">{c.listHint}</span>
             </div>
