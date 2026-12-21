@@ -37,7 +37,7 @@ body.pc-public { margin: 0; color: #143c2c; background: #f5f6ef; font-family: -a
 .pc-skip-link { position: fixed; z-index: 1000; top: 8px; left: 12px; background: #fff; padding: 14px; border-radius: 8px; transform: translateY(-150%); font-size: 14px; }
 .pc-skip-link:focus { transform: translateY(0); }
 @media (max-width: 1100px) { .pc-public-nav { padding-inline: 36px; gap: 16px; } .pc-public-links { gap: 18px; } }
-@media (max-width: 767px) {
+@media (max-width: 860px) {
   .pc-public-nav { padding: 10px 16px; gap: 8px; }
   .pc-public-links { display: none; }
   .pc-public-menu { display: block; }

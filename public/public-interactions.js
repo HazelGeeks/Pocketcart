@@ -9,9 +9,31 @@ try {
   /* Language URLs work without storage. */
 }
 
-// A small enhancement for the illustrative watchlist; navigation and FAQ work without JS.
+// Reveal each example once. All content stays visible without JS or motion support.
+if (
+  document.querySelector(".pc-hero") &&
+  "IntersectionObserver" in window &&
+  window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("pc-in-view");
+      observer.unobserve(entry.target);
+    }
+  });
+  for (const example of document.querySelectorAll(
+    ".pc-comparison, .pc-list-preview, .pc-notification, .pc-steps article, .pc-download-photo",
+  )) {
+    observer.observe(example);
+  }
+}
+
+// A small enhancement for the illustrative cart; navigation and FAQ work without JS.
 document.addEventListener("click", (event) => {
-  const button = event.target instanceof Element ? event.target.closest(".pc-preview-add") : null;
+  if (!(event.target instanceof Element)) return;
+  event.target.closest(".pc-public-menu a")?.closest("details")?.removeAttribute("open");
+  const button = event.target.closest(".pc-preview-add");
   if (!button) return;
   const added = button.getAttribute("aria-pressed") !== "true";
   button.setAttribute("aria-pressed", String(added));
@@ -19,7 +41,9 @@ document.addEventListener("click", (event) => {
     "aria-label",
     button.getAttribute(added ? "data-remove-label" : "data-add-label"),
   );
-  button.textContent = `${added ? "✓" : "+"} ${button.getAttribute(added ? "data-added-text" : "data-add-text")}`;
+  const icon = button.querySelector("span");
+  icon.textContent = added ? "✓" : "+";
+  button.replaceChildren(icon, button.getAttribute(added ? "data-added-text" : "data-add-text"));
 });
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;
