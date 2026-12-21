@@ -9,7 +9,7 @@ try {
   /* Language URLs work without storage. */
 }
 
-// Reveal each example once. All content stays visible without JS or motion support.
+// Re-arm the examples only after they leave the viewport.
 if (
   document.querySelector(".pc-hero") &&
   "IntersectionObserver" in window &&
@@ -17,9 +17,7 @@ if (
 ) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("pc-in-view");
-      observer.unobserve(entry.target);
+      entry.target.classList.toggle("pc-in-view", entry.isIntersecting);
     }
   });
   for (const example of document.querySelectorAll(
@@ -27,6 +25,32 @@ if (
   )) {
     observer.observe(example);
   }
+}
+
+// Track the stationary scene, not the moving card inside it.
+const scene = document.querySelector(".pc-preview-scene");
+if (scene) {
+  const canTilt = window.matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+  let frame = 0;
+  const resetTilt = () => {
+    cancelAnimationFrame(frame);
+    scene.style.removeProperty("--pc-x");
+    scene.style.removeProperty("--pc-y");
+  };
+  scene.addEventListener("pointermove", ({ clientX, clientY, pointerType }) => {
+    if (!canTilt.matches || pointerType === "touch") return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const rect = scene.getBoundingClientRect();
+      scene.style.setProperty("--pc-x", (clientX - rect.left) / rect.width - 0.5);
+      scene.style.setProperty("--pc-y", (clientY - rect.top) / rect.height - 0.5);
+    });
+  });
+  scene.addEventListener("pointerleave", resetTilt);
+  scene.addEventListener("pointercancel", resetTilt);
+  canTilt.addEventListener("change", resetTilt);
 }
 
 // A small enhancement for the illustrative cart; navigation and FAQ work without JS.

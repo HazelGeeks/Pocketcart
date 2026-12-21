@@ -30,7 +30,12 @@ export default function HeroSection() {
           <h1>
             {c.title}
             <br />
-            <span>{c.accent}</span>
+            <span>
+              {c.accent}
+              <svg aria-hidden="true" viewBox="0 0 320 16" preserveAspectRatio="none">
+                <path pathLength="1" d="M4 12 Q136 -4 316 9" />
+              </svg>
+            </span>
           </h1>
           <p className="pc-lead">{c.intro}</p>
           <div className="pc-actions">
