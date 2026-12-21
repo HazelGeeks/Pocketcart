@@ -1,7 +1,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
 const React = require("react");
-const { renderToReadableStream } = require("react-dom/server");
+const { renderToReadableStream, renderToStaticMarkup } = require("react-dom/server");
 const { sourceModule } = require("./helpers/sourceModule.cjs");
 const content = sourceModule("src/utils/blogContent.ts", {}, { URL });
 const editor = sourceModule("src/utils/blogEditor.ts", {
@@ -37,6 +38,39 @@ const document = sourceModule(
   { URL, __PUBLIC_ANALYTICS_ID__: "" },
 );
 const sitemap = sourceModule("src/web/sitemap.ts", { "./seo": seo });
+
+test("home screen icons launch the localized public homepage in a standalone window", () => {
+  function checkIcon(src, size) {
+    const png = readFileSync(`public${src}`);
+    assert.equal(png.toString("hex", 0, 8), "89504e470d0a1a0a");
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size]);
+  }
+  for (const locale of ["en", "fr"]) {
+    const head = renderToStaticMarkup(
+      React.createElement(document.DocumentHead, {
+        seo: seo.getSEOConfig("home", locale),
+        locale,
+        cssPath: "/test.css",
+      }),
+    );
+    assert.match(head, /name="apple-mobile-web-app-title" content="PocketCart"/);
+    assert.match(head, /name="apple-mobile-web-app-capable" content="yes"/);
+    checkIcon(head.match(/rel="apple-touch-icon"[^>]*href="([^"]+)"/)[1], 180);
+    const href = head.match(/rel="manifest" href="([^"]+)"/)[1];
+    const manifest = JSON.parse(readFileSync(`public${href}`, "utf8"));
+    assert.equal(manifest.lang, locale);
+    assert.equal(manifest.name, "PocketCart");
+    assert.equal(manifest.id, "/");
+    assert.equal(manifest.start_url, seo.localizedPath("/", locale));
+    assert.equal(manifest.display, "standalone");
+    for (const size of [192, 512]) {
+      const icon = manifest.icons.find((item) => item.sizes === `${size}x${size}`);
+      assert.equal(icon.type, "image/png");
+      checkIcon(icon.src, size);
+    }
+  }
+});
+
 const row = (locale = "en", overrides = {}) => ({
   id: locale,
   slug: "shopping-plan",

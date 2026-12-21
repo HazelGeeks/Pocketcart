@@ -64,6 +64,19 @@ export function DocumentHead({
       <meta name="twitter:description" content={seo.ogDescription ?? seo.description} />
       <meta name="twitter:image" content={seo.ogImage ?? `${BASE_URL}/og-image.png`} />
       <link rel="icon" href="/favicon.png" />
+      {seo.canonical && path === "/" && (
+        <>
+          <link
+            rel="manifest"
+            href={locale === "fr" ? "/manifest-fr.webmanifest" : "/manifest.webmanifest"}
+          />
+          <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+          <meta name="mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-title" content="PocketCart" />
+          <meta name="theme-color" content="#f5f7f1" />
+        </>
+      )}
       <link rel="stylesheet" href={cssPath} />
       <script
         async
