@@ -31,7 +31,7 @@ export const marketingCopy = {
     compare: "A better price, in perspective.",
     compareBody:
       "Compare listed store prices and look back at previous sales. Decide with a little more context.",
-    compareLabel: "COMPARE STORE PRICES",
+    compareLabel: "SELECT A STORE TO COMPARE",
     example: "Illustrative preview. Prices and stores are examples.",
     best: "Lowest",
     stores: ["Store A", "Store B", "Store C"],
@@ -39,6 +39,7 @@ export const marketingCopy = {
     listBody: "Turn a good find into a plan. Keep your essentials together for your next trip.",
     listItems: ["Roma tomatoes", "Milk", "Sourdough bread"],
     listHint: "Try checking an item off the list.",
+    listComplete: "All set! Everything’s in the cart.",
     alertTitle: "Your favourites. On your radar.",
     alertDescription: "Save products to your watchlist and follow their next sale.",
     alertSample: "A little heads-up for your next shop.",
@@ -100,7 +101,7 @@ export const marketingCopy = {
     compare: "Un meilleur prix, en perspective.",
     compareBody:
       "Comparez les prix affichés et les promotions précédentes. Décidez avec un peu plus de contexte.",
-    compareLabel: "COMPARER LES PRIX",
+    compareLabel: "CHOISISSEZ UN MAGASIN",
     example: "Aperçu illustratif. Prix et magasins donnés à titre d’exemple.",
     best: "Le plus bas",
     stores: ["Magasin A", "Magasin B", "Magasin C"],
@@ -109,6 +110,7 @@ export const marketingCopy = {
       "Transformez une bonne trouvaille en plan. Regroupez vos essentiels pour votre prochaine visite.",
     listItems: ["Tomates Roma", "Lait", "Pain au levain"],
     listHint: "Essayez de cocher un article.",
+    listComplete: "Tout est dans le panier !",
     alertTitle: "Vos favoris. À portée de main.",
     alertDescription: "Enregistrez des produits et suivez leur prochaine promotion.",
     alertSample: "Un petit rappel pour vos prochaines courses.",

@@ -5,6 +5,12 @@ import { useSiteI18n } from "../i18n/siteI18n";
 export default function FeaturesSection() {
   const { locale } = useSiteI18n();
   const c = marketingCopy[locale];
+  const prices = [199, 249, 279];
+  const lowest = Math.min(...prices);
+  const money = (cents: number) => {
+    const amount = (cents / 100).toFixed(2);
+    return locale === "fr" ? `${amount.replace(".", ",")} $` : `$${amount}`;
+  };
   return (
     <section id="features" className="pc-marketing pc-features" aria-labelledby="pc-features-title">
       <div className="pc-container">
@@ -30,16 +36,13 @@ export default function FeaturesSection() {
                 </strong>
               </div>
               {c.stores.map((store, i) => (
-                <div className={`pc-store-row ${i === 0 ? "pc-store-best" : ""}`} key={store}>
-                  <span className="pc-store-letter">{String.fromCharCode(65 + i)}</span>
+                <label className={`pc-store-row ${prices[i] === lowest ? "pc-store-best" : ""}`} key={store}>
+                  <input type="radio" name="preview-store" value={store} defaultChecked={prices[i] === lowest} />
+                  <span className="pc-store-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
                   <span>{store}</span>
-                  {i === 0 && <small>{c.best}</small>}
-                  <strong>
-                    {locale === "fr"
-                      ? ["1,99 $", "2,49 $", "2,79 $"][i]
-                      : ["$1.99", "$2.49", "$2.79"][i]}
-                  </strong>
-                </div>
+                  <small>{prices[i] === lowest ? c.best : `+${money(prices[i] - lowest)}`}</small>
+                  <strong>{money(prices[i])}</strong>
+                </label>
               ))}
             </div>
             <small className="pc-example-note">{c.example}</small>
@@ -59,7 +62,10 @@ export default function FeaturesSection() {
                   <small>× 1</small>
                 </label>
               ))}
-              <span className="pc-list-caption">{c.listHint}</span>
+              <span className="pc-list-caption" aria-live="polite">
+                <span>{c.listHint}</span>
+                <strong>{c.listComplete}</strong>
+              </span>
             </div>
           </article>
           <article className="pc-alert-card">
