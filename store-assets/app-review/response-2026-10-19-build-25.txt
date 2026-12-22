@@ -1,0 +1,27 @@
+Hello App Review Team,
+
+We are resubmitting PocketCart 1.0 with build 1.0.0 (25). Below are answers to all five questions in your October 8 message regarding Guideline 2.1(b).
+
+1. Who uses paid subscriptions?
+No users use paid subscriptions in this release. PocketCart is free to download and its available features require no payment. It helps shoppers compare available grocery prices, plan shopping, and track food at home.
+
+2. Where can users purchase subscriptions?
+Nowhere in this release. There is no subscription purchase button, checkout, external payment link, or donation link in the app. No subscription products or in-app purchases are listed in App Store Connect. Any future paid offering would be a separate update submitted for review using Apple's In-App Purchase system.
+
+3. Which previously purchased subscriptions can users access?
+None are offered to users in this release. The Account plan screen retains subscription-status, Restore purchases, and Manage subscription controls from preparatory billing integration. These controls do not offer a purchase or unlock paid content in this release. The screen states that product alerts, food storage, and expiry reminders are free; no subscription is required. Our earlier reference to "existing subscriptions" described retained integration controls, not a currently sold subscription service.
+
+4. What paid content or features are unlocked without In-App Purchase?
+None. There are no paid feature unlocks, paid access codes, or external subscription purchases. Product alerts, food inventory, and expiry reminders are free. Cart supports up to 10 distinct products; the app does not offer a paid upgrade to that limit.
+
+5. Can users purchase physical goods or services together with digital content?
+No. PocketCart does not sell groceries, take orders, process payments, or bundle physical goods with digital content. The Cart is a shopping-planning list. Displayed grocery prices are informational; shoppers make any grocery purchase separately from retailers.
+
+Review access and navigation:
+Browse Home without signing in. Use the review credentials in App Review Information for synced features. Home shows products, store prices, and price history. Cart manages the shopping list. My Freezer manages food and expiry dates. Account > Features contains Map and Receipts. Map supports city/postal-code search without location access. Receipts allows manual entry and optional photos; photo extraction asks for confirmation before sending the selected image to OpenAI. Account > Family provides private household sharing. Delete Account is under Account > Account actions.
+
+Camera, location, and notifications are optional. Camera pre-permission actions say "Continue"; manual receipt entry remains available. Food Scan is temporarily unavailable and its entry point is hidden. External donation links were removed from the app and linked support page.
+
+Supabase provides authentication, data, private receipt storage, and server functions. Apple/Google provide sign-in, Expo/APNs provide optional notifications, and Cloudflare hosts public pages. RevenueCat/Apple integration supports the retained billing-status controls described above. Administrators maintain grocery records from retailer flyers and product catalogues, including PriceSmart Foods, H Mart, and Hannam Supermarket, with product photos also from public manufacturer catalogues. Coverage and prices vary by store and date.
+
+Thank you.

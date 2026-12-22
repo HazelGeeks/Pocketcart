@@ -6,6 +6,8 @@ Play service account files, keystores, or private reviewer credentials.
 
 ## Files
 
+- `creative/en-US/`: minimal English Header and Search Results artwork, generation
+  prompt, exact upload formats, and preview verification from October 19, 2026.
 - `metadata/en-US.json`: listing copy, URLs, data-safety baseline, and review
   note draft.
 - `google-play/feature-graphic.svg`: editable source for the Google Play
@@ -16,6 +18,10 @@ Play service account files, keystores, or private reviewer credentials.
 - `app-privacy.md`: privacy questionnaire evidence and disclosure rationale.
 - `app-review/`: review response drafts, recording checklist and dated device QA
   or crash evidence. Draft placeholders are not ready for submission.
+- `app-review/submission-2026-10-19.md`: build 25 resubmission, latest rejection
+  analysis, validation limits, and observed Waiting for Review status.
+  The [October 19 reply](app-review/response-2026-10-19-build-25.txt) preserves
+  the text submitted for build 25 and saved in `metadata/en-US.json` as `reviewNotes`.
 
 Listing fields belong in `metadata/en-US.json`. For a build with the public Feed
 tab, use the [2026-11-30 App Review draft](app-review/response-draft.txt) and the
