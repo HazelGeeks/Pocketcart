@@ -134,6 +134,68 @@ test("RSA verification accepts valid signatures and rejects nested DigestAlgorit
   }
 });
 
+function writePatchedCopy(root, patch) {
+  const install = `node_modules/${patch.package}`;
+  fs.mkdirSync(path.join(root, install, path.dirname(patch.file)), { recursive: true });
+  fs.copyFileSync(
+    path.join(__dirname, "..", install, patch.file),
+    path.join(root, install, patch.file),
+  );
+  fs.writeFileSync(
+    path.join(root, install, "package.json"),
+    JSON.stringify({ version: patch.version }),
+  );
+}
+
+test("omit-dev skips only absent dev copies with reviewed lockfile versions", async (t) => {
+  const { checkSecurityPatches } = await import("../scripts/apply-security-patches.mjs");
+  const patches = require("../scripts/security-patches.json");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "pocketcart-omit-dev-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const packages = {};
+  const dev = patches.find((patch) => patch.package === "eas-cli");
+  const devPath = `node_modules/${dev.package}`;
+  for (const patch of patches) {
+    packages[`node_modules/${patch.package}`] = { version: patch.version };
+    if (patch !== dev) writePatchedCopy(root, patch);
+  }
+  const saveLock = () =>
+    fs.writeFileSync(path.join(root, "package-lock.json"), JSON.stringify({ packages }));
+  const verify = (env) => checkSecurityPatches({ root, env });
+  const omit = { npm_config_omit: "optional\n\ndev" };
+
+  saveLock();
+  assert.throws(() => verify(omit), /ENOENT/);
+  packages[devPath].dev = true;
+  saveLock();
+  assert.equal(verify(omit), patches.length - 1);
+  assert.equal(
+    verify({ NODE_ENV: "production", npm_command: "ci", npm_lifecycle_event: "postinstall" }),
+    patches.length - 1,
+  );
+  for (const env of [
+    {},
+    { NODE_ENV: "production" },
+    { npm_config_omit: "optional" },
+    { ...omit, npm_config_include: "dev" },
+  ]) {
+    assert.throws(() => verify(env), /ENOENT/);
+  }
+
+  packages[devPath].version = "unreviewed";
+  saveLock();
+  assert.throws(() => verify(omit), /Review security backport/);
+  packages[devPath].version = dev.version;
+  saveLock();
+
+  fs.mkdirSync(path.join(root, devPath));
+  assert.throws(() => verify(omit), /ENOENT/);
+  writePatchedCopy(root, dev);
+  assert.equal(verify(omit), patches.length);
+  fs.appendFileSync(path.join(root, devPath, dev.file), "\n// changed");
+  assert.throws(() => checkSecurityPatches({ root, env: omit, apply: true }), /unexpected source/);
+});
+
 test("security patch verification fails for unpatched, changed and nested dependency copies", async () => {
   const { checkSecurityPatches } = await import("../scripts/apply-security-patches.mjs");
   const patches = require("../scripts/security-patches.json");
@@ -143,15 +205,7 @@ test("security patch verification fails for unpatched, changed and nested depend
     for (const patch of patches) {
       const install = `node_modules/${patch.package}`;
       lock.packages[install] = { version: patch.version };
-      fs.mkdirSync(path.join(root, install, path.dirname(patch.file)), { recursive: true });
-      fs.copyFileSync(
-        path.join(__dirname, "..", install, patch.file),
-        path.join(root, install, patch.file),
-      );
-      fs.writeFileSync(
-        path.join(root, install, "package.json"),
-        JSON.stringify({ version: patch.version }),
-      );
+      writePatchedCopy(root, patch);
     }
     const saveLock = () =>
       fs.writeFileSync(path.join(root, "package-lock.json"), JSON.stringify(lock));

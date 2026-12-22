@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { lstatSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -9,10 +9,27 @@ const patches = JSON.parse(
 );
 const sha256 = (content) => createHash("sha256").update(content).digest("hex");
 
+function omitsDevDependencies(env) {
+  const hasDev = (value) => value?.split(/[\s,]+/).includes("dev");
+  if (hasDev(env.npm_config_include)) return false;
+  if (env.npm_config_omit) return hasDev(env.npm_config_omit);
+  // npm can leave its default omit list unset when NODE_ENV is already production.
+  return (
+    env.NODE_ENV === "production" &&
+    env.npm_lifecycle_event === "postinstall" &&
+    (env.npm_command === "ci" || env.npm_command === "install")
+  );
+}
+
 // Check every installed copy listed by npm, including nested copies. Unknown
 // versions/source fail closed so an upgrade requires reviewing these backports.
-export function checkSecurityPatches({ apply = false, root = projectRoot } = {}) {
+export function checkSecurityPatches({
+  apply = false,
+  root = projectRoot,
+  env = process.env,
+} = {}) {
   const lock = JSON.parse(readFileSync(join(root, "package-lock.json"), "utf8"));
+  const omitDev = omitsDevDependencies(env);
   let checked = 0;
   for (const patch of patches) {
     const installs = Object.entries(lock.packages).filter(
@@ -21,10 +38,18 @@ export function checkSecurityPatches({ apply = false, root = projectRoot } = {})
     );
     if (installs.length === 0) throw new Error(`Missing security dependency: ${patch.package}`);
     for (const [path, record] of installs) {
-      const installed = JSON.parse(readFileSync(join(root, path, "package.json"), "utf8"));
-      if (record.version !== patch.version || installed.version !== patch.version) {
-        throw new Error(`Review security backport for ${path}: expected ${patch.version}`);
+      const versionError = `Review security backport for ${path}: expected ${patch.version}`;
+      if (record.version !== patch.version) throw new Error(versionError);
+      // A partial install (even an empty directory or dangling link) must still fail.
+      if (
+        omitDev &&
+        record.dev === true &&
+        !lstatSync(join(root, path), { throwIfNoEntry: false })
+      ) {
+        continue;
       }
+      const installed = JSON.parse(readFileSync(join(root, path, "package.json"), "utf8"));
+      if (installed.version !== patch.version) throw new Error(versionError);
       const target = join(root, path, patch.file);
       const content = readFileSync(target, "utf8");
       if (sha256(content) !== patch.afterSha256) {
