@@ -19,8 +19,8 @@
       "supportsTablet": false,
       "usesAppleSignIn": true,
       "bundleIdentifier": "com.pocketcart.app",
-      "version": "1.0.1",
-      "buildNumber": "26",
+      "version": "1.0.3",
+      "buildNumber": "29",
       "entitlements": {
         "keychain-access-groups": [
           "$(AppIdentifierPrefix)$(CFBundleIdentifier)"
