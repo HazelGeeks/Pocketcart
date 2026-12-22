@@ -1,44 +1,39 @@
 # PocketCart Store Assets
 
-This folder contains store-submission copy and static assets that should stay in
-source control. Do not commit certificates, App Store Connect API keys, Google
-Play service account files, keystores, or private reviewer credentials.
+## iOS 1.0.3 (29) · English (U.S.)
 
-## Files
+- Use [App Review Notes](app-review/response-draft.txt) for the review team.
+  The text matches `reviewNotes` in [the English listing](metadata/en-US.json).
+  Use `whatsNew` for the public What's New field.
+- Upload the [three iPhone screenshots](screenshots/README.md) in filename order.
+  They show the same product in the catalog, on its detail page and in Cart.
+- Select build 29 in App Store Connect. Check that the dedicated review account
+  works and enter credentials only in the sign-in fields under App Review
+  Information. Verify the notification history before relying on existing
+  examples. A new alert may take time to arrive.
+- Use the [recording checklist](app-review/recording-checklist-ko.md) if Apple
+  asks for a demonstration. Record upload and submission status separately.
 
-- `creative/en-US/`: minimal English Header and Search Results artwork, generation
-  prompt, exact upload formats, and preview verification from October 19, 2026.
-- `metadata/en-US.json`: listing copy, URLs, data-safety baseline, and review
-  note draft.
-- `google-play/feature-graphic.svg`: editable source for the Google Play
-  feature graphic.
-- `google-play/feature-graphic.jpg`: upload-ready 1024 x 500 feature graphic.
-- `screenshots/README.md`: capture provenance and dated upload evidence; two iOS
-  screenshots are committed under `screenshots/ios-6.9/`.
-- `app-privacy.md`: privacy questionnaire evidence and disclosure rationale.
-- `app-review/`: review response drafts, recording checklist and dated device QA
-  or crash evidence. Draft placeholders are not ready for submission.
-- `app-review/submission-2026-10-19.md`: build 25 resubmission, latest rejection
-  analysis, validation limits, and observed Waiting for Review status.
-  The [October 19 reply](app-review/response-2026-10-19-build-25.txt) preserves
-  the text submitted for build 25 and saved in `metadata/en-US.json` as `reviewNotes`.
+Keep reviewer credentials, certificates, API keys, Google Play service account
+files and keystores out of source control.
 
-Listing fields belong in `metadata/en-US.json`. For a build with the public Feed
-tab, use the [2026-11-30 App Review draft](app-review/response-draft.txt) and the
-[recording checklist](app-review/recording-checklist-ko.md). Match the feature
-descriptions, footage and completed placeholders to the selected binary before
-copying the reply or Notes into App Store Connect.
+## Reference material
 
-## Validate
+- [Creative assets](creative/en-US/README.md) document the English Header and
+  Search Results artwork and its October 19, 2026 preview.
+- [Privacy disclosures](app-privacy.md) record the questionnaire evidence.
+- `google-play/feature-graphic.svg` is the editable source for the 1024 × 500
+  `google-play/feature-graphic.jpg`.
+- The [October 19 reply](app-review/response-2026-10-19-build-25.txt) and
+  [submission record](app-review/submission-2026-10-19.md) document build 25.
+  The [October 3 record](../docs/archive/2026-10-03-app-review-build-21.md)
+  covers the earlier camera permission and donation review.
 
-```bash
-npm run release:store-assets:check
-```
+## Validation
 
-The validator checks metadata length limits and basic image dimensions. It does
-not enforce screenshot completeness, review placeholder removal, or consistency
-with the selected submission build. A passing check is not final submission
-approval. See the [operations guide](../docs/operations-guide.md) for the current
-review and remaining maintenance work.
-The [2026-10-03 build 21 record](../docs/archive/2026-10-03-app-review-build-21.md)
-contains the original camera permission and donation rejection, fixes and QA evidence.
+Run `npm run release:store-assets:check` to check listing lengths, review note
+consistency and byte limit, image dimensions and iPhone screenshot count.
+Run `npm run release:store-assets:live-check` to also check public URLs.
+Verify the selected binary, visual content, account access and upload status
+in App Store Connect before submission. See the
+[operations guide](../docs/operations-guide.md) for release procedures.

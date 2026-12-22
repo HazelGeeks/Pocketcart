@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const args = new Set(process.argv.slice(2));
 const liveOnly = args.has("--live-only");
@@ -114,6 +114,31 @@ function expectMinPortrait(path, minWidth, minHeight, label) {
   }
 }
 
+function checkIphoneScreenshots() {
+  const folder = "store-assets/screenshots/ios-6.9";
+  const images = existsSync(folder)
+    ? readdirSync(folder).filter((name) => /\.(png|jpe?g)$/i.test(name))
+    : [];
+  if (images.length < 1 || images.length > 10) {
+    fail(`Expected 1 to 10 iPhone screenshots in ${folder}, found ${images.length}`);
+  }
+  // App Store Connect accepts these large Dynamic Island display sizes in either orientation.
+  const sizes = new Set(["1260x2736", "1290x2796", "1320x2868"]);
+  for (const image of images) {
+    const dimensions = getImageDimensions(`${folder}/${image}`);
+    if (!dimensions) {
+      fail(`Unreadable iPhone screenshot: ${image}`);
+      continue;
+    }
+    const { width, height } = dimensions;
+    if (!sizes.has([width, height].sort((a, b) => a - b).join("x"))) {
+      fail(`Unsupported large iPhone screenshot size for ${image}: ${width} x ${height}`);
+    } else {
+      pass(`iPhone screenshot ${image}: ${width} x ${height}`);
+    }
+  }
+}
+
 function expectTextLength(value, max, label, min = 1) {
   if (typeof value !== "string") {
     fail(`${label} must be a string`);
@@ -153,6 +178,7 @@ if (!liveOnly) {
   expectImageSize("store-assets/google-play/feature-graphic.jpg", 1024, 500, "Google Play feature graphic");
   requireFile("store-assets/google-play/feature-graphic.svg");
   requireFile("store-assets/screenshots/README.md");
+  checkIphoneScreenshots();
 }
 
 let metadata = null;
@@ -172,6 +198,13 @@ if (metadata && !liveOnly) {
   expectTextLength(metadata.promotionalText, 170, "App Store promotional text");
   expectTextLength(metadata.fullDescription, 4000, "Store full description", 80);
   expectTextLength(metadata.reviewNotes, 4000, "Store review notes", 80);
+  if (typeof metadata.reviewNotes === "string" && Buffer.byteLength(metadata.reviewNotes, "utf8") > 4000) {
+    fail("App Review notes exceed 4,000 UTF-8 bytes");
+  }
+  const notesPath = "store-assets/app-review/response-draft.txt";
+  if (requireFile(notesPath) && readFileSync(notesPath, "utf8").trim() !== metadata.reviewNotes) {
+    fail("App Review notes must match the English store metadata");
+  }
 
   for (const urlField of ["supportUrl", "marketingUrl", "privacyPolicyUrl", "termsUrl", "accountDeletionUrl"]) {
     if (typeof metadata[urlField] === "string" && metadata[urlField].startsWith("https://")) {
@@ -219,7 +252,7 @@ if (checkLiveUrls && metadata) {
   }
 }
 
-if (!liveOnly) warn("Real iOS and Android screenshots still need to be captured from release/TestFlight/internal testing builds before store submission.");
+if (!liveOnly) warn("Android screenshots still need to be checked before a Google Play submission.");
 
 for (const item of findings) {
   const marker = item.level === "pass" ? "PASS" : item.level === "warn" ? "WARN" : "FAIL";

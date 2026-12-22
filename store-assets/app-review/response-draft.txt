@@ -1,34 +1,27 @@
-PocketCart App Review notes for builds with Feed (drafted 2026-11-30)
+PocketCart 1.0.3 (29) for iPhone
 
-Hello App Review Team,
+What's changed
+Tapping a price notification now opens the product it refers to. A flyer notification opens the current deals for that retailer. We tested both paths with real remote notifications on an iPhone 17 Pro running iOS 27.2.1 through TestFlight.
 
-1. Recording and testing
-Recording: [VIDEO LINK OR ATTACHMENT NAME]
-Version/build shown in the recording: [VERSION AND BUILD NUMBER]
-Device/OS: [DEVICE AND OS]
+Getting started
+You can skip location and notification access during setup. Open Home to browse grocery deals at supported Canadian stores. Tap a product to see its price and price history. Add products to Cart to plan a shopping trip. Prices and coverage vary by retailer, location and date.
 
-2. Purpose and audience
-PocketCart helps shoppers at supported Canadian grocery stores compare available prices, plan shopping, and track food at home. Coverage and prices vary by retailer, location and date. It does not sell groceries or process grocery orders.
+To test alerts
+1. Sign in under Account using the review account in App Review Information.
+2. In Account, scroll to Preferences and turn on Price notifications. Allow notifications in iOS.
+3. From Home, open a product and tap "Notify me when on sale". For a product already being watched, tap "Alert enabled · Manage" to manage the alert.
+4. Tap the bell on Home to open Notifications. Under Activity, tap a product alert for the product details or a flyer update for the retailer's deals. The same destinations open from iOS notifications while the app is in the background or closed.
 
-3. Access and features
-Browse Home without an account. Cart supports up to 10 distinct products. Product alerts, food storage and expiry reminders are free.
-Open Feed to browse public posts. Signed-in shoppers can publish text or photos, comment and like posts. Open a post’s options and choose Share to view its public link in a browser. Authors can delete their own posts from the same menu.
-Sign in from Account with the dedicated review credentials in App Review Information. Under Account > Features, Store map supports city or postal-code search. Receipts supports manual entry and optional photos. Continue opens the camera permission request. If access is declined, manual entry remains available. Users confirm before sending a photo to OpenAI and can correct the extracted items before saving.
-Account > Family provides invitation-only Cart and food-inventory sharing. Members can leave, and the family owner can remove members or cancel invitations. Receipts remain personal.
-Account > Account actions > Delete Account removes the account. The subscription screen retains Restore purchases and Manage subscription for existing users; it offers no new purchase button. There are no external donations or payment links.
+Enabling alerts does not immediately send a notification. Activity depends on the account's history, qualifying sales and published flyers. An account with no matching alerts may have an empty Activity list.
 
-4. External services
-Supabase: authentication, database, private receipt storage and server functions.
-Apple/Google: sign-in. OpenAI: optional receipt extraction after confirmation.
-Expo/APNs: optional notifications. Platform maps: store search.
-Cloudflare: public website, shared Feed posts and legal/support pages. RevenueCat/Apple: existing subscription status/restoration.
-Grocery price, image and flyer sources: [ACTUAL SOURCES AND HOW DATA IS OBTAINED].
+Other features
+- Freezer tracks food, quantities and expiry reminders. Under Account > Family, users can share their cart and food inventory by invitation. Receipts stay personal.
+- Feed shows public posts. Signed-in users can publish text or photos, comment and like posts. A post's menu lets users share a public link or delete their own post.
+- Under Account > Features, Store map supports city or postal code search without location access. Receipts supports manual entry without camera access. Photo extraction is optional. The user confirms before a receipt photo is sent to OpenAI and can correct the results before saving.
+- To delete an account, open Account > Account actions > Delete Account and confirm.
 
-5. Regional differences
-Store availability: [TERRITORIES VERIFIED FOR THIS SUBMISSION]. Grocery coverage varies by store and date.
+Data and services
+Administrators maintain prices from retailer flyers and catalogues. Product images also come from manufacturer catalogues. Supabase handles accounts, sync and receipt storage. Expo and Apple deliver optional notifications. Cloudflare hosts shared post links and support pages. The app uses RevenueCat for purchase status and restoration.
 
-6. Third-party content rights
-PocketCart does not provide regulated medical or financial services.
-Content authorization: [ACTUAL LICENSE, PERMISSION OR OTHER RIGHTS BASIS; IDENTIFY SUPPORTING DOCUMENTS].
-
-Thank you.
+Business model
+PocketCart is free to download. It compares prices and helps people plan purchases. It does not sell groceries, take orders or process payments. Cart holds up to 10 distinct products. Sale alerts, food storage and reminders are free. Pocketcart Plus displays status and restore/manage controls for previous purchases. This build offers no new paid upgrades, external checkout or donation links.
