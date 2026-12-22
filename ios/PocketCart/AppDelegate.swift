@@ -11,6 +11,23 @@ class AppDelegate: ExpoAppDelegate {
   var reactNativeFactory: RCTReactNativeFactory?
   var launchOptions: [UIApplication.LaunchOptionsKey: Any]?
 
+  // Expo implements both optional callbacks even when the app has no background tasks.
+  // UIKit uses responds(to:) to discover them. Regular notification delivery and
+  // taps use UNUserNotificationCenterDelegate and scene connection options.
+  override func responds(to aSelector: Selector!) -> Bool {
+    let requiredMode: String
+    if aSelector == #selector(ExpoAppDelegate.application(_:performFetchWithCompletionHandler:)) {
+      requiredMode = "fetch"
+    } else if aSelector == #selector(ExpoAppDelegate.application(_:didReceiveRemoteNotification:fetchCompletionHandler:)) {
+      requiredMode = "remote-notification"
+    } else {
+      return super.responds(to: aSelector)
+    }
+
+    let modes = Bundle.main.object(forInfoDictionaryKey: "UIBackgroundModes") as? [String]
+    return modes?.contains(requiredMode) == true && super.responds(to: aSelector)
+  }
+
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
