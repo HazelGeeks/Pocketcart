@@ -23,7 +23,7 @@ import { NativeHomeTab } from "../components/nativeApp/NativeHomeTab";
 import { NativeListTabs } from "../components/nativeApp/NativeListTabs";
 import { NativeMapTab } from "../components/nativeApp/NativeMapTab";
 import { NativeBottomTabs, NativeContextHeader } from "../components/nativeApp/NativeShell";
-import useFlyerNotificationNavigation from "../hooks/useFlyerNotificationNavigation";
+import useSaleAlertNavigation from "../hooks/useSaleAlertNavigation";
 import useFreezerReminders from "../hooks/useFreezerReminders";
 import useFavoriteStores from "../hooks/useFavoriteStores";
 import useLayout from "../hooks/useLayout";
@@ -106,7 +106,6 @@ function NativeAppContent() {
     catalog.setOnSaleOnly(true);
     catalog.setRetailerFilter(ids, name);
   }, [catalog.setQuery, catalog.setCategory, catalog.setOnSaleOnly, catalog.setRetailerFilter]);
-  const openFlyerStore = useFlyerNotificationNavigation(account.profile?.id ?? null, showFlyerDeals, shell.showToast);
   const openFreezerReminder = React.useCallback(() => { shell.setActiveTab("freezer"); }, [shell.setActiveTab]);
   useFreezerReminders(account.profile?.id ?? null, openFreezerReminder);
   const navigation = useNativeBackNavigation({
@@ -136,6 +135,9 @@ function NativeAppContent() {
     catalog.setRoute("catalog");
     shell.openAlerts();
   }, [catalog.setRoute, shell.openAlerts]);
+  const openFlyerStore = useSaleAlertNavigation(
+    account.profile?.id ?? null, showFlyerDeals, openAlertProduct, openAlerts, shell.showToast,
+  );
   const header = getNativeHeaderContent({
     accountRoute: account.displayRoute,
     activeTab: shell.activeTab,
