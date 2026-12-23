@@ -1,0 +1,11 @@
+Hello App Review Team,
+
+We confirm that PocketCart 1.0.3 (build 29) does not contain advertising. The Advertising answer in Age Ratings is No.
+
+Retailers and brands do not pay for listings, rankings, posts or notifications. PocketCart receives no affiliate commissions. The grocery prices and flyer discounts on Home help shoppers compare prices. You can select Lowest price or Biggest drop, open an item to see its price history, and filter by store. Optional alerts lead to a product or a store's deals.
+
+RevenueCat is included for purchase status and restoration. Its library contains optional ad event reporting methods. PocketCart does not call those methods or serve ads.
+
+We have added this clarification to App Review Information under Notes. Please continue the review of build 29.
+
+Thank you.

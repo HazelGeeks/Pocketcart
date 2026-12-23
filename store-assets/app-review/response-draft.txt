@@ -1,5 +1,12 @@
 PocketCart 1.0.3 (29) for iPhone
 
+Advertising and age rating
+PocketCart does not contain advertising. No retailer or brand pays us to display, rank or promote products, stores, flyers or posts, or to send notifications. We receive no affiliate commissions.
+
+Home shows grocery prices collected from retailer flyers and catalogues for comparison. Shoppers can sort by Lowest price or Biggest drop and filter by store. Price and flyer alerts are optional and open the relevant product or store's deals. The Feed contains community posts. None of these placements are paid.
+
+RevenueCat is included for purchase status and restoration. Its library contains optional ad event reporting methods. PocketCart does not call those methods or serve ads.
+
 What's changed
 Tapping a price notification now opens the product it refers to. A flyer notification opens the current deals for that retailer. We tested both paths with real remote notifications on an iPhone 17 Pro running iOS 27.2.1 through TestFlight.
 

@@ -7,6 +7,10 @@
   Use `whatsNew` for the public What's New field.
 - Upload the [three iPhone screenshots](screenshots/README.md) in filename order.
   They show the same product in the catalog, on its detail page and in Cart.
+- For the build 29 advertising question, use the [reply to App Review](app-review/response-2026-12-23-build-29.txt)
+  with the updated Notes. The owner confirmed no paid promotions or affiliate
+  commissions. Keep Advertising set to No for this build. Recheck the answer
+  before introducing paid placements.
 - Select build 29 in App Store Connect. Check that the dedicated review account
   works and enter credentials only in the sign-in fields under App Review
   Information. Verify the notification history before relying on existing
