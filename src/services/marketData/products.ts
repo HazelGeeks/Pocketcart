@@ -2,14 +2,12 @@ import { collectPagedRows } from "../../utils/paginatedQuery";
 import { canonicalProductCategory, productCategoryQueryValues } from "../../utils/productCategory";
 import { hasSupabaseEnv, supabase } from "../supabaseClient";
 import { FALLBACK_PRODUCTS } from "./fallbacks";
-import type { ProductPriceSummary } from "./priceSummaries";
-import { listProductPriceSummaries } from "./prices";
+import { listProductPriceSummaries, type ProductPriceSummary } from "./priceSummaries";
 import { matchesProductFilter } from "./shared";
 import type { MarketProduct, ProductRow, ServiceResult } from "./types";
 
 const PRODUCT_SELECT = "id, korean_name, english_name, category, unit, thumbnail_url";
 const PRODUCT_CACHE_TTL_MS = 60_000;
-const CATEGORY_CACHE_TTL_MS = 10 * 60_000;
 
 type ProductQueryError = { message: string };
 type ProductListParams = {
@@ -26,7 +24,6 @@ const productResultCache = new Map<
   { expiresAt: number; result: ServiceResult<MarketProduct[]> }
 >();
 const productRequestCache = new Map<string, Promise<ServiceResult<MarketProduct[]>>>();
-let categoryResultCache: { expiresAt: number; result: ServiceResult<string[]> } | null = null;
 
 export function normalizeProductSearch(value?: string): string {
   return (value ?? "")
@@ -272,70 +269,4 @@ export async function listProducts(
     .finally(() => productRequestCache.delete(key));
   productRequestCache.set(key, request);
   return request;
-}
-
-export async function listProductCategories(): Promise<ServiceResult<string[]>> {
-  if (!hasSupabaseEnv || !supabase) {
-    return {
-      data: [
-        ...new Set(FALLBACK_PRODUCTS.map((item) => canonicalProductCategory(item.category))),
-      ].sort((a, b) => a.localeCompare(b)),
-      error: null,
-    };
-  }
-
-  if (categoryResultCache && categoryResultCache.expiresAt > Date.now()) {
-    return categoryResultCache.result;
-  }
-
-  const client = supabase;
-  let categoriesQuery = await collectPagedRows<{ category: string }, ProductQueryError>(
-    async (from, to) => {
-      const response = await client.rpc("list_product_categories").range(from, to);
-      return {
-        data: ((response.data ?? []) as unknown) as { category: string }[],
-        error: response.error,
-      };
-    },
-  );
-  const rpcErrorText = categoriesQuery.error?.message.toLowerCase() ?? "";
-  const isMissingRpc =
-    rpcErrorText.includes("list_product_categories") &&
-    (rpcErrorText.includes("does not exist") ||
-      rpcErrorText.includes("could not find") ||
-      rpcErrorText.includes("schema cache") ||
-      rpcErrorText.includes("pgrst202"));
-  if (isMissingRpc) {
-    categoriesQuery = await collectPagedRows<{ category: string }, ProductQueryError>(
-    async (from, to) => {
-      const response = await client
-        .from("products")
-        .select("category")
-        .order("category", { ascending: true })
-        .range(from, to);
-      return {
-        data: (response.data ?? []) as { category: string }[],
-        error: response.error,
-      };
-    },
-    );
-  }
-
-  const categories = [
-    ...new Set(
-      categoriesQuery.data.map((item) => canonicalProductCategory(item.category)).filter(Boolean),
-    ),
-  ].sort((a, b) => a.localeCompare(b));
-
-  const result = {
-    data: categories,
-    error: categoriesQuery.error?.message ?? null,
-  };
-  if (!result.error) {
-    categoryResultCache = {
-      expiresAt: Date.now() + CATEGORY_CACHE_TTL_MS,
-      result,
-    };
-  }
-  return result;
 }

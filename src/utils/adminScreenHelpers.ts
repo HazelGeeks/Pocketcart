@@ -11,7 +11,6 @@ export {
   productsToCsv,
   storesToCsv,
 } from "./adminCsvFiles";
-export { PRODUCT_IMPORT_HEADERS } from "./productCsvHeaders";
 
 export type OverviewCard = {
   id: string;

@@ -22,7 +22,7 @@ export type Receipt = ReceiptValues & {
   deleted_at: string | null;
 };
 export type ReceiptPeriod = "day" | "week" | "month";
-export const MAX_RECEIPT_CENTS = 100_000_000;
+const MAX_RECEIPT_CENTS = 100_000_000;
 export const RECEIPT_CURRENCIES = ["CAD", "USD", "EUR", "GBP", "AUD"] as const;
 
 // Parse decimal text as integer cents; never silently round a mistyped third decimal.

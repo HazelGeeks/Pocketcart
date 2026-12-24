@@ -1,4 +1,4 @@
-export const NEARBY_STORE_RADIUS_KM = 100;
+const NEARBY_STORE_RADIUS_KM = 100;
 
 export type StoreDistanceScope =
   | "unlocated"

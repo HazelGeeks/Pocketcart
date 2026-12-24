@@ -11,7 +11,7 @@ import {
   type ManagedBlogPost,
 } from "../utils/blogEditor";
 
-export function emptyBlogDraft(): BlogDraft {
+function emptyBlogDraft(): BlogDraft {
   return {
     slug: "",
     locale: "en",

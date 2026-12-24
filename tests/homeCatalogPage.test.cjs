@@ -34,6 +34,18 @@ test("home forwards the opaque price cursor and keeps total, categories and favo
   assert.equal(result.next, null);
 });
 
+test("an empty filtered page includes categories without a second catalog request", async () => {
+  const calls = [];
+  const fetch = service(async (name, args) => {
+    calls.push([name, args.p_category]);
+    return { data: { items: [], categories: ["Produce", "Dairy"], total: 0, next: null }, error: null };
+  });
+  const result = await fetch({ ...defaultQuery, category: "Snacks" }, null, 24);
+  assert.deepEqual(calls, [["list_home_catalog_page", "Snacks"]]);
+  assert.equal(result.products.length, 0);
+  assert.deepEqual(Array.from(result.categories), ["Dairy", "Produce"]);
+});
+
 test("older databases retain local pagination and store filtering; transient errors remain retriable", async () => {
   let rpcCalls = 0;
   const fetch = service(async () => {

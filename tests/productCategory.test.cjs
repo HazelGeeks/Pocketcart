@@ -70,14 +70,3 @@ test("database migration cleans existing rows and prevents category drift", () =
     assert.match(source, /a746db80-efd4-4517-bf9c-cfe3e24a7e9e/);
   }
 });
-
-test("home category lookup avoids loading price summaries", () => {
-  const productsService = fs.readFileSync("src/services/marketData/products.ts", "utf8");
-  const categoryFunction = productsService.slice(
-    productsService.indexOf("export async function listProductCategories"),
-  );
-
-  assert.match(categoryFunction, /rpc\("list_product_categories"\)/);
-  assert.match(categoryFunction, /\.select\("category"\)/);
-  assert.doesNotMatch(categoryFunction, /listProductPriceSummaries/);
-});

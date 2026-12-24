@@ -1,4 +1,4 @@
-export const RECENT_SEARCH_LIMIT = 10;
+const RECENT_SEARCH_LIMIT = 10;
 
 export function cleanSearch(value: string) {
   return value.trim().replace(/\s+/g, " ").slice(0, 80);

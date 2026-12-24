@@ -1,5 +1,6 @@
 export * from "./types";
 export * from "./products";
 export * from "./stores";
-export * from "./prices";
+export { listProductPriceDetails } from "./priceDetails";
+export { listLatestStorePricesForProducts } from "./storePrices";
 export * from "./homePage";
