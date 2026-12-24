@@ -197,6 +197,7 @@ if (metadata && !liveOnly) {
   expectTextLength(metadata.shortDescription, 80, "Google Play short description");
   expectTextLength(metadata.promotionalText, 170, "App Store promotional text");
   expectTextLength(metadata.fullDescription, 4000, "Store full description", 80);
+  expectTextLength(metadata.whatsNew, 4000, "iOS What's New");
   expectTextLength(metadata.reviewNotes, 4000, "Store review notes", 80);
   if (typeof metadata.reviewNotes === "string" && Buffer.byteLength(metadata.reviewNotes, "utf8") > 4000) {
     fail("App Review notes exceed 4,000 UTF-8 bytes");

@@ -68,3 +68,26 @@ photos remain account-linked, so keep Photos or Videos â†’ Linked to identity â†
 The app and linked support-page source no longer contain external donation links.
 The revised website, native build and corresponding App Store Connect answers
 still require deployment/verification; local edits do not update those services.
+
+## iOS 1.0.2 Feed review draft
+
+Feed posts, attached photos and comments are public. Readers can open shared
+post links without an account. Choosing Anonymous hides the post byline while
+the service retains the account ID for ownership and deletion. Comments show
+an author label. The service links likes to accounts and displays public totals.
+
+New photo posts remain private until moderator approval. The author can
+withdraw a pending post in Feed safety. Moderators can review the photo and
+post text. Reports store a reporter account, content reference, reason and
+review status. Blocks and Feed suspensions are also account-linked. A block
+controls signed-in Feed visibility. Public posts remain accessible by link
+when signed out. Check these flows against the support and privacy disclosures.
+
+Before submission, check the published privacy policy and App Store Connect
+answers against these uses of Photos or Videos, Other User Content and User ID.
+Review the Product Interaction disclosure for likes. This draft records the
+app behaviour and makes no changes to the published answers.
+
+See `src/services/communityFeed.ts`, `src/web/sharedFeedPost.tsx` and
+`supabase/migrations/20261111040000_feed_social.sql` and
+`supabase/migrations/20261215010000_feed_safety.sql`.

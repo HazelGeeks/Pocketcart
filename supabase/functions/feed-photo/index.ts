@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
   const headers = { apikey: key, Authorization: "Bearer " + key };
   try {
     const lookup = await fetch(
-      `${url}/rest/v1/feed_posts?select=photo_path&id=eq.${id}&is_anonymous=is.true&limit=1`,
+      `${url}/rest/v1/published_feed_photos?select=photo_path&id=eq.${id}&is_anonymous=is.true&limit=1`,
       { headers, signal: AbortSignal.timeout(10000) },
     );
     if (!lookup.ok) return new Response(null, { status: 503 });

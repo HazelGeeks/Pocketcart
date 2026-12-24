@@ -58,7 +58,7 @@ export async function loadFeed(
   const paths = rows.flatMap((row) => (row.photo_path ? [row.photo_path] : []));
   const urls = new Map<string, string>();
   if (paths.length) {
-    const signed = await db.storage.from("feed-photos").createSignedUrls(paths, 24 * 3600);
+    const signed = await db.storage.from("feed-photos").createSignedUrls(paths, 3600);
     if (signed.error) throw new Error("Could not load the photos. Please try again.");
     for (const item of signed.data) {
       if (item.path && item.signedUrl) urls.set(item.path, item.signedUrl);
@@ -99,6 +99,16 @@ export function validateDraft(draft: PostDraft) {
   return null;
 }
 
+function checkFeedRejection(code: string) {
+  if (code === "PC001")
+    throw new Error("Please remove offensive language, contact details or links before posting.");
+  if (code === "PC002")
+    throw new Error(
+      "Your Feed posting access is suspended. Contact support at pocketcart.app/support.",
+    );
+  if (code === "PC003") throw new Error("This post is no longer available.");
+}
+
 export async function publishPost(userId: string, draft: PostDraft) {
   const validation = validateDraft(draft);
   if (validation) throw new Error(validation);
@@ -134,11 +144,12 @@ export async function publishPost(userId: string, draft: PostDraft) {
     .maybeSingle();
   if (existing.data) return;
   if (photoPath && !existing.error) await bucket.remove([photoPath]);
+  checkFeedRejection(error.code);
   if (error.code === "P0002" || error.code === "23503")
     throw new Error("The original post is no longer available.");
   throw new Error("Could not publish your post. Please try again.");
 }
-export type FeedComment = FeedCursor & { body: string; author_label: string };
+export type FeedComment = FeedCursor & { body: string; author_label: string; is_mine: boolean };
 export async function myFeedName(): Promise<string> {
   const { data, error } = await client().rpc("my_feed_name");
   if (error) throw new Error("Could not load your profile name.");
@@ -151,7 +162,7 @@ export async function setFeedLike(postId: string, liked: boolean) {
 export async function loadComments(postId: string, cursor: FeedCursor | null) {
   let q = client()
     .from("community_comments")
-    .select("id,created_at,author_label,body")
+    .select("id,created_at,author_label,body,is_mine")
     .eq("post_id", postId)
     .order("created_at", { ascending: false })
     .order("id", { ascending: false })
@@ -173,6 +184,7 @@ export async function publishComment(postId: string, id: string, body: string) {
     .from("feed_comments")
     .insert({ id, post_id: postId, body: body.trim() });
   // An acknowledged duplicate of this draft UUID is an already-delivered retry.
+  if (error) checkFeedRejection(error.code);
   if (error && error.code !== "23505") throw new Error("Could not post comment.");
 }
 
@@ -181,4 +193,78 @@ export async function deleteFeedPost(id: string) {
   // A retry after a lost successful response sees an already absent post.
   if (error && error.context?.status !== 404)
     throw new Error("Could not delete the post. Please try again.");
+}
+
+export type SafetyTarget = { kind: "post" | "comment"; id: string };
+export const reportReasons = {
+  abuse: "Harassment or hate",
+  explicit: "Sexual or violent content",
+  spam: "Spam or scam",
+  privacy: "Private information",
+  other: "Other inappropriate content",
+};
+export type ReportReason = keyof typeof reportReasons;
+export type ReviewDecision = "approve" | "remove" | "suspend";
+type ReviewItem = SafetyTarget & {
+  body: string;
+  photo: string | null;
+  reasons: ReportReason[];
+  submitted: string;
+};
+type SafetyDashboard = {
+  blocks: { id: string; label: string; created: string }[];
+  pending: { id: string; caption: string; created: string }[];
+  queue: ReviewItem[] | null;
+};
+
+export async function takeSafetyAction(
+  target: SafetyTarget,
+  reason: ReportReason | null,
+  block: boolean,
+) {
+  if (!block && !reason) throw new Error("Choose a reason.");
+  const { error } = await client().rpc("feed_safety_action", {
+    p_kind: target.kind,
+    p_id: target.id,
+    p_reason: reason,
+    p_block: block,
+  });
+  if (error) throw new Error("Could not save this action. Refresh the Feed and try again.");
+}
+
+export async function unblockFeedUser(blockId: string) {
+  const { error } = await client().rpc("feed_unblock", { p_id: blockId });
+  if (error) throw new Error("Could not unblock this user. Try again.");
+}
+
+export async function getSafetyDashboard() {
+  const db = client();
+  const { data, error } = await db.rpc("feed_safety_dashboard");
+  if (error || !data) throw new Error("Could not load Feed safety settings.");
+  const dashboard = data as SafetyDashboard;
+  const paths = dashboard.queue?.flatMap((item) => (item.photo ? [item.photo] : [])) ?? [];
+  const photos = new Map<string, string>();
+  if (paths.length) {
+    const result = await db.storage.from("feed-photos").createSignedUrls(paths, 600);
+    for (const photo of result.data ?? []) {
+      if (photo.path && photo.signedUrl) photos.set(photo.path, photo.signedUrl);
+    }
+  }
+  return {
+    ...dashboard,
+    queue:
+      dashboard.queue?.map((item) => ({
+        ...item,
+        url: item.photo ? photos.get(item.photo) : undefined,
+      })) ?? null,
+  };
+}
+
+export async function reviewFeedItem(target: SafetyTarget, decision: ReviewDecision) {
+  const { error } = await client().rpc("feed_review", {
+    p_kind: target.kind,
+    p_id: target.id,
+    p_decision: decision,
+  });
+  if (error) throw new Error("Review failed. Refresh the queue and try again.");
 }

@@ -2,6 +2,7 @@ import React from "react";
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   BackHandler,
   Platform,
   Share,
@@ -33,6 +34,7 @@ import {
   setFeedLike,
 } from "../../../services/communityFeed";
 import { marketingPalette as C, semanticPalette } from "../../../shared/design/palette";
+import { SafetyCenter, SafetyForm } from "./FeedSafety";
 import { FeedComposer } from "./FeedComposer";
 
 type PostMenu = { post: FeedPost; top: number; right: number; userId: string | null };
@@ -186,6 +188,33 @@ export function NativeFeedTab({
   const [thread, setThread] = React.useState<FeedPost | null>(null);
   const [composerOpen, setComposerOpen] = React.useState(false);
   const [comments, setComments] = React.useState<FeedPost | null>(null);
+  const [safety, setSafety] = React.useState<{ id: string; mode: "report" | "block" } | null>(null);
+  const [center, setCenter] = React.useState(false);
+  const [notice, setNotice] = React.useState("");
+  const refresh = () => {
+    setThread(null);
+    void client.resetQueries({ queryKey: ["community-feed"] });
+    void client.resetQueries({ queryKey: ["feed-comments"] });
+  };
+  function completed(message: string) {
+    setSafety(null);
+    setComments(null);
+    setNotice(message);
+    refresh();
+    scrollToTop();
+  }
+  React.useEffect(() => {
+    setThread(null);
+    setComments(null);
+    setSafety(null);
+    setCenter(false);
+    setNotice("");
+  }, [userId]);
+  React.useEffect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => setNotice(""), 5000);
+    return () => clearTimeout(timer);
+  }, [notice]);
   const lock = React.useRef(new Set<string>());
   const [pending, setPending] = React.useState<Set<string>>(new Set());
   const name = useQuery(
@@ -193,6 +222,24 @@ export function NativeFeedTab({
     client,
   );
   const byline = userId ? (name.data ?? "") : "";
+  function openSafety() {
+    if (userId) return setCenter(true);
+    Alert.alert(
+      "Feed safety",
+      "Sign in to report a post or comment, block a user or manage your blocked list. You can also report concerns directly to support.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Contact support",
+          onPress: () =>
+            void Linking.openURL("https://pocketcart.app/support").catch(() =>
+              Alert.alert("Visit pocketcart.app/support"),
+            ),
+        },
+        { text: "Sign in", onPress: onSignIn },
+      ],
+    );
+  }
   const like = async (post: FeedPost) => {
     if (!userId) {
       onSignIn();
@@ -226,7 +273,7 @@ export function NativeFeedTab({
   const openMenu = (post: FeedPost, anchor: Anchor) => {
     root.current?.measureInWindow((x, y, width, height) => {
       const below = anchor.y - y + anchor.height;
-      const menuHeight = post.isMine ? 110 : 60;
+      const menuHeight = post.isMine ? 110 : 158;
       const top = below + menuHeight <= height - 8 ? below : Math.max(8, anchor.y - y - menuHeight);
       setMenu({ post, userId, top, right: Math.max(8, x + width - anchor.x - anchor.width) });
     });
@@ -281,6 +328,19 @@ export function NativeFeedTab({
   };
   return (
     <View ref={root} collapsable={false} style={s.root} onLayout={() => setMenu(null)}>
+      {!!notice && (
+        <Text
+          accessibilityRole="alert"
+          style={{
+            padding: 12,
+            color: C.primaryDeep,
+            backgroundColor: C.primaryGhost,
+            fontFamily: F.bold,
+          }}
+        >
+          {notice}
+        </Text>
+      )}
       <FlatList
         accessibilityElementsHidden={!!activeMenu}
         importantForAccessibility={activeMenu ? "no-hide-descendants" : "auto"}
@@ -321,6 +381,7 @@ export function NativeFeedTab({
                 </View>
                 <Text style={s.promptText}>Write a post…</Text>
               </Pressable>
+              <InlineAction label="Feed safety" onPress={openSafety} />
             </View>
           )
         }
@@ -388,6 +449,23 @@ export function NativeFeedTab({
               <Share2 size={17} color={C.text} />
               <Text style={s.menuLabel}>Share</Text>
             </Pressable>
+            {!activeMenu.post.isMine &&
+              (["report", "block"] as const).map((mode) => (
+                <Pressable
+                  key={mode}
+                  accessibilityRole="button"
+                  style={s.menuItem}
+                  onPress={() => {
+                    setMenu(null);
+                    if (!userId) return openSafety();
+                    setSafety({ mode, id: activeMenu.post.id });
+                  }}
+                >
+                  <Text style={[s.menuLabel, { color: semanticPalette.priceIncrease }]}>
+                    {mode === "report" ? "Report post" : "Block user"}
+                  </Text>
+                </Pressable>
+              ))}
             {activeMenu.post.isMine && !!userId && (
               <Pressable
                 accessibilityRole="button"
@@ -402,12 +480,30 @@ export function NativeFeedTab({
           </View>
         </View>
       )}
+      {userId && center && (
+        <SafetyCenter
+          key={userId}
+          client={client}
+          userId={userId}
+          close={() => setCenter(false)}
+          refresh={refresh}
+        />
+      )}
+      {userId && safety && (
+        <SafetyForm
+          target={{ kind: "post", id: safety.id }}
+          mode={safety.mode}
+          close={() => setSafety(null)}
+          done={completed}
+        />
+      )}
       {comments && (
         <FeedComments
           key={comments.id}
           post={comments}
           client={client}
-          signedIn={!!userId}
+          userId={userId}
+          done={completed}
           byline={byline}
           authOpen={authOpen}
           close={() => setComments(null)}
@@ -421,7 +517,9 @@ export function NativeFeedTab({
           authOpen={authOpen}
           userId={userId}
           close={() => setComposerOpen(false)}
-          onPublished={() => {
+          onPublished={(pendingPhoto) => {
+            if (pendingPhoto)
+              setNotice("Photo submitted for review. Check Feed safety for pending posts.");
             setComposerOpen(false);
             setThread(null);
             scrollToTop();
