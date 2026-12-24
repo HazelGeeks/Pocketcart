@@ -8,7 +8,7 @@ when adding or consolidating records.
 | Record | Evidence retained |
 | --- | --- |
 | [2026-10-09 cost controls and build 25](2026-10-09-cost-controls-build25-release.md) | Verified source/CI, backend migration and Flyer deployment, live web hashes, exact TestFlight build/group and saved tester instructions |
-| [2026-10-03 App Review follow-up for build 21](2026-10-03-app-review-build-21.md) | Camera permission and donation fixes, TestFlight upload, device observations and checks outstanding on that date |
+| [2026-10-03 App Review follow-up for build 21](2026-10-03-app-review-build-21.md) | Camera permission and donation fixes, TestFlight upload, App Store resubmission, device observations and outstanding checks |
 | [2026-10-03 Supabase review](2026-10-03-supabase-review.md) | Live RLS/storage fix, paused Food Scan, backend source comparison and disposable-account verification |
 | [2026-09-16 Receipts release](2026-09-16-receipts-release.md) | Production migration, RLS, functions and backend smoke evidence |
 | [2026-09-16 domain setup](2026-09-16-domain-setup.md) | Domain and callback configuration observed during that release |
