@@ -252,9 +252,9 @@ if (pkg.version === app.version) {
 }
 
 if (app.version === "1.0.0") {
-  pass("Release version is 1.0.0");
+  pass("Shared Expo version is 1.0.0");
 } else {
-  fail(`Release version should be 1.0.0, found ${app.version}`);
+  fail(`Shared Expo version should be 1.0.0, found ${app.version}`);
 }
 
 if (app.scheme === "pocketcart") {
@@ -538,6 +538,15 @@ includes(
   "iOS Release entitlements preserve Sign in with Apple",
 );
 const xcodeProject = read("ios/PocketCart.xcodeproj/project.pbxproj");
+const iosVersion = app.ios?.version ?? app.version;
+const iosPlist = read("ios/PocketCart/Info.plist");
+const plistVersion = iosPlist.match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/)?.[1];
+const plistBuild = iosPlist.match(/<key>CFBundleVersion<\/key>\s*<string>([^<]+)<\/string>/)?.[1];
+if (plistVersion === iosVersion && plistBuild === app.ios?.buildNumber) {
+  pass(`iOS ${iosVersion} (${plistBuild}) matches Expo and Info.plist`);
+} else {
+  fail("iOS version and build must match between Expo and Info.plist");
+}
 const targetDebugConfiguration =
   xcodeProject.match(
     /\/\* Debug \*\/ = \{[\s\S]*?PRODUCT_BUNDLE_IDENTIFIER = com\.pocketcart\.app;[\s\S]*?name = Debug;/,
@@ -546,6 +555,14 @@ const targetReleaseConfiguration =
   xcodeProject.match(
     /\/\* Release \*\/ = \{[\s\S]*?PRODUCT_BUNDLE_IDENTIFIER = com\.pocketcart\.app;[\s\S]*?name = Release;/,
   )?.[0] ?? "";
+for (const [name, configuration] of Object.entries({
+  Debug: targetDebugConfiguration,
+  Release: targetReleaseConfiguration,
+})) {
+  if (!configuration.includes(`MARKETING_VERSION = ${iosVersion};`)) {
+    fail(`Xcode ${name} marketing version must match the Expo iOS version ${iosVersion}`);
+  }
+}
 if (
   targetDebugConfiguration.includes(
     "CODE_SIGN_ENTITLEMENTS = PocketCart/PocketCartDebug.entitlements;",
