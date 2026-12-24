@@ -2,7 +2,6 @@ import React from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import type {
   AdminAuditLog,
-  AdminDirectoryUser,
   AdminPriceEntry,
   AdminProduct,
   AdminProductAlias,
@@ -92,7 +91,6 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
     () => productAliasesQuery.data ?? [],
     [productAliasesQuery.data],
   );
-  const users = React.useMemo<AdminDirectoryUser[]>(() => usersQuery.data ?? [], [usersQuery.data]);
   const stores = React.useMemo<AdminStore[]>(() => storesQuery.data ?? [], [storesQuery.data]);
   const prices = React.useMemo<AdminPriceEntry[]>(() => pricesQuery.data ?? [], [pricesQuery.data]);
   const auditLogs = React.useMemo<AdminAuditLog[]>(
@@ -203,7 +201,7 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
     retryAccess: () => adminAccessQuery.refetch(),
     products,
     productAliases,
-    users,
+    users: usersQuery.data,
     stores,
     prices,
     auditLogs,
@@ -211,7 +209,7 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
     schemaReadiness,
     loading: {
       products: productsQuery.isLoading || productsQuery.isFetching,
-      users: usersQuery.isLoading || usersQuery.isFetching,
+      users: usersQuery.isPending || usersQuery.isFetching,
       reviews: reviewsQuery.isLoading || reviewsQuery.isFetching,
       schema: schemaQuery.isLoading || schemaQuery.isFetching,
       audit: auditLogsQuery.isLoading || auditLogsQuery.isFetching,

@@ -27,21 +27,6 @@ export const adminButtonStyles = {
     fontSize: 12,
     fontWeight: "700",
   },
-  btnSidebar: {
-    backgroundColor: C.white,
-    borderColor: C.border,
-  },
-  btnSidebarMobile: {
-    minHeight: 40,
-    paddingHorizontal: 12,
-    flexShrink: 0,
-    minWidth: 78,
-  },
-  btnSidebarText: {
-    color: C.textSoft,
-    fontSize: 12,
-    fontWeight: "700",
-  },
   btnLink: {
     backgroundColor: C.white,
     borderColor: C.border,

@@ -24,19 +24,15 @@ const menuIcons = {
 type AdminSidebarMenuItem = {
   key: AdminMenuKey;
   label: string;
-  badge?: number;
 };
 
 type AdminSidebarProps = {
   isLg: boolean;
   sectionMenu: AdminSidebarMenuItem[];
   activeMenu: AdminMenuKey;
-  authUserLabel: string;
-  authLoading: boolean;
-  productReviewCount: number;
+  hasProductReviews: boolean;
   styles: AdminStyles;
   onSelectMenu: (value: AdminMenuKey) => void;
-  onSignOut: () => void;
   onCollapse: () => void;
 };
 
@@ -44,12 +40,9 @@ export default function AdminSidebar({
   isLg,
   sectionMenu,
   activeMenu,
-  authUserLabel,
-  authLoading,
-  productReviewCount,
+  hasProductReviews,
   styles: st,
   onSelectMenu,
-  onSignOut,
   onCollapse,
 }: AdminSidebarProps) {
   return (
@@ -85,24 +78,17 @@ export default function AdminSidebar({
                     aria-hidden
                   />
                   <Text style={[st.menuText, active && st.menuTextActive]}>{item.label}</Text>
-                  {typeof item.badge === "number" ? (
-                    <View style={[st.menuBadge, active && st.menuBadgeActive]}>
-                      <Text style={[st.menuBadgeText, active && st.menuBadgeTextActive]}>
-                        {item.badge}
-                      </Text>
-                    </View>
-                  ) : null}
                 </Pressable>
 
-                {item.key === "overview" && productReviewCount > 0 ? (
+                {item.key === "overview" && hasProductReviews ? (
                   <Pressable
                     accessibilityRole="button"
-                    accessibilityLabel={`${productReviewCount} products need identity review`}
+                    accessibilityLabel="Products need identity review"
                     onPress={() => onSelectMenu("overview")}
                     style={st.sidebarReviewAlert}
                   >
                     <Text style={st.sidebarReviewAlertTitle}>
-                      Review required · {productReviewCount}
+                      Review required
                     </Text>
                     <Text style={st.sidebarReviewAlertBody}>
                       Product matching needs confirmation
@@ -115,37 +101,17 @@ export default function AdminSidebar({
         </View>
       ) : null}
 
-      <View style={[st.sidebarFooter, !isLg && st.sidebarFooterMobile]}>
-        {isLg ? (
-          <View style={st.sidebarUserBlock}>
-            <Text style={st.sidebarUser} numberOfLines={1}>
-              {authUserLabel}
-            </Text>
-            <Text style={st.sidebarRole} numberOfLines={1}>
-              Administrator
-            </Text>
-          </View>
-        ) : null}
-
-        <Pressable
-          accessibilityRole="button"
-          onPress={onSignOut}
-          style={[st.btn, st.btnSidebar, !isLg && st.btnSidebarMobile]}
-          disabled={authLoading}
-        >
-          <Text style={st.btnSidebarText}>{authLoading ? "..." : "Sign Out"}</Text>
-        </Pressable>
-
-        {isLg ? (
+      {isLg && (
+        <View style={st.sidebarFooter}>
           <Pressable
             accessibilityRole="button"
             onPress={onCollapse}
-            style={[st.btn, st.btnSidebar]}
+            style={[st.btn, st.btnGhost]}
           >
-            <Text style={st.btnSidebarText}>Collapse Sidebar</Text>
+            <Text style={st.btnGhostText}>Collapse Sidebar</Text>
           </Pressable>
-        ) : null}
-      </View>
+        </View>
+      )}
     </View>
   );
 }

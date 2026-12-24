@@ -3,6 +3,16 @@ import useAdminWorkspaceQueries from "./useAdminWorkspaceQueries";
 import useAdminWorkspaceState from "./useAdminWorkspaceState";
 import useLayout from "./useLayout";
 
+const sectionMenu = [
+  { key: "overview" as const, label: "Dashboard" },
+  { key: "users" as const, label: "Users" },
+  { key: "products" as const, label: "Products" },
+  { key: "stores" as const, label: "Branches" },
+  { key: "flyer" as const, label: "Flyer" },
+  { key: "notifications" as const, label: "Notifications" },
+  { key: "blog" as const, label: "Blog" },
+];
+
 export default function useAdminWorkspaceData() {
   const { isLg } = useLayout();
   const state = useAdminWorkspaceState();
@@ -27,19 +37,6 @@ export default function useAdminWorkspaceData() {
     flyerSelectedRows: adminUi.flyerRows.filter((row) => row.selected).length,
   });
 
-  const sectionMenu = [
-    {
-      key: "overview" as const,
-      label: "Dashboard",
-      badge: backend.reviews.length || undefined,
-    },
-    { key: "users" as const, label: "Users", badge: backend.users.length },
-    { key: "products" as const, label: "Products", badge: backend.products.length },
-    { key: "stores" as const, label: "Branches", badge: dashboard.displayStores.length },
-    { key: "flyer" as const, label: "Flyer" },
-    { key: "notifications" as const, label: "Notifications" },
-    { key: "blog" as const, label: "Blog" },
-  ];
   const panelTitle =
     adminUi.activeMenu === "overview"
       ? "Dashboard"

@@ -61,7 +61,6 @@ export const adminSidebarStyles = {
     borderRadius: 10,
     paddingHorizontal: 11,
     flexDirection: "row",
-    justifyContent: "space-between",
     alignItems: "center",
     gap: 8,
   },
@@ -76,26 +75,6 @@ export const adminSidebarStyles = {
   },
   menuTextActive: {
     color: C.white,
-  },
-  menuBadge: {
-    minWidth: 24,
-    height: 24,
-    borderRadius: 999,
-    backgroundColor: C.badge,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 6,
-  },
-  menuBadgeActive: {
-    backgroundColor: C.highlight,
-  },
-  menuBadgeText: {
-    color: C.textSoft,
-    fontSize: 11,
-    fontWeight: "800",
-  },
-  menuBadgeTextActive: {
-    color: C.primaryDeep,
   },
   sidebarReviewAlert: {
     borderRadius: 10,
@@ -122,32 +101,6 @@ export const adminSidebarStyles = {
     borderTopWidth: 1,
     borderTopColor: C.border,
     paddingTop: 12,
-    gap: 7,
-  },
-  sidebarFooterMobile: {
-    flex: 0,
-    minWidth: 0,
-    marginTop: 0,
-    borderTopWidth: 0,
-    paddingTop: 0,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "flex-end",
-    gap: 8,
-  },
-  sidebarUserBlock: {
-    gap: 3,
-    marginBottom: 6,
-    minWidth: 0,
-  },
-  sidebarUser: {
-    color: C.heading,
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  sidebarRole: {
-    color: C.textMuted,
-    fontSize: 12,
   },
   sidebarCollapsedToggle: {
     width: 54,
