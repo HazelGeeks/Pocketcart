@@ -35,36 +35,18 @@ export default function useAdminWorkspaceCommands(data: AdminWorkspaceData) {
     [state.status],
   );
 
-  const handleSignIn = React.useCallback(async () => {
-    const email = state.auth.authEmail.trim();
-    if (!email || !state.auth.authPassword) {
-      state.status.setNotice("Email and password are required.");
-      return;
-    }
-    try {
-      await backend.mutations.signIn.mutateAsync({
-        email,
-        password: state.auth.authPassword,
-      });
-    } catch (error) {
-      state.status.setNotice(error instanceof Error ? error.message : "Sign in failed.");
-      return;
-    }
-    state.auth.setAuthPassword("");
-    state.adminUi.setActiveMenu("overview");
-    state.status.setNotice("Signed in to admin.");
-  }, [backend.mutations.signIn, state]);
-
-  const handleSignOut = React.useCallback(async () => {
-    try {
-      await backend.mutations.signOut.mutateAsync();
-    } catch (error) {
-      state.status.setNotice(error instanceof Error ? error.message : "Sign out failed.");
-      return;
-    }
-    state.adminUi.resetAdminUi();
-    state.status.setNotice("Signed out.");
-  }, [backend.mutations.signOut, state]);
+  const handleSignIn = (email: string, password: string) => {
+    state.status.setNotice(null);
+    backend.mutations.signIn.mutate(
+      { email, password },
+      {
+        onSuccess: () => {
+          backend.mutations.signIn.reset();
+          state.adminUi.setActiveMenu("overview");
+        },
+      },
+    );
+  };
 
   const handleResolveIdentityReview = React.useCallback(
     async (reviewId: string) => {
@@ -214,7 +196,6 @@ export default function useAdminWorkspaceCommands(data: AdminWorkspaceData) {
   return {
     handleOpenMapUrl,
     handleSignIn,
-    handleSignOut,
     handleResolveIdentityReview,
     handleAssignIdentityReview,
     handleMergeProducts,

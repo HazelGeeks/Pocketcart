@@ -66,5 +66,6 @@ supabase/.temp/
 .DS_Store
 Thumbs.db
 
-# Generated server bundle (contains public configuration only)
+# Built server code and generated browser dependencies
+public/admin-assets/
 .web-server/

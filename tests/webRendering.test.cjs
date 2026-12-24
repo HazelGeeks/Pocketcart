@@ -129,6 +129,7 @@ function setup(data, failure = false) {
       react: React,
       "react-dom/server.browser": { renderToReadableStream },
       "./BlogDocument": document,
+      "./adminAccess": sourceModule("src/web/adminAccess.ts", {}, { URL, Response, AbortSignal }),
       "./publishedPosts": backend,
       "./sharedFeedPost": sourceModule("src/web/sharedFeedPost.tsx", { react: React, "./seo": seo }, {
         URL, AbortSignal,
@@ -147,6 +148,8 @@ function setup(data, failure = false) {
       URL,
       __PUBLIC_BACKEND__: { url: "https://backend.example.invalid", key: "anonymous-only" },
       __PUBLIC_CSS_PATH__: "/public-blog-test.css",
+      __ADMIN_SHELL__: "<div id='root'></div>",
+      __ADMIN_EMAILS__: [],
       console: { error() {} },
     },
   ).default;
@@ -265,7 +268,13 @@ test("static localized pages, private SPA routes, HEAD, missing assets and unkno
   assert.equal(fixture.assets[0], "/rendered/fr/support.html");
   const admin = await fixture.fetchPage("/admin");
   assert.equal(admin.headers.get("X-Robots-Tag"), "noindex, nofollow");
-  assert.equal(fixture.assets[1], "/index.html");
+  assert.equal(fixture.assets.length, 1);
+  assert.equal(admin.headers.get("Cache-Control"), "private, no-store, no-transform");
+  assert.match(admin.headers.get("Content-Security-Policy"), /frame-ancestors 'none'/);
+  assert.match(admin.headers.get("Content-Security-Policy"), /script-src 'self';/);
+  assert.equal(admin.headers.get("X-Frame-Options"), "DENY");
+  assert.equal((await fixture.fetchPage("/admin/access")).status, 401);
+  assert.equal(await (await fixture.fetchPage("/admin/", { method: "HEAD" })).text(), "");
   assert.equal((await fixture.fetchPage("/unrecognized-page")).status, 404);
   const asset = await fixture.fetchPage("/missing.js");
   assert.equal(await asset.text(), "Not found");

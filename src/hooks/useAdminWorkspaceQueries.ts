@@ -10,7 +10,6 @@ import type {
   AdminSchemaReadiness,
   AdminStore,
 } from "../services/adminBackoffice";
-import { ADMIN_EMAIL_ALLOWLIST } from "../utils/adminScreenHelpers";
 import {
   useAdminAccessQuery,
   useAdminAuditLogsQuery,
@@ -19,7 +18,7 @@ import {
   useAdminProductsQuery,
   useAdminSchemaReadinessQuery,
   useAdminSignInMutation,
-  useAdminSignOutMutation,
+  useAdminTotpMutation,
   useAdminStoresQuery,
   useAdminUserQuery,
   useAdminUsersQuery,
@@ -45,16 +44,15 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
   const queryClient = useQueryClient();
   const { setNotice, refreshing, setRefreshing } = state.status;
   const adminUserQuery = useAdminUserQuery();
-  const authUser = adminUserQuery.data ?? null;
-  const allowlistEnabled = ADMIN_EMAIL_ALLOWLIST.length > 0;
-  const emailAllowed = authUser
-    ? !allowlistEnabled || ADMIN_EMAIL_ALLOWLIST.includes(authUser.email.trim().toLowerCase())
-    : false;
+  const authUser = adminUserQuery.isSuccess ? adminUserQuery.data : null;
+  const needsTotp = Boolean(authUser?.totpFactors?.length);
   const adminAccessQuery = useAdminAccessQuery(
-    Boolean(authUser && emailAllowed),
+    Boolean(authUser) && !needsTotp,
     authUser?.id ?? "signed-out",
   );
-  const hasAdminAccess = Boolean(authUser && emailAllowed && adminAccessQuery.data === true);
+  const hasAdminAccess = Boolean(
+    authUser && !needsTotp && adminAccessQuery.isSuccess && adminAccessQuery.data === true,
+  );
   const enabled = hasAdminAccess;
   const activeMenu = state.adminUi.activeMenu;
   const overviewOrProducts = activeMenu === "overview" || activeMenu === "products";
@@ -73,7 +71,7 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
 
   const mutations = {
     signIn: useAdminSignInMutation(),
-    signOut: useAdminSignOutMutation(),
+    totp: useAdminTotpMutation(),
     // These actions explicitly refresh once after their full save/import workflow completes.
     // Suppressing per-row invalidation prevents bulk work from repeatedly downloading all prices.
     createProduct: useCreateAdminProductMutation({ invalidateOnSuccess: false }),
@@ -183,8 +181,6 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
 
   React.useEffect(() => {
     const errors = [
-      adminUserQuery.error,
-      adminAccessQuery.error,
       usersQuery.error,
       productsQuery.error,
       productAliasesQuery.error,
@@ -197,8 +193,6 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
       .filter((item): item is string => Boolean(item));
     syncQueryErrorNotice(errors);
   }, [
-    adminAccessQuery.error,
-    adminUserQuery.error,
     auditLogsQuery.error,
     pricesQuery.error,
     productAliasesQuery.error,
@@ -229,11 +223,10 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
       auth:
         adminUserQuery.isLoading ||
         adminAccessQuery.isLoading ||
-        adminAccessQuery.isFetching ||
-        mutations.signIn.isPending ||
-        mutations.signOut.isPending,
+        mutations.signIn.isPending,
     },
     errors: {
+      access: adminAccessQuery.isError,
       products:
         productsQuery.error instanceof Error
           ? productsQuery.error.message

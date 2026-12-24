@@ -32,6 +32,19 @@ if (
   !["localhost", "127.0.0.1"].includes(new URL(url).hostname)
 )
   throw new Error("Public Supabase URL must use HTTPS.");
+const adminEmails = (process.env.POCKETCART_ADMIN_EMAILS ?? process.env.EXPO_PUBLIC_ADMIN_EMAILS ?? "")
+  .split(",").map((email) => email.trim().toLowerCase()).filter(Boolean);
+// Embed only the first-party Expo entry and styles. The public shell has external ads.
+const shell = await fs.readFile("dist/index.html", "utf8");
+const entry = shell.match(/<script src="\/_expo\/static\/js\/web\/AppEntry-[a-f0-9]+\.js" defer><\/script>/)?.[0];
+const styles = shell.match(/<link rel="stylesheet" href="\/_expo\/static\/css\/[^"]+">/g);
+if (!entry || !styles?.length) throw new Error("Missing Expo admin assets.");
+const adminShell = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin - PocketCart</title>
+<link rel="icon" href="/favicon.png">
+<style>html,body,#root{height:100%;margin:0}body{overflow:hidden}#root{display:flex}</style>
+${styles.join("")}</head><body><div id="root"></div>${entry}</body></html>`;
 const files = [
   "src/components/marketing/marketing.css",
   "src/components/marketing/blog.css",
@@ -107,6 +120,8 @@ await build({
   define: {
     "process.env.NODE_ENV": '"production"',
     __PUBLIC_BACKEND__: JSON.stringify({ url, key }),
+    __ADMIN_SHELL__: JSON.stringify(adminShell),
+    __ADMIN_EMAILS__: JSON.stringify(adminEmails),
     __PUBLIC_CSS_PATH__: JSON.stringify(cssPath),
     __PUBLIC_ANALYTICS_ID__: JSON.stringify(analytics),
   },

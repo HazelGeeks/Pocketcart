@@ -1,4 +1,4 @@
-import { marketingPalette as C } from "../../shared/design/palette";
+import { adminPalette as C } from "../../shared/design/palette";
 
 export const adminButtonStyles = {
   btn: {
@@ -10,41 +10,41 @@ export const adminButtonStyles = {
     paddingHorizontal: 12,
   },
   btnPrimary: {
-    backgroundColor: C.primaryDark,
-    borderColor: C.primaryDark,
+    backgroundColor: C.action,
+    borderColor: C.action,
   },
   btnPrimaryText: {
-    color: "#ffffff",
+    color: C.white,
     fontSize: 12,
     fontWeight: "700",
   },
   btnGhost: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d8dee8",
+    backgroundColor: C.white,
+    borderColor: C.border,
   },
   btnGhostText: {
-    color: "#40506e",
+    color: C.textSoft,
     fontSize: 12,
     fontWeight: "700",
   },
   btnSidebar: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d8dee8",
+    backgroundColor: C.white,
+    borderColor: C.border,
   },
   btnSidebarMobile: {
-    minHeight: 30,
+    minHeight: 40,
     paddingHorizontal: 12,
     flexShrink: 0,
     minWidth: 78,
   },
   btnSidebarText: {
-    color: "#40506e",
+    color: C.textSoft,
     fontSize: 12,
     fontWeight: "700",
   },
   btnLink: {
-    backgroundColor: "#ffffff",
-    borderColor: "#d8dee8",
+    backgroundColor: C.white,
+    borderColor: C.border,
     minHeight: 30,
     paddingHorizontal: 10,
   },

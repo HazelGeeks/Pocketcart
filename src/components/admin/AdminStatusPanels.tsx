@@ -5,17 +5,6 @@ type AdminStatusPanelsProps = {
   styles: AdminStyles;
 };
 
-export function AdminSupabaseSetupNotice({ styles: st }: AdminStatusPanelsProps) {
-  return (
-    <View style={st.infoCard}>
-      <Text style={st.infoTitle}>Supabase setup required</Text>
-      <Text style={st.infoBody}>
-        Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY first.
-      </Text>
-    </View>
-  );
-}
-
 export function AdminNoticePanel({
   notice,
   styles: st,

@@ -1,7 +1,7 @@
 import type { FlyerRow } from "../state/adminStore";
 import { normalizeFlyerAiRows } from "../utils/flyerAiRows";
 import { normalizeFlyerUsage, type FlyerAiUsage } from "../utils/flyerUsage";
-import { supabase, supabaseAnonKey } from "./supabaseClient";
+import { supabase, supabaseAnonKey, supabaseUrl } from "./supabaseClient";
 
 type FlyerAiResponse = {
   rows?: Array<Partial<FlyerRow> & Record<string, unknown>>;
@@ -26,49 +26,40 @@ const FLYER_AI_ENDPOINT = (process.env.EXPO_PUBLIC_FLYER_AI_ENDPOINT ?? "").trim
 
 export const hasFlyerAiEndpoint = FLYER_AI_ENDPOINT.length > 0;
 
-function endpointLabel(): string {
-  try {
-    const url = new URL(FLYER_AI_ENDPOINT);
-    return `${url.origin}${url.pathname}`;
-  } catch (_error) {
-    return FLYER_AI_ENDPOINT || "empty endpoint";
-  }
-}
-
 export async function extractFlyerRowsWithAi(file: File): Promise<FlyerAiResult> {
   if (!hasFlyerAiEndpoint) {
     return { rows: [], usage: null };
   }
-  if (!/^https?:\/\//i.test(FLYER_AI_ENDPOINT)) {
-    throw new Error("Flyer AI endpoint is not a valid HTTP URL.");
+  const endpoint = new URL(FLYER_AI_ENDPOINT);
+  const project = new URL(supabaseUrl);
+  const local = ["localhost", "127.0.0.1"].includes(project.hostname);
+  if (
+    (!local && project.protocol !== "https:") ||
+    endpoint.href !== new URL("/functions/v1/back-office-flyer", project).href
+  ) {
+    throw new Error("Flyer import requires the configured project’s back-office function.");
   }
-
+  const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+  if (!session?.access_token) throw new Error("Please sign in again to import flyers.");
   const formData = new FormData();
   formData.append("file", file, file.name);
-
-  const session = supabase ? (await supabase.auth.getSession()).data.session : null;
-  const headers: HeadersInit = {
+  const headers = {
     "x-client-info": "pocketcart-backoffice",
+    apikey: supabaseAnonKey,
+    Authorization: `Bearer ${session.access_token}`,
   };
-  if (supabaseAnonKey) {
-    headers.apikey = supabaseAnonKey;
-  }
-  if (session?.access_token) {
-    headers.Authorization = `Bearer ${session.access_token}`;
-  }
 
   let response: Response;
   try {
     response = await fetch(FLYER_AI_ENDPOINT, {
       method: "POST",
+      redirect: "error",
+      credentials: "omit",
       headers,
       body: formData,
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Network request failed";
-    throw new Error(
-      `Could not reach Flyer AI function (${endpointLabel()}). Check the function URL, CORS, and deployment. Original error: ${message}`,
-    );
+  } catch {
+    throw new Error("Could not reach the flyer import service. Please try again.");
   }
 
   const payload = (await response.json().catch(() => ({}))) as FlyerAiResponse;
@@ -76,7 +67,7 @@ export async function extractFlyerRowsWithAi(file: File): Promise<FlyerAiResult>
   if (!response.ok) {
     if (response.status === 401) {
       throw new Error(
-        "Flyer AI function requires a signed-in Supabase session. Please sign in again or disable JWT verification for the function.",
+        "Flyer AI function requires a signed-in Supabase session. Please sign in again.",
       );
     }
     throw Object.assign(new Error(

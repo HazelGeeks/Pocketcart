@@ -53,7 +53,8 @@
     "20261130041000_home_catalog_category_aliases.sql",
     "20261130050000_fill_pricesmart_catalog_images.sql",
     "20261204010000_fill_weekly_product_images.sql",
-    "20261215010000_feed_safety.sql"
+    "20261215010000_feed_safety.sql",
+    "20261224010000_admin_session_access.sql"
   ],
   "functions": [
     "admin-flyer-notification",

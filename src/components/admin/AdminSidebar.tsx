@@ -1,7 +1,25 @@
 import type { AdminStyles } from "../../screens/adminScreenStyles";
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 import type { AdminMenuKey } from "../../state/adminStore";
+
+import LayoutDashboard from "lucide-react-native/icons/layout-dashboard";
+import Users from "lucide-react-native/icons/users";
+import ShoppingBasket from "lucide-react-native/icons/shopping-basket";
+import Store from "lucide-react-native/icons/store";
+import Newspaper from "lucide-react-native/icons/newspaper";
+import Bell from "lucide-react-native/icons/bell";
+import NotebookPen from "lucide-react-native/icons/notebook-pen";
+
+const menuIcons = {
+  overview: LayoutDashboard,
+  users: Users,
+  products: ShoppingBasket,
+  stores: Store,
+  flyer: Newspaper,
+  notifications: Bell,
+  blog: NotebookPen,
+};
 
 type AdminSidebarMenuItem = {
   key: AdminMenuKey;
@@ -37,21 +55,35 @@ export default function AdminSidebar({
   return (
     <View style={[st.sidebar, !isLg && st.sidebarMobile]}>
       <View style={[st.sidebarHeader, !isLg && st.sidebarHeaderMobile]}>
-        <Text style={st.sidebarBrand} numberOfLines={1}>PocketCart</Text>
-        <Text style={st.sidebarSub} numberOfLines={1}>Admin Workspace</Text>
+        <Image source={require("../../../assets/web-logo.png")} style={st.sidebarLogo} />
+        <View>
+          <Text style={st.sidebarBrand} numberOfLines={1}>
+            PocketCart
+          </Text>
+          <Text style={st.sidebarSub} numberOfLines={1}>
+            Admin workspace
+          </Text>
+        </View>
       </View>
 
       {isLg ? (
         <View style={st.menuGroup}>
           {sectionMenu.map((item) => {
             const active = activeMenu === item.key;
+            const Icon = menuIcons[item.key];
             return (
               <React.Fragment key={item.key}>
                 <Pressable
                   accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
                   onPress={() => onSelectMenu(item.key)}
                   style={[st.menuBtn, active && st.menuBtnActive]}
                 >
+                  <Icon
+                    size={18}
+                    color={active ? st.menuTextActive.color : st.menuText.color}
+                    aria-hidden
+                  />
                   <Text style={[st.menuText, active && st.menuTextActive]}>{item.label}</Text>
                   {typeof item.badge === "number" ? (
                     <View style={[st.menuBadge, active && st.menuBadgeActive]}>
@@ -86,8 +118,12 @@ export default function AdminSidebar({
       <View style={[st.sidebarFooter, !isLg && st.sidebarFooterMobile]}>
         {isLg ? (
           <View style={st.sidebarUserBlock}>
-            <Text style={st.sidebarUser} numberOfLines={1}>{authUserLabel}</Text>
-            <Text style={st.sidebarRole} numberOfLines={1}>Administrator</Text>
+            <Text style={st.sidebarUser} numberOfLines={1}>
+              {authUserLabel}
+            </Text>
+            <Text style={st.sidebarRole} numberOfLines={1}>
+              Administrator
+            </Text>
           </View>
         ) : null}
 

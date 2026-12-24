@@ -1,136 +1,207 @@
-import type { AdminStyles } from "../../screens/adminScreenStyles";
-import React from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
-import { marketingPalette as C } from "../../shared/design/palette";
+import ArrowLeft from "lucide-react-native/icons/arrow-left";
+import ArrowRight from "lucide-react-native/icons/arrow-right";
+import Eye from "lucide-react-native/icons/eye";
+import EyeOff from "lucide-react-native/icons/eye-off";
+import LockKeyhole from "lucide-react-native/icons/lock-keyhole";
+import Mail from "lucide-react-native/icons/mail";
+import { useState } from "react";
+import type { AdminWorkspaceActions } from "../../hooks/useAdminWorkspaceActions";
+import type { AdminWorkspaceData } from "../../hooks/useAdminWorkspaceData";
+import { hasSupabaseEnv } from "../../services/supabaseClient";
 import WebLink from "../WebLink";
+import "./adminAuth.css";
 
-type AdminAuthPanelsProps = {
-  styles: AdminStyles;
-};
+const logo = require("../../../assets/web-logo.png");
 
-type AdminSignInPanelProps = AdminAuthPanelsProps & {
-  email: string;
-  password: string;
-  loading: boolean;
-  onEmailChange: (value: string) => void;
-  onPasswordChange: (value: string) => void;
-  onSignIn: () => void;
-};
-
-type AdminNoAccessPanelProps = AdminAuthPanelsProps & {
+type Props = {
+  backend: AdminWorkspaceData["backend"];
+  actions: Pick<AdminWorkspaceActions, "handleSignIn"> & { handleSignOut: () => void };
   onBack: () => void;
-  onSignOut: () => void;
 };
 
-export function AdminSignInPanel({
-  email,
-  password,
-  loading,
-  styles: st,
-  onEmailChange,
-  onPasswordChange,
-  onSignIn,
-}: AdminSignInPanelProps) {
-  const passwordInputRef = React.useRef<TextInput>(null);
-  const [passwordVisible, setPasswordVisible] = React.useState(false);
-
+function SignInForm({ backend, actions }: Pick<Props, "backend" | "actions">) {
+  const [visible, setVisible] = useState(false);
+  const { signIn } = backend.mutations;
+  const EyeIcon = visible ? EyeOff : Eye;
   return (
-    <View style={st.authCard}>
-      <Text accessibilityRole="header" aria-level={2} style={st.infoTitle}>
-        Admin Sign In
-      </Text>
-      <Text style={st.infoBody}>Use your authorized PocketCart admin account.</Text>
-
-      <View style={st.authField}>
-        <Text style={st.authFieldLabel}>Email</Text>
-        <TextInput
-          value={email}
-          onChangeText={onEmailChange}
-          accessibilityLabel="Admin email"
-          placeholder="name@example.com"
-          placeholderTextColor={C.textMuted}
-          keyboardType="email-address"
-          autoComplete="email"
-          textContentType="username"
-          autoCapitalize="none"
-          autoCorrect={false}
-          editable={!loading}
-          returnKeyType="next"
-          onSubmitEditing={() => passwordInputRef.current?.focus()}
-          style={[st.input, st.authInput]}
-        />
-      </View>
-
-      <View style={st.authField}>
-        <Text style={st.authFieldLabel}>Password</Text>
-        <View style={st.authPasswordField}>
-          <TextInput
-            ref={passwordInputRef}
-            value={password}
-            onChangeText={onPasswordChange}
-            accessibilityLabel="Admin password"
-            placeholder="Enter your password"
-            placeholderTextColor={C.textMuted}
-            secureTextEntry={!passwordVisible}
-            autoComplete="current-password"
-            textContentType="password"
-            autoCapitalize="none"
-            autoCorrect={false}
-            editable={!loading}
-            returnKeyType="go"
-            onSubmitEditing={onSignIn}
-            style={[st.input, st.authInput, st.authPasswordInput]}
-          />
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={passwordVisible ? "Hide password" : "Show password"}
-            accessibilityState={{ expanded: passwordVisible }}
-            onPress={() => setPasswordVisible((visible) => !visible)}
-            style={st.authPasswordToggle}
-            disabled={loading}
-          >
-            <Text style={st.authPasswordToggleText}>{passwordVisible ? "Hide" : "Show"}</Text>
-          </Pressable>
-        </View>
-      </View>
-
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: loading, busy: loading }}
-        onPress={onSignIn}
-        style={[st.btn, st.btnPrimary, st.authSubmitButton, loading && st.btnDisabled]}
-        disabled={loading}
+    <>
+      <h1>Admin sign in</h1>
+      <p>Use your PocketCart administrator account.</p>
+      <form
+        method="post"
+        aria-busy={signIn.isPending}
+        onChange={() => {
+          if (signIn.isError) signIn.reset();
+        }}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (signIn.isPending) return;
+          const fields = new FormData(event.currentTarget);
+          setVisible(false);
+          actions.handleSignIn(String(fields.get("email")).trim(), String(fields.get("password")));
+        }}
       >
-        <Text style={st.btnPrimaryText}>{loading ? "Signing in…" : "Sign In"}</Text>
-      </Pressable>
-    </View>
+        <div>
+          <label htmlFor="admin-email">Email address</label>
+          <div className="pc-auth-field">
+            <Mail size={18} aria-hidden />
+            <input
+              id="admin-email"
+              name="email"
+              type="email"
+              placeholder="name@example.com"
+              autoComplete="username"
+              autoCapitalize="none"
+              spellCheck={false}
+              readOnly={signIn.isPending}
+              required
+            />
+          </div>
+        </div>
+        <div>
+          <label htmlFor="admin-password">Password</label>
+          <div className="pc-auth-field">
+            <LockKeyhole size={18} aria-hidden />
+            <input
+              id="admin-password"
+              name="password"
+              type={visible ? "text" : "password"}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              autoCapitalize="none"
+              spellCheck={false}
+              readOnly={signIn.isPending}
+              required
+            />
+            <button
+              type="button"
+              className="pc-auth-reveal"
+              aria-label={visible ? "Hide password" : "Show password"}
+              onClick={() => setVisible(!visible)}
+              disabled={signIn.isPending}
+            >
+              <EyeIcon size={19} aria-hidden />
+            </button>
+          </div>
+        </div>
+        {signIn.isError && (
+          <p role="alert">Couldn’t sign in. Check your email and password and try again.</p>
+        )}
+        <button type="submit" className="pc-auth-submit" disabled={signIn.isPending}>
+          {signIn.isPending ? "Signing in…" : "Sign in"}
+          <ArrowRight size={18} aria-hidden />
+        </button>
+      </form>
+    </>
   );
 }
 
-export function AdminNoAccessPanel({
-  styles: st,
-  onBack,
-  onSignOut,
-}: AdminNoAccessPanelProps) {
+function AccessPanel({ backend, actions }: Pick<Props, "backend" | "actions">) {
+  const { signIn, totp } = backend.mutations;
+  if (!hasSupabaseEnv) {
+    return (
+      <>
+        <h1>Sign in unavailable</h1>
+        <p role="alert">Please try again later or contact your administrator.</p>
+      </>
+    );
+  }
+  if (backend.loading.auth && !signIn.isPending) {
+    return <h1 role="status">Checking access…</h1>;
+  }
+  if (!backend.authUser) return <SignInForm backend={backend} actions={actions} />;
+  const factors = backend.authUser.totpFactors;
+  if (factors?.length) {
+    return (
+      <>
+        <h1>Verify your sign in</h1>
+        <p>Enter the six-digit code from your authenticator app.</p>
+        <form
+          method="post"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (totp.isPending) return;
+            const fields = new FormData(event.currentTarget);
+            const factorId = String(fields.get("factor") ?? factors[0].id);
+            const code = String(fields.get("code"));
+            const codeInput = event.currentTarget.elements.namedItem("code");
+            if (codeInput instanceof HTMLInputElement) codeInput.value = "";
+            totp.mutate({ factorId, code }, { onSuccess: () => totp.reset() });
+          }}
+        >
+          {factors.length > 1 && (
+            <label>
+              Authenticator
+              <select name="factor" disabled={totp.isPending}>
+                {factors.map((factor) => (
+                  <option key={factor.id} value={factor.id}>
+                    {factor.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <div>
+            <label htmlFor="admin-code">Verification code</label>
+            <div className="pc-auth-field">
+              <LockKeyhole size={18} aria-hidden />
+              <input
+                id="admin-code"
+                name="code"
+                autoComplete="one-time-code"
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                maxLength={6}
+                required
+                readOnly={totp.isPending}
+              />
+            </div>
+          </div>
+          {totp.isError && <p role="alert">Couldn’t verify the code. Please try again.</p>}
+          <button className="pc-auth-submit" type="submit" disabled={totp.isPending}>
+            {totp.isPending ? "Verifying…" : "Verify"}
+          </button>
+          <button className="pc-auth-cancel" type="button" onClick={actions.handleSignOut}>
+            Sign out
+          </button>
+        </form>
+      </>
+    );
+  }
   return (
-    <View style={st.infoCard}>
-      <Text style={st.infoTitle}>No admin access</Text>
-      <Text style={st.infoBody}>
-        This account is signed in but is not registered as a PocketCart administrator.
-      </Text>
-      <Text style={st.infoBody}>
-        Add the account to Supabase admin_users and keep its email in EXPO_PUBLIC_ADMIN_EMAILS.
-      </Text>
-      <View style={st.inlineRow}>
-        <Pressable accessibilityRole="button" onPress={onSignOut} style={[st.btn, st.btnGhost]}>
-          <Text style={st.btnGhostText}>Sign Out</Text>
-        </Pressable>
+    <>
+      <h1>{backend.errors.access ? "Couldn’t verify access" : "Admin access required"}</h1>
+      <p>
+        {backend.errors.access
+          ? "Reload the page to try again, or sign out."
+          : "This account doesn’t have admin access. Sign out to use a different account."}
+      </p>
+      <button type="button" className="pc-auth-submit" onClick={actions.handleSignOut}>
+        Sign out
+      </button>
+    </>
+  );
+}
+
+export default function AdminAuthPanels({ backend, actions, onBack }: Props) {
+  return (
+    <main className="pc-admin-auth">
+      <div className="pc-auth-card">
+        <div className="pc-auth-brand">
+          <img
+            src={typeof logo === "string" ? logo : (logo.uri ?? logo.default)}
+            alt=""
+            width="40"
+            height="40"
+          />
+          PocketCart
+        </div>
+        <AccessPanel backend={backend} actions={actions} />
         <WebLink href="/" onPress={onBack}>
-          <View style={[st.btn, st.btnGhost]}>
-            <Text style={st.btnGhostText}>Back Home</Text>
-          </View>
+          <ArrowLeft size={16} aria-hidden />
+          <span>Back to home</span>
         </WebLink>
-      </View>
-    </View>
+      </div>
+    </main>
   );
 }

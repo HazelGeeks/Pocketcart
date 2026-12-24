@@ -1,11 +1,11 @@
 import { webViewStyle } from "../../shared/design/webViewStyle";
 import { Platform } from "react-native";
-import { marketingPalette as C } from "../../shared/design/palette";
+import { adminPalette as C } from "../../shared/design/palette";
 
 export const adminLayoutStyles = {
   root: {
     flex: 1,
-    backgroundColor: "#f3f4f7",
+    backgroundColor: C.canvas,
     ...(Platform.OS === "web" ? (webViewStyle({ minHeight: "100vh", height: "100vh", width: "100%" })) : {}),
   },
   workspace: {
@@ -20,115 +20,64 @@ export const adminLayoutStyles = {
   mainPanel: {
     flex: 1,
     minWidth: 0,
-    padding: 12,
+    padding: 22,
   },
   scroll: {
     flex: 1,
   },
   scrollContent: {
     paddingBottom: 56,
-    gap: 12,
+    gap: 16,
   },
-  scrollContentAuth: {
-    flexGrow: 1,
+  header: {
+    gap: 12,
   },
   headerRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "flex-start",
+    alignItems: "center",
     gap: 12,
     flexWrap: "wrap",
   },
   pageTitle: {
-    color: "#2a2f3a",
-    fontSize: 34,
+    color: C.heading,
+    fontSize: 28,
     fontWeight: "800",
-    letterSpacing: -0.4,
+    letterSpacing: -0.9,
   },
-  pageSub: {
-    color: "#677285",
-    fontSize: 13,
-    marginTop: 3,
+  mobileTitle: {
+    flex: 1,
+    fontSize: 22,
+    letterSpacing: -0.6,
+  },
+  refreshButton: {
+    flexDirection: "row",
+    minHeight: 44,
+    gap: 8,
   },
   infoCard: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#d8dee8",
-    backgroundColor: "#ffffff",
+    borderColor: C.border,
+    backgroundColor: C.white,
     padding: 16,
     gap: 6,
   },
   infoTitle: {
-    color: "#2f3a52",
+    color: C.heading,
     fontSize: 20,
     fontWeight: "800",
   },
   infoBody: {
-    color: "#616d83",
+    color: C.textMuted,
     fontSize: 13,
     lineHeight: 19,
-  },
-  authCard: {
-    width: "100%",
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: "#d8dee8",
-    backgroundColor: "#ffffff",
-    padding: 24,
-    gap: 14,
-    maxWidth: 460,
-    ...(Platform.OS === "web" ? (webViewStyle({ boxShadow: "0 14px 36px rgba(34, 44, 66, 0.08)" })) : {}),
-  },
-  authStage: {
-    flexGrow: 1,
-    width: "100%",
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 24,
-  },
-  authField: {
-    gap: 6,
-  },
-  authFieldLabel: {
-    color: "#344158",
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  authInput: {
-    minHeight: 48,
-    backgroundColor: "#ffffff",
-    fontSize: 15,
-  },
-  authPasswordField: {
-    position: "relative",
-  },
-  authPasswordInput: {
-    paddingRight: 72,
-  },
-  authPasswordToggle: {
-    position: "absolute",
-    right: 2,
-    top: 2,
-    minWidth: 60,
-    minHeight: 44,
-    borderRadius: 8,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  authPasswordToggleText: {
-    color: C.primaryDeep,
-    fontSize: 13,
-    fontWeight: "800",
-  },
-  authSubmitButton: {
-    minHeight: 48,
-    marginTop: 2,
   },
   noticeCard: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#d9e1ff",
-    backgroundColor: "#eef3ff",
+    borderColor: C.border,
+    backgroundColor: C.badge,
     paddingLeft: 12,
     paddingRight: 4,
     paddingVertical: 4,
@@ -139,7 +88,7 @@ export const adminLayoutStyles = {
   },
   noticeText: {
     flex: 1,
-    color: "#415590",
+    color: C.textSoft,
     fontSize: 13,
     lineHeight: 18,
   },
@@ -151,7 +100,7 @@ export const adminLayoutStyles = {
     justifyContent: "center",
   },
   noticeDismissText: {
-    color: "#415590",
+    color: C.textSoft,
     fontSize: 22,
     lineHeight: 24,
     fontWeight: "700",
@@ -163,10 +112,13 @@ export const adminLayoutStyles = {
   },
   mobileMenuBtn: {
     minHeight: 44,
-    borderRadius: 999,
+    flexGrow: 1,
+    flexBasis: "46%",
+    justifyContent: "space-between",
+    borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#dde3ee",
-    backgroundColor: "#ffffff",
+    borderColor: C.border,
+    backgroundColor: C.white,
     paddingHorizontal: 11,
     paddingVertical: 6,
     flexDirection: "row",
@@ -174,28 +126,29 @@ export const adminLayoutStyles = {
     gap: 6,
   },
   mobileMenuBtnActive: {
-    borderColor: C.primaryLight,
-    backgroundColor: C.primaryGhost,
+    borderColor: C.action,
+    backgroundColor: C.action,
   },
   mobileMenuText: {
-    color: "#3a465d",
+    flexShrink: 1,
+    color: C.textSoft,
     fontSize: 12,
     fontWeight: "700",
   },
   mobileMenuTextActive: {
-    color: C.primaryDeep,
+    color: C.white,
   },
   mobileMenuBadge: {
     minWidth: 22,
     height: 22,
     borderRadius: 999,
-    backgroundColor: "#eceff4",
+    backgroundColor: C.badge,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 5,
   },
   mobileMenuBadgeText: {
-    color: "#4e5c74",
+    color: C.textSoft,
     fontSize: 10,
     fontWeight: "800",
   },

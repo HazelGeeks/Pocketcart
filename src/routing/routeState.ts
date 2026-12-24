@@ -7,6 +7,7 @@ export type RouteState = {
 
 export function locationToRoute(pathname: string, hash: string): RouteState {
   const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === "/admin") return { route: "admin", blogSlug: null };
   if (path.startsWith("/blog/")) {
     const blogSlug = path.slice("/blog/".length).replace(/\/+$/, "");
     if (blogSlug) {
@@ -32,9 +33,6 @@ export function locationToRoute(pathname: string, hash: string): RouteState {
   }
   if (path === "/support" || hash === "#/support") {
     return { route: "support", blogSlug: null };
-  }
-  if (path === "/admin" || hash === "#/admin") {
-    return { route: "admin", blogSlug: null };
   }
 
   return { route: "home", blogSlug: null };

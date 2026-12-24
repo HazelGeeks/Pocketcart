@@ -1,11 +1,11 @@
-import { marketingPalette as C } from "../../shared/design/palette";
+import { adminPalette as C } from "../../shared/design/palette";
 
 export const adminDataStyles = {
   dataCard: {
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#d8dee8",
-    backgroundColor: "#ffffff",
+    borderColor: C.border,
+    backgroundColor: C.white,
     padding: 14,
     gap: 8,
     minWidth: 280,
@@ -14,13 +14,13 @@ export const adminDataStyles = {
   emptyStateCard: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#e1e7f0",
-    backgroundColor: "#f8fafc",
+    borderColor: C.border,
+    backgroundColor: C.surface,
     padding: 16,
     gap: 6,
   },
   emptyStateTitle: {
-    color: "#2f3747",
+    color: C.heading,
     fontSize: 16,
     fontWeight: "800",
   },
@@ -60,7 +60,7 @@ export const adminDataStyles = {
     paddingHorizontal: 12,
   },
   csvActionsMenuItemText: {
-    color: "#35435d",
+    color: C.textSoft,
     fontSize: 13,
     fontWeight: "700",
   },
@@ -89,20 +89,21 @@ export const adminDataStyles = {
     gap: 8,
   },
   dataCardTitle: {
-    color: "#2f3747",
+    color: C.heading,
     fontSize: 20,
     fontWeight: "800",
   },
   dataMuted: {
-    color: "#6f7b92",
+    maxWidth: "100%",
+    color: C.textMuted,
     fontSize: 12,
     lineHeight: 17,
   },
   dataRow: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#e2e7f0",
-    backgroundColor: "#fafbfd",
+    borderColor: C.border,
+    backgroundColor: C.surface,
     paddingHorizontal: 11,
     paddingVertical: 9,
     flexDirection: "row",
@@ -111,16 +112,17 @@ export const adminDataStyles = {
     gap: 8,
   },
   dataRowMain: {
+    minWidth: 0,
     flex: 1,
     gap: 2,
   },
   dataRowTitle: {
-    color: "#323b4d",
+    color: C.heading,
     fontSize: 14,
     fontWeight: "700",
   },
   dataMeta: {
-    color: "#56617a",
+    color: C.textSoft,
     fontSize: 12,
     fontWeight: "700",
     textAlign: "right",
@@ -128,16 +130,16 @@ export const adminDataStyles = {
   auditCard: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: "#e2e8f2",
-    backgroundColor: "#f8faff",
+    borderColor: C.border,
+    backgroundColor: C.surface,
     padding: 10,
     gap: 8,
   },
   auditRow: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#e2e7f0",
-    backgroundColor: "#ffffff",
+    borderColor: C.border,
+    backgroundColor: C.white,
     paddingHorizontal: 11,
     paddingVertical: 9,
     flexDirection: "row",
@@ -149,8 +151,8 @@ export const adminDataStyles = {
     minHeight: 40,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: "#d8dee8",
-    backgroundColor: "#f7f9fc",
+    borderColor: C.border,
+    backgroundColor: C.surface,
     color: C.text,
     paddingHorizontal: 12,
     fontSize: 13,

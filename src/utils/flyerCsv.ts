@@ -1,3 +1,4 @@
+import { csvCell } from "./csvCell";
 import { flyerProductName } from "./flyerProductName";
 import { flyerCategory } from "./flyerCategory";
 import { PRODUCT_TEMPLATE_COLUMNS } from "./productCsvHeaders";
@@ -28,14 +29,6 @@ const FLYER_CSV_COLUMNS: Array<{ label: string; key: keyof Pick<
   { label: "unit", key: "unit" },
   { label: "memo", key: "memo" },
 ];
-
-function csvCell(value: string): string {
-  const text = value.replace(/\r?\n/g, " ").trim();
-  if (/[",\n\r]/.test(text)) {
-    return `"${text.replace(/"/g, "\"\"")}"`;
-  }
-  return text;
-}
 
 export function buildFlyerCsv(rows: FlyerRow[]): string {
   const header = FLYER_CSV_COLUMNS.map((column) => csvCell(column.label)).join(",");

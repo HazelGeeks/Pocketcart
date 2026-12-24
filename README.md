@@ -81,8 +81,20 @@ provider secrets belong only in server/CI secret storage.
 - [Billing](docs/billing-setup.md): Free product alerts and existing subscription management.
 - [Receipts](docs/receipts-implementation.md): private records/photos and extraction.
 
-Web admin is available at `/admin`. Database writes require membership in
-`public.admin_users`; the optional public admin email list is only a UI guard.
+Web admin is available at `/admin`. Serve production builds through the Worker,
+which provides the private document and `/admin/access`. Set the optional
+`POCKETCART_ADMIN_EMAILS` at Worker build time for an extra email restriction
+on the UI. The build still reads the old `EXPO_PUBLIC_ADMIN_EMAILS` as a fallback.
+Expo development uses the database check directly. Never put service credentials
+in the web build.
+
+Admin sessions stay in memory. Reloading or leaving the document requires
+a new sign-in. The page locks after 30 idle minutes with a two-minute warning.
+Deploy the updated login UI before migration `20261224010000`. The migration
+restricts membership changes to trusted SQL and requires a matching active
+Supabase session for `is_admin()`. Accounts with a verified TOTP factor must
+also complete the authenticator challenge. Verify access for all admin clients
+before rollout, including any other clients that use admin-only RPCs.
 Product imports use reviewed identity matching and route ambiguous matches for
 review. Flyer extraction uses `back-office-flyer` and server-side authorization.
 

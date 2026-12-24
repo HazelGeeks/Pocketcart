@@ -49,6 +49,9 @@ export default function useAdminFlyerImport({
   const recognizeFlyerSources = React.useCallback(async (sources: Array<Blob | string>) => {
     const tesseract = await import("tesseract.js");
     const worker = await tesseract.createWorker("eng", 1, {
+      workerBlobURL: false,
+      workerPath: "/admin-assets/worker.min.js",
+      corePath: "/admin-assets",
       logger: (message) => {
         if (!message?.status) return;
         const progress = typeof message.progress === "number" ? ` ${Math.round(message.progress * 100)}%` : "";
@@ -71,10 +74,7 @@ export default function useAdminFlyerImport({
 
   const extractPdfText = React.useCallback(async (file: File) => {
     const pdfjs = await import("pdfjs-dist");
-    const workerOptions = pdfjs.GlobalWorkerOptions as { workerSrc?: string };
-    if (!workerOptions.workerSrc) {
-      workerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
-    }
+    pdfjs.GlobalWorkerOptions.workerSrc = "/admin-assets/pdf.worker.min.mjs";
 
     const bytes = new Uint8Array(await file.arrayBuffer());
     const options = {
@@ -118,10 +118,7 @@ export default function useAdminFlyerImport({
 
   const renderPdfPagesForOcr = React.useCallback(async (file: File) => {
     const pdfjs = await import("pdfjs-dist");
-    const workerOptions = pdfjs.GlobalWorkerOptions as { workerSrc?: string };
-    if (!workerOptions.workerSrc) {
-      workerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
-    }
+    pdfjs.GlobalWorkerOptions.workerSrc = "/admin-assets/pdf.worker.min.mjs";
 
     const doc = (globalThis as { document?: Document }).document;
     if (!doc) {

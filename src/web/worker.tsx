@@ -1,3 +1,4 @@
+import { adminAccess, adminDocument } from "./adminAccess";
 import { renderToReadableStream } from "react-dom/server.browser";
 import BlogDocument, { ErrorDocument, type PublicDocument } from "./BlogDocument";
 import { publicBlogPage, publishedMetadata, type PublicBackend } from "./publishedPosts";
@@ -7,6 +8,8 @@ import { sitemap } from "./sitemap";
 // Replaced at build time with the same public URL/anonymous key as the web app.
 declare const __PUBLIC_BACKEND__: PublicBackend;
 declare const __PUBLIC_CSS_PATH__: string;
+declare const __ADMIN_SHELL__: string;
+declare const __ADMIN_EMAILS__: string[];
 
 async function html(document: PublicDocument, status: number, method: string) {
   const stream = method === "HEAD" ? null : await renderToReadableStream(document);
@@ -35,6 +38,8 @@ export default {
       url.hostname = "pocketcart.app";
       return Response.redirect(url.href, 308);
     }
+    if (path === "/admin") return adminDocument(request, __ADMIN_SHELL__, __PUBLIC_BACKEND__);
+    if (path === "/admin/access") return adminAccess(request, __PUBLIC_BACKEND__, __ADMIN_EMAILS__);
     if (path === "/index.html") {
       url.pathname = "/";
       return Response.redirect(url.href, 308);
@@ -116,7 +121,7 @@ export default {
         );
       }
     }
-    if (["/", "/admin", "/support", "/privacy", "/terms", "/delete-account"].includes(path)) {
+    if (["/", "/support", "/privacy", "/terms", "/delete-account"].includes(path)) {
       const staticPage = ["/", "/support", "/privacy", "/terms"].includes(path);
       const shellUrl = new URL(
         staticPage
@@ -127,7 +132,7 @@ export default {
       const shell = await env.ASSETS.fetch(new Request(shellUrl, request));
       const headers = new Headers(shell.headers);
       headers.set("Cache-Control", "no-cache");
-      if (path === "/admin" || path === "/delete-account")
+      if (path === "/delete-account")
         headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(request.method === "HEAD" ? null : shell.body, {
         status: shell.status,

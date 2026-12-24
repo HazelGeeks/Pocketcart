@@ -1,7 +1,10 @@
 import type { AdminStyles } from "../../screens/adminScreenStyles";
 import { Pressable, Text, View } from "react-native";
 import type { AdminMenuKey } from "../../state/adminStore";
-import WebLink from "../WebLink";
+import { useState } from "react";
+import Menu from "lucide-react-native/icons/menu";
+import X from "lucide-react-native/icons/x";
+import RefreshCw from "lucide-react-native/icons/refresh-cw";
 
 type SectionMenuItem = {
   key: AdminMenuKey;
@@ -10,63 +13,83 @@ type SectionMenuItem = {
 };
 
 type AdminHeaderProps = {
-  hasAdminAccess: boolean;
+  title: string;
   refreshing: boolean;
+  mobileMenu?: AdminMobileMenuProps;
   styles: AdminStyles;
-  onBack: () => void;
   onRefresh: () => void;
 };
 
 type AdminMobileMenuProps = {
   activeMenu: AdminMenuKey;
   sectionMenu: SectionMenuItem[];
-  styles: AdminStyles;
   onSelectMenu: (menu: AdminMenuKey) => void;
 };
 
 export function AdminHeader({
-  hasAdminAccess,
+  title,
   refreshing,
+  mobileMenu,
   styles: st,
-  onBack,
   onRefresh,
 }: AdminHeaderProps) {
+  const [expanded, setExpanded] = useState(false);
+  const MenuIcon = expanded ? X : Menu;
   return (
-    <View style={st.headerRow}>
-      <View>
-        <Text accessibilityRole="header" aria-level={1} style={st.pageTitle}>
-          Admin Dashboard
+    <View style={st.header}>
+      <View style={st.headerRow}>
+        {mobileMenu && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={expanded ? "Close navigation" : "Open navigation"}
+            accessibilityState={{ expanded }}
+            onPress={() => setExpanded(!expanded)}
+            style={[st.btn, st.btnGhost, st.refreshButton]}
+          >
+            <MenuIcon size={19} color={st.btnGhostText.color} aria-hidden />
+          </Pressable>
+        )}
+        <Text
+          accessibilityRole="header"
+          aria-level={1}
+          style={[st.pageTitle, mobileMenu && st.mobileTitle]}
+        >
+          {title}
         </Text>
-        <Text style={st.pageSub}>Manage your catalog, prices, and blog articles.</Text>
-      </View>
-
-      {hasAdminAccess ? (
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={refreshing ? "Refreshing" : "Refresh"}
           accessibilityState={{ busy: refreshing, disabled: refreshing }}
           onPress={onRefresh}
-          style={[st.btn, st.btnGhost, refreshing && st.btnDisabled]}
+          style={[st.btn, st.btnGhost, st.refreshButton, refreshing && st.btnDisabled]}
           disabled={refreshing}
         >
-          <Text style={st.btnGhostText}>{refreshing ? "Refreshing…" : "Refresh Data"}</Text>
+          <RefreshCw size={mobileMenu ? 18 : 15} color={st.btnGhostText.color} aria-hidden />
+          {!mobileMenu && (
+            <Text style={st.btnGhostText}>{refreshing ? "Refreshing…" : "Refresh"}</Text>
+          )}
         </Pressable>
-      ) : (
-        <WebLink href="/" onPress={onBack}>
-          <View style={[st.btn, st.btnGhost]}>
-            <Text style={st.btnGhostText}>Back Home</Text>
-          </View>
-        </WebLink>
+      </View>
+      {mobileMenu && expanded && (
+        <AdminMobileMenu
+          {...mobileMenu}
+          styles={st}
+          onSelectMenu={(key) => {
+            setExpanded(false);
+            mobileMenu.onSelectMenu(key);
+          }}
+        />
       )}
     </View>
   );
 }
 
-export function AdminMobileMenu({
+function AdminMobileMenu({
   activeMenu,
   sectionMenu,
   styles: st,
   onSelectMenu,
-}: AdminMobileMenuProps) {
+}: AdminMobileMenuProps & { styles: AdminStyles }) {
   return (
     <View style={st.mobileMenuRow}>
       {sectionMenu.map((item) => {
@@ -75,6 +98,7 @@ export function AdminMobileMenu({
           <Pressable
             key={item.key}
             accessibilityRole="button"
+            accessibilityState={{ selected: active }}
             onPress={() => onSelectMenu(item.key)}
             style={[st.mobileMenuBtn, active && st.mobileMenuBtnActive]}
           >

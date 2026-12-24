@@ -60,18 +60,28 @@ function AppShell() {
   useEffect(() => {
     if (!isWeb) return;
     const syncRoute = () => {
-      setRouteState(locationToRoute(window.location.pathname, window.location.hash));
+      const next = locationToRoute(window.location.pathname, window.location.hash);
+      if (window.location.hash === "#/admin" && next.route !== "admin") {
+        window.location.replace("/admin");
+        return;
+      }
+      if ((route === "admin") !== (next.route === "admin")) {
+        window.location.reload();
+        return;
+      }
+      setRouteState(next);
     };
+    if (window.location.hash === "#/admin") syncRoute();
     window.addEventListener("popstate", syncRoute);
     window.addEventListener("hashchange", syncRoute);
     return () => {
       window.removeEventListener("popstate", syncRoute);
       window.removeEventListener("hashchange", syncRoute);
     };
-  }, []);
+  }, [route]);
 
   const navigate = useCallback((r: Route, nextBlogSlug?: string | null) => {
-    if (isWeb && r !== "admin" && r !== "delete-account") {
+    if (isWeb && r !== "delete-account") {
       window.location.assign(`${buildPath(r, nextBlogSlug)}${locale === "fr" ? "?lang=fr" : ""}`);
       return;
     }

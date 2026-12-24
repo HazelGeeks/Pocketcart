@@ -66,11 +66,6 @@ export const DEFAULT_PRODUCT_CATEGORIES = [
   "Personal Care",
 ];
 
-export const ADMIN_EMAIL_ALLOWLIST = (process.env.EXPO_PUBLIC_ADMIN_EMAILS ?? "")
-  .split(",")
-  .map((value: string) => value.trim().toLowerCase())
-  .filter(Boolean);
-
 export const WEB_FILTER_SELECT_STYLE: React.CSSProperties = {
   minWidth: 160,
   height: 40,

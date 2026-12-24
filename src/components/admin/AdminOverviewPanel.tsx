@@ -59,9 +59,19 @@ export default function AdminOverviewPanel({
 
   return (
     <View style={st.overviewContent}>
+      <View style={st.statGrid}>
+        {cards.map((card) => (
+          <View key={card.id} style={st.statCard}>
+            <Text style={st.statLabel}>{card.label}</Text>
+            <Text style={st.statValue}>{card.value}</Text>
+            <Text style={st.statHint}>{card.hint}</Text>
+          </View>
+        ))}
+      </View>
+
       <View style={st.dataCard}>
         <View style={st.dataCardHeader}>
-          <View>
+          <View style={st.dataHealthHeading}>
             <Text style={st.dataCardTitle}>System Setup</Text>
             <Text style={st.dataMuted}>
               {schemaReadinessLoading
@@ -74,7 +84,7 @@ export default function AdminOverviewPanel({
           <Text
             style={[
               st.dataHealthIssueText,
-              schemaReadiness?.ready ? st.dataHealthReadyText : null,
+              schemaReadiness?.ready ? [st.dataHealthReadyChip, st.dataHealthReadyText] : null,
             ]}
           >
             {schemaReadinessLoading
@@ -126,19 +136,9 @@ export default function AdminOverviewPanel({
         onAssignReview={onAssignReview}
       />
 
-      <View style={st.statGrid}>
-        {cards.map((card) => (
-          <View key={card.id} style={st.statCard}>
-            <Text style={st.statLabel}>{card.label}</Text>
-            <Text style={st.statValue}>{card.value}</Text>
-            <Text style={st.statHint}>{card.hint}</Text>
-          </View>
-        ))}
-      </View>
-
       <View style={st.dataCard}>
         <View style={st.dataCardHeader}>
-          <View>
+          <View style={st.dataHealthHeading}>
             <Text style={st.dataCardTitle}>Recent Admin Activity</Text>
             <Text style={st.dataMuted}>Product, price import, merge, review, and store changes.</Text>
           </View>
@@ -232,7 +232,7 @@ export default function AdminOverviewPanel({
         </Text>
 
         <View style={st.dataHealthQueueHeader}>
-          <View>
+          <View style={st.dataHealthHeading}>
             <Text style={st.dataCardTitle}>Products Needing More Price History</Text>
             <Text style={st.dataMuted}>
               Shows up to 100 products. Current sale products closest to four sale periods appear first.

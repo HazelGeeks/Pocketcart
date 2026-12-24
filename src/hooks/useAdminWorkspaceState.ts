@@ -8,8 +8,6 @@ import {
 } from "../utils/adminScreenHelpers";
 
 export default function useAdminWorkspaceState() {
-  const [authEmail, setAuthEmail] = React.useState("");
-  const [authPassword, setAuthPassword] = React.useState("");
   const [notice, setNotice] = React.useState<string | null>(null);
   const [submitting, setSubmitting] = React.useState(false);
   const [deletingKey, setDeletingKey] = React.useState<string | null>(null);
@@ -55,7 +53,6 @@ export default function useAdminWorkspaceState() {
   const adminUi = useAdminStore();
 
   return {
-    auth: { authEmail, setAuthEmail, authPassword, setAuthPassword },
     status: { notice, setNotice, submitting, setSubmitting, deletingKey, setDeletingKey, resolvingReviewId, setResolvingReviewId, refreshing, setRefreshing },
     product: {
       productKoreanName, setProductKoreanName, productEnglishName, setProductEnglishName,

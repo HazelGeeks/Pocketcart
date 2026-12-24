@@ -54,7 +54,7 @@ export function useAdminUserQuery() {
     queryKey: adminQueryKeys.user,
     queryFn: async () => unwrap(await getAdminUser()),
     enabled: hasSupabaseEnv,
-    staleTime: 1000 * 60 * 5,
+    staleTime: Infinity,
   });
 }
 
@@ -63,7 +63,11 @@ export function useAdminAccessQuery(enabled: boolean, userId: string) {
     queryKey: adminQueryKeys.access(userId),
     queryFn: async () => unwrap(await getAdminAccess()),
     enabled,
-    staleTime: 1000 * 60 * 5,
+    retry: false,
+    staleTime: 0,
+    refetchInterval: 60_000,
+    refetchOnWindowFocus: "always",
+    refetchOnReconnect: "always",
   });
 }
 

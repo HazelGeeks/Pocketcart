@@ -1,13 +1,9 @@
+import { csvCell } from "./csvCell";
 import { PRODUCT_TEMPLATE_COLUMNS } from "./productCsvHeaders";
 import { Platform } from "react-native";
 import type { AdminProduct, AdminStore } from "../services/adminBackoffice";
 import type { ProductPriceStats } from "./adminScreenHelpers";
 import { formatBusinessDate } from "./businessDateTime";
-
-function csvCell(value: string): string {
-  const text = value.replace(/\r?\n/g, " ").trim();
-  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-}
 
 export function downloadCsvFile(prefix: string, csv: string): string | null {
   if (Platform.OS !== "web") return "CSV export is currently available on web admin.";

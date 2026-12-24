@@ -16,6 +16,17 @@ export const marketingPalette = {
   glass: "rgba(245,248,244,0.88)",
 } as const;
 
+export const adminPalette = {
+  ...marketingPalette,
+  canvas: "#f5f6ef",
+  heading: "#143c2c",
+  action: "#193f2d",
+  border: "#dce4d8",
+  surface: "#f5f7f1",
+  badge: "#edf2e8",
+  highlight: "#d5eea7",
+} as const;
+
 export const appPalette = {
   brick: "#B3472F",
   brickDark: "#8B3524",

@@ -18,7 +18,7 @@ import {
   type ProductMergeResult,
   resolveProductIdentityReview,
   signInAdmin,
-  signOutAdmin,
+  verifyAdminTotp,
   updateAdminPriceEntry,
   updateAdminProduct,
   updateAdminStore,
@@ -46,20 +46,19 @@ function unwrap<T>(result: ServiceResult<T>): T {
 export function useAdminSignInMutation() {
   const queryClient = useQueryClient();
   return useMutation({
+    gcTime: 0,
     mutationFn: async (params: { email: string; password: string }) =>
       unwrap(await signInAdmin(params)),
     onSuccess: (user) => queryClient.setQueryData(keys.user, user),
   });
 }
 
-export function useAdminSignOutMutation() {
+export function useAdminTotpMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async () => unwrap(await signOutAdmin()),
-    onSuccess: () => {
-      queryClient.setQueryData(keys.user, null);
-      queryClient.removeQueries({ queryKey: ["admin"] });
-    },
+    gcTime: 0,
+    mutationFn: verifyAdminTotp,
+    onSuccess: (user) => queryClient.setQueryData(keys.user, user),
   });
 }
 

@@ -26,6 +26,7 @@
       "/feed/*",
       "/sitemap.xml",
       "/admin",
+      "/admin/*",
       "/support",
       "/privacy",
       "/terms",

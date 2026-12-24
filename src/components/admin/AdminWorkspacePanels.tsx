@@ -1,4 +1,3 @@
-import { Text } from "react-native";
 import type { AdminWorkspaceActions } from "../../hooks/useAdminWorkspaceActions";
 import type { AdminWorkspaceData } from "../../hooks/useAdminWorkspaceData";
 import { st } from "../../screens/adminScreenStyles";
@@ -17,9 +16,6 @@ export default function AdminWorkspacePanels({ data, actions }: Props) {
   const { adminUi, status, store } = state;
   return (
     <>
-      {adminUi.activeMenu !== "overview" ? (
-        <Text style={st.panelTitle}>{data.panelTitle}</Text>
-      ) : null}
       {adminUi.activeMenu === "overview" ? (
         <AdminOverviewPanel
           cards={dashboard.overviewCards}

@@ -1,11 +1,8 @@
+import { csvCell } from "./csvCell";
 import type {
   ProductCsvImportReport,
 } from "./productCsvImportExecutor";
 import type { ProductCsvImportPreview } from "./productCsvImportPlan";
-
-function csvCell(value: string): string {
-  return /[",\n\r]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
-}
 
 export function productCsvImportReportToCsv(report: ProductCsvImportReport): string {
   const header = ["row", "status", "product_result", "price_result", "detail"];

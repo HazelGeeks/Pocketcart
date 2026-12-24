@@ -16,6 +16,7 @@ export type AdminSchemaReadiness = {
 };
 
 export type AdminUser = {
+  totpFactors?: { id: string; label: string }[];
   id: string;
   email: string;
 };

@@ -18,7 +18,7 @@ export default function useAnalytics(
   pagePath: string,
 ) {
   useEffect(() => {
-    if (Platform.OS !== "web" || !GA_MEASUREMENT_ID) return;
+    if (pagePath === "/admin" || Platform.OS !== "web" || !GA_MEASUREMENT_ID) return;
 
     if (!window.dataLayer) {
       window.dataLayer = [];
@@ -49,10 +49,10 @@ export default function useAnalytics(
       });
       window.__pocketcartGaReady = true;
     }
-  }, []);
+  }, [pagePath]);
 
   useEffect(() => {
-    if (Platform.OS !== "web" || !GA_MEASUREMENT_ID || !window.gtag) return;
+    if (pagePath === "/admin" || Platform.OS !== "web" || !GA_MEASUREMENT_ID || !window.gtag) return;
 
     const pageLocation = `${window.location.origin}${pagePath}`;
 

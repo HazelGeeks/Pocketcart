@@ -73,17 +73,14 @@ function storeLeafletMapSrcDoc(
 
   if (points.length === 0) return "";
 
-  const selectedPoint = points.find((store) => store.selected) ?? points[0];
-  const hasSelectedPoint = points.some((store) => store.selected);
-
   return `<!doctype html>
 <html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="/admin-assets/leaflet.css" />
+  <link rel="stylesheet" href="/admin-assets/MarkerCluster.css" />
+  <link rel="stylesheet" href="/admin-assets/MarkerCluster.Default.css" />
   <style>
     html, body, #map { height: 100%; margin: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
@@ -111,65 +108,10 @@ function storeLeafletMapSrcDoc(
 </head>
 <body>
   <div id="map"></div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-  <script>
-    const points = ${safeScriptJson(points)};
-    const selectedPoint = ${safeScriptJson(selectedPoint)};
-    const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    })[char]);
-    const map = L.map("map", { scrollWheelZoom: false }).setView(
-      [selectedPoint.latitude, selectedPoint.longitude],
-      points.length > 1 ? 11 : 14
-    );
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-    }).addTo(map);
-    const bounds = [];
-    const markerLayer = L.markerClusterGroup({
-      showCoverageOnHover: false,
-      maxClusterRadius: 36
-    });
-    points.forEach((point) => {
-      const markerSize = point.selected ? 54 : 46;
-      const logoIcon = point.logoUrl
-        ? L.divIcon({
-            className: "store-logo-marker" + (point.selected ? " is-selected" : "") + (point.isSaveOnFoods ? " save-on-foods" : ""),
-            html: '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:' + escapeHtml(point.logoBackground) + '"><img src="' + escapeHtml(point.logoUrl) + '" alt="" /></div>',
-            iconSize: [markerSize, markerSize],
-            iconAnchor: [markerSize / 2, markerSize / 2],
-            popupAnchor: [0, -(markerSize / 2)]
-          })
-        : null;
-      const marker = L.marker(
-        [point.latitude, point.longitude],
-        logoIcon
-          ? { icon: logoIcon, zIndexOffset: point.selected ? 1000 : 0 }
-          : { zIndexOffset: point.selected ? 1000 : 0 }
-      );
-      marker.bindPopup(
-        "<strong>" + escapeHtml(point.name) + "</strong><br />" +
-        escapeHtml(point.address) + "<br />" +
-        point.latitude.toFixed(6) + ", " + point.longitude.toFixed(6) + "<br />" +
-        escapeHtml(point.storeType) + " · " + (point.isActive ? "Active" : "Inactive")
-      );
-      if (point.selected) marker.openPopup();
-      markerLayer.addLayer(marker);
-      bounds.push([point.latitude, point.longitude]);
-    });
-    map.addLayer(markerLayer);
-    if (${hasSelectedPoint ? "true" : "false"}) {
-      map.setView([selectedPoint.latitude, selectedPoint.longitude], 16);
-    } else if (bounds.length > 1) {
-      map.fitBounds(bounds, { padding: [28, 28], maxZoom: 14 });
-    }
-  </script>
+  <script src="/admin-assets/leaflet.js"></script>
+  <script src="/admin-assets/leaflet.markercluster.js"></script>
+  <script type="application/json" id="store-points">${safeScriptJson(points)}</script>
+  <script src="/admin-store-map.js"></script>
 </body>
 </html>`;
 }
@@ -215,6 +157,8 @@ export default function StoreMapPanel({
       {srcDoc && Platform.OS === "web" ? (
         <iframe
           title="Store map"
+          sandbox="allow-scripts"
+          referrerPolicy="no-referrer"
           srcDoc={srcDoc}
           style={WEB_STORE_MAP_IFRAME_STYLE}
           loading="lazy"

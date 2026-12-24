@@ -7,12 +7,17 @@ export const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? "";
 export const hasSupabaseEnv =
   supabaseUrl.trim().length > 0 && supabaseAnonKey.trim().length > 0;
 
+// Admin tokens live only in this document. Never restore the customer session,
+// write admin credentials to AsyncStorage or broadcast them to other tabs.
+const adminDocument =
+  typeof window !== "undefined" && window.location?.pathname?.replace(/\/+$/, "") === "/admin";
+
 export const supabase = hasSupabaseEnv
   ? createClient(supabaseUrl, supabaseAnonKey, {
       auth: {
-        storage: AsyncStorage,
+        ...(adminDocument ? { storageKey: "pocketcart-admin" } : { storage: AsyncStorage }),
         autoRefreshToken: true,
-        persistSession: true,
+        persistSession: !adminDocument,
         detectSessionInUrl: false,
       },
     })

@@ -2,6 +2,16 @@
 export function featureChecks(migrations) {
   const versions = new Set(migrations.map((item) => item.version));
   const checks = [];
+  if (versions.has("20261224010000")) checks.push(`
+DO $pc_verify$ BEGIN
+  IF has_table_privilege('anon','public.admin_users','select,insert,update,delete,truncate')
+    OR has_table_privilege('authenticated','public.admin_users','select,insert,update,delete,truncate')
+    OR has_function_privilege('anon','public.is_admin()','execute')
+    OR NOT has_function_privilege('authenticated','public.is_admin()','execute')
+    OR NOT EXISTS (SELECT 1 FROM pg_class WHERE oid='public.admin_users'::regclass AND relrowsecurity)
+    OR public.is_admin() IS NOT FALSE
+  THEN RAISE EXCEPTION 'Admin session policy verification failed'; END IF;
+END $pc_verify$;`);
   if (versions.has("20261130041000")) checks.push(`
 DO $pc_verify$
 DECLARE

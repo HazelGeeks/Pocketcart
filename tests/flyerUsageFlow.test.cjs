@@ -5,15 +5,20 @@ const ts = require('typescript');
 const batch = require('../.tmp-tests/utils/flyerBatchImport.js');
 const usageTools = require('../.tmp-tests/utils/flyerUsage.js');
 const { createFlyerRow } = require('../.tmp-tests/state/adminStore.js');
+const signedIn = {
+  supabaseUrl: "https://test.local",
+  supabaseAnonKey: "test",
+  supabase: { auth: { getSession: async () => ({data:{session:{access_token:"test-session"}}}) } },
+};
 const row = createFlyerRow({ englishName: 'Milk', mainCategory: 'Dairy', price: '3.99', unit: '1 L' });
 
 test('quota errors retain their status and explicit zero new OpenAI usage', async () => {
   const service = load('src/services/flyerAiImport.ts', {
     '../utils/flyerAiRows': {normalizeFlyerAiRows: rows => rows},
     '../utils/flyerUsage': usageTools,
-    './supabaseClient': {supabase:null,supabaseAnonKey:'test'},
+    './supabaseClient': signedIn,
   }, {
-    process: {env: {EXPO_PUBLIC_FLYER_AI_ENDPOINT:'https://test.local/extract'}},
+    process: {env: {EXPO_PUBLIC_FLYER_AI_ENDPOINT:'https://test.local/functions/v1/back-office-flyer'}},
     fetch: async () => Response.json({error:'Daily limit reached',usage:null},{status:429}),
   });
   await assert.rejects(service.extractFlyerRowsWithAi(new File(['flyer'],'flyer.png')), error => {
@@ -97,9 +102,9 @@ test('client forwards normalized usage on successful and failed server responses
     const service = load('src/services/flyerAiImport.ts', {
       '../utils/flyerAiRows': { normalizeFlyerAiRows: (rows) => rows },
       '../utils/flyerUsage': usageTools,
-      './supabaseClient': { supabase: null, supabaseAnonKey: 'test' },
+      './supabaseClient': signedIn,
     }, {
-      process: { env: { EXPO_PUBLIC_FLYER_AI_ENDPOINT: 'https://test.local/extract' } },
+      process: { env: { EXPO_PUBLIC_FLYER_AI_ENDPOINT: 'https://test.local/functions/v1/back-office-flyer' } },
       fetch: async () => Response.json({ rows: [], usage, error: status === 502 ? 'Bad output' : undefined }, { status }),
     });
     const file = new File(['fixture'], 'flyer.png');
@@ -108,5 +113,24 @@ test('client forwards normalized usage on successful and failed server responses
       assert.deepEqual(error.usage, usage);
       return true;
     });
+  }
+});
+
+test("flyer imports require the project endpoint and a signed-in session before uploading", async () => {
+  let sent = false;
+  for (const [endpoint, client] of [
+    ["https://other.invalid/functions/v1/back-office-flyer", signedIn],
+    ["https://test.local/functions/v1/back-office-flyer", { ...signedIn, supabase: null }],
+  ]) {
+    const service = load("src/services/flyerAiImport.ts", {
+      "../utils/flyerAiRows": {},
+      "../utils/flyerUsage": usageTools,
+      "./supabaseClient": client,
+    }, {
+      process: { env: { EXPO_PUBLIC_FLYER_AI_ENDPOINT: endpoint } },
+      fetch: async () => { sent = true; },
+    });
+    await assert.rejects(service.extractFlyerRowsWithAi(new File(["fixture"], "flyer.png")));
+    assert.equal(sent, false);
   }
 });
