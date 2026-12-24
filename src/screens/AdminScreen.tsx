@@ -59,12 +59,9 @@ function AdminWorkspace({
             isLg={isLg}
             sectionMenu={data.sectionMenu}
             activeMenu={adminUi.activeMenu}
-            authUserLabel={backend.authUser.email || backend.authUser.id}
-            authLoading={backend.loading.auth}
-            productReviewCount={backend.reviews.length}
+            hasProductReviews={backend.reviews.length > 0}
             styles={st}
             onSelectMenu={adminUi.setActiveMenu}
-            onSignOut={session.lock}
             onCollapse={() => adminUi.setSidebarCollapsed(true)}
           />
         ) : null}
@@ -90,6 +87,9 @@ function AdminWorkspace({
           >
             <AdminHeader
               title={data.panelTitle}
+              authUserLabel={backend.authUser.email || backend.authUser.id}
+              authLoading={backend.loading.auth}
+              onSignOut={session.lock}
               mobileMenu={
                 isLg
                   ? undefined

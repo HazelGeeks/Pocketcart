@@ -22,7 +22,7 @@ import AdminProductPagination from "./AdminProductPagination";
 import AdminUserDirectoryRow from "./AdminUserDirectoryRow";
 
 type Props = {
-  users: AdminDirectoryUser[];
+  users: AdminDirectoryUser[] | undefined;
   loading: boolean;
   styles: AdminStyles;
 };
@@ -43,6 +43,23 @@ function SummaryCard({ label, value, hint, styles: st }: {
 }
 
 export default function AdminUsersPanel({ users, loading, styles: st }: Props) {
+  if (users === undefined) {
+    return loading ? (
+      <View role="status" style={st.userDirectoryLoading}>
+        <ActivityIndicator color={C.primaryDark} />
+        <Text style={st.dataMuted}>Loading user directory…</Text>
+      </View>
+    ) : (
+      <View role="alert" style={st.emptyStateCard}>
+        <Text style={st.emptyStateTitle}>Couldn’t load the user directory</Text>
+        <Text style={st.dataMuted}>Use Refresh to try again.</Text>
+      </View>
+    );
+  }
+  return <UserDirectory users={users} styles={st} />;
+}
+
+function UserDirectory({ users, styles: st }: { users: AdminDirectoryUser[]; styles: AdminStyles }) {
   const { isXl } = useLayout();
   const [searchQuery, setSearchQuery] = React.useState("");
   const [roleFilter, setRoleFilter] = React.useState<AdminUserRoleFilter>("all");
@@ -154,12 +171,7 @@ export default function AdminUsersPanel({ users, loading, styles: st }: Props) {
       </View>
 
       {filteredUsers.length > 0 ? <AdminProductPagination {...paginationProps} /> : null}
-      {loading && users.length === 0 ? (
-        <View style={st.userDirectoryLoading}>
-          <ActivityIndicator color={C.primaryDark} />
-          <Text style={st.dataMuted}>Loading user directory…</Text>
-        </View>
-      ) : filteredUsers.length === 0 ? (
+      {filteredUsers.length === 0 ? (
         <View style={st.emptyStateCard}>
           <Text style={st.emptyStateTitle}>{users.length === 0 ? "No registered users yet" : "No users match"}</Text>
           <Text style={st.dataMuted}>

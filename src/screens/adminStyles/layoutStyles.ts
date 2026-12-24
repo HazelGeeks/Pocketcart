@@ -31,6 +31,7 @@ export const adminLayoutStyles = {
   },
   header: {
     gap: 12,
+    zIndex: 10,
   },
   headerRow: {
     flexDirection: "row",
@@ -47,10 +48,47 @@ export const adminLayoutStyles = {
   },
   mobileTitle: {
     flex: 1,
+    minWidth: 0,
     fontSize: 22,
     letterSpacing: -0.6,
   },
-  refreshButton: {
+  headerActions: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  accountActive: {
+    backgroundColor: C.badge,
+    borderColor: C.action,
+  },
+  accountPanel: {
+    position: "absolute",
+    top: "100%",
+    right: 0,
+    marginTop: 8,
+    width: 264,
+    borderWidth: 1,
+    borderColor: C.border,
+    borderRadius: 12,
+    backgroundColor: C.white,
+    padding: 14,
+    gap: 14,
+    ...webViewStyle({
+      maxWidth: "calc(100vw - 32px)",
+      boxShadow: "0 8px 24px rgba(20, 60, 44, 0.12)",
+    }),
+  },
+  accountRole: {
+    color: C.textMuted,
+    fontSize: 12,
+    marginBottom: 4,
+  },
+  accountLabel: {
+    color: C.heading,
+    fontSize: 14,
+    fontWeight: "700",
+    ...webViewStyle({ overflowWrap: "anywhere" }),
+  },
+  headerActionButton: {
     flexDirection: "row",
     minHeight: 44,
     gap: 8,
@@ -114,7 +152,7 @@ export const adminLayoutStyles = {
     minHeight: 44,
     flexGrow: 1,
     flexBasis: "46%",
-    justifyContent: "space-between",
+    justifyContent: "center",
     borderRadius: 10,
     borderWidth: 1,
     borderColor: C.border,
@@ -123,7 +161,6 @@ export const adminLayoutStyles = {
     paddingVertical: 6,
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
   },
   mobileMenuBtnActive: {
     borderColor: C.action,
@@ -137,19 +174,5 @@ export const adminLayoutStyles = {
   },
   mobileMenuTextActive: {
     color: C.white,
-  },
-  mobileMenuBadge: {
-    minWidth: 22,
-    height: 22,
-    borderRadius: 999,
-    backgroundColor: C.badge,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 5,
-  },
-  mobileMenuBadgeText: {
-    color: C.textSoft,
-    fontSize: 10,
-    fontWeight: "800",
   },
 } as const;
