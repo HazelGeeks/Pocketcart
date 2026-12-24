@@ -48,7 +48,9 @@ export async function adminAccess(request: Request, backend: PublicBackend, emai
   if (!authorization || !/^Bearer \S+$/i.test(authorization)) return reply(false, 401);
   const headers = { apikey: backend.key, Authorization: authorization };
   try {
-    const options = { headers, redirect: "error" as const, signal: AbortSignal.timeout(8000) };
+    // Workers supports manual or follow. Reject redirects via the !ok checks
+    // below so the caller's token never follows a Location header.
+    const options = { headers, redirect: "manual" as const, signal: AbortSignal.timeout(8000) };
     const role = await fetch(new URL("/rest/v1/rpc/is_admin", backend.url), {
       ...options,
       method: "POST",

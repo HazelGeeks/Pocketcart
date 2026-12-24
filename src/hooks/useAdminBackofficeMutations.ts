@@ -18,7 +18,6 @@ import {
   type ProductMergeResult,
   resolveProductIdentityReview,
   signInAdmin,
-  verifyAdminTotp,
   updateAdminPriceEntry,
   updateAdminProduct,
   updateAdminStore,
@@ -49,15 +48,6 @@ export function useAdminSignInMutation() {
     gcTime: 0,
     mutationFn: async (params: { email: string; password: string }) =>
       unwrap(await signInAdmin(params)),
-    onSuccess: (user) => queryClient.setQueryData(keys.user, user),
-  });
-}
-
-export function useAdminTotpMutation() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    gcTime: 0,
-    mutationFn: verifyAdminTotp,
     onSuccess: (user) => queryClient.setQueryData(keys.user, user),
   });
 }

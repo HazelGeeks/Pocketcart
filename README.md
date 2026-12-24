@@ -90,11 +90,11 @@ in the web build.
 
 Admin sessions stay in memory. Reloading or leaving the document requires
 a new sign-in. The page locks after 30 idle minutes with a two-minute warning.
-Deploy the updated login UI before migration `20261224010000`. The migration
+The web admin supports email and password sign-in. Migration `20261224010000`
 restricts membership changes to trusted SQL and requires a matching active
-Supabase session for `is_admin()`. Accounts with a verified TOTP factor must
-also complete the authenticator challenge. Verify access for all admin clients
-before rollout, including any other clients that use admin-only RPCs.
+Supabase session for `is_admin()`. The database still denies password-only
+access for accounts with a verified authenticator. Check account compatibility
+before granting admin access.
 Product imports use reviewed identity matching and route ambiguous matches for
 review. Flyer extraction uses `back-office-flyer` and server-side authorization.
 

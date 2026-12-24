@@ -55,20 +55,5 @@ export async function signInAdmin(params: {
   if (error) return { data: null, error: error.message };
   const user = userFromAuth(data.user);
   if (!user || !data.session) return { data: null, error: "Sign in failed." };
-  user.totpFactors = data.user.factors
-    ?.filter((factor) => factor.factor_type === "totp" && factor.status === "verified")
-    .map((factor, index) => ({
-      id: factor.id,
-      label: factor.friendly_name || `Authenticator ${index + 1}`,
-    }));
   return { data: user, error: null };
-}
-
-export async function verifyAdminTotp(params: { factorId: string; code: string }) {
-  if (!supabase || !/^\d{6}$/.test(params.code)) throw new Error("Invalid verification code.");
-  const { error } = await supabase.auth.mfa.challengeAndVerify(params);
-  if (error) throw new Error("Verification failed.");
-  const result = await getAdminUser();
-  if (!result.data || result.error) throw new Error("Could not verify the account.");
-  return result.data;
 }

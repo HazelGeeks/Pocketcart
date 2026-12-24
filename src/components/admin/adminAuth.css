@@ -113,4 +113,3 @@
   .pc-auth-card a { margin-top: 10px; }
 }
 .pc-auth-card .pc-auth-cancel { background: transparent; color: var(--ink); font-size: 14px; min-height: 40px; }
-.pc-auth-card select { display: block; width: 100%; margin-top: 8px; padding: 12px; border: 1px solid #cdd9cd; border-radius: 10px; font: inherit; color: var(--ink); }

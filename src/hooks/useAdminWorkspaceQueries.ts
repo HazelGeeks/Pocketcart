@@ -18,7 +18,6 @@ import {
   useAdminProductsQuery,
   useAdminSchemaReadinessQuery,
   useAdminSignInMutation,
-  useAdminTotpMutation,
   useAdminStoresQuery,
   useAdminUserQuery,
   useAdminUsersQuery,
@@ -45,13 +44,9 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
   const { setNotice, refreshing, setRefreshing } = state.status;
   const adminUserQuery = useAdminUserQuery();
   const authUser = adminUserQuery.isSuccess ? adminUserQuery.data : null;
-  const needsTotp = Boolean(authUser?.totpFactors?.length);
-  const adminAccessQuery = useAdminAccessQuery(
-    Boolean(authUser) && !needsTotp,
-    authUser?.id ?? "signed-out",
-  );
+  const adminAccessQuery = useAdminAccessQuery(Boolean(authUser), authUser?.id ?? "signed-out");
   const hasAdminAccess = Boolean(
-    authUser && !needsTotp && adminAccessQuery.isSuccess && adminAccessQuery.data === true,
+    authUser && adminAccessQuery.isSuccess && adminAccessQuery.data === true,
   );
   const enabled = hasAdminAccess;
   const activeMenu = state.adminUi.activeMenu;
@@ -71,7 +66,6 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
 
   const mutations = {
     signIn: useAdminSignInMutation(),
-    totp: useAdminTotpMutation(),
     // These actions explicitly refresh once after their full save/import workflow completes.
     // Suppressing per-row invalidation prevents bulk work from repeatedly downloading all prices.
     createProduct: useCreateAdminProductMutation({ invalidateOnSuccess: false }),
@@ -206,6 +200,7 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
   return {
     authUser,
     hasAdminAccess,
+    retryAccess: () => adminAccessQuery.refetch(),
     products,
     productAliases,
     users,
@@ -223,6 +218,7 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
       auth:
         adminUserQuery.isLoading ||
         adminAccessQuery.isLoading ||
+        (adminAccessQuery.isError && adminAccessQuery.isFetching) ||
         mutations.signIn.isPending,
     },
     errors: {

@@ -9,7 +9,6 @@ function renderAuth({
   signedIn = false,
   checking = false,
   failed = false,
-  totp = false,
 } = {}) {
   const icons = ["arrow-left", "arrow-right", "eye", "eye-off", "lock-keyhole", "mail"];
   const Panels = sourceModule("src/components/admin/AdminAuthPanels.tsx", {
@@ -21,14 +20,11 @@ function renderAuth({
     "./adminAuth.css": {},
   }).default;
   const backend = {
-    authUser: signedIn
-      ? { email: "private@example.com", totpFactors: totp ? [{ id: "test", label: "Code" }] : [] }
-      : null,
+    authUser: signedIn ? { email: "private@example.com" } : null,
     loading: { auth: checking },
     errors: { access: failed },
     mutations: {
       signIn: { isError: failed, error: failed ? new Error("Internal auth error") : null },
-      totp: {},
     },
   };
   return renderToStaticMarkup(React.createElement(Panels, { backend, actions: {} }));
@@ -51,17 +47,12 @@ test("admin access and setup states do not expose configuration or request crede
   const checking = renderAuth({ checking: true });
   assert.match(denied, /Sign out/);
   assert.match(failed, /verify access/);
+  assert.match(failed, /Try again/);
+  assert.doesNotMatch(denied, /Try again/);
   assert.match(unavailable, /unavailable/);
   assert.match(checking, /Checking access/);
   for (const html of [denied, unavailable, failed, checking]) {
     assert.match(html, /href="\/"/);
     assert.doesNotMatch(html, /<form|private@example.com|EXPO_PUBLIC|admin_users|Supabase/);
   }
-});
-
-test("an enrolled account gets the authenticator prompt before access", () => {
-  const html = renderAuth({ signedIn: true, totp: true });
-  assert.match(html, /autocomplete="one-time-code"/i);
-  assert.match(html, /inputmode="numeric"/i);
-  assert.doesNotMatch(html, /type="password"|private@example.com/);
 });

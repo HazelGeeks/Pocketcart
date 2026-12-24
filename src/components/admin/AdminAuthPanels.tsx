@@ -97,7 +97,7 @@ function SignInForm({ backend, actions }: Pick<Props, "backend" | "actions">) {
 }
 
 function AccessPanel({ backend, actions }: Pick<Props, "backend" | "actions">) {
-  const { signIn, totp } = backend.mutations;
+  const { signIn } = backend.mutations;
   if (!hasSupabaseEnv) {
     return (
       <>
@@ -110,73 +110,24 @@ function AccessPanel({ backend, actions }: Pick<Props, "backend" | "actions">) {
     return <h1 role="status">Checking access…</h1>;
   }
   if (!backend.authUser) return <SignInForm backend={backend} actions={actions} />;
-  const factors = backend.authUser.totpFactors;
-  if (factors?.length) {
-    return (
-      <>
-        <h1>Verify your sign in</h1>
-        <p>Enter the six-digit code from your authenticator app.</p>
-        <form
-          method="post"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (totp.isPending) return;
-            const fields = new FormData(event.currentTarget);
-            const factorId = String(fields.get("factor") ?? factors[0].id);
-            const code = String(fields.get("code"));
-            const codeInput = event.currentTarget.elements.namedItem("code");
-            if (codeInput instanceof HTMLInputElement) codeInput.value = "";
-            totp.mutate({ factorId, code }, { onSuccess: () => totp.reset() });
-          }}
-        >
-          {factors.length > 1 && (
-            <label>
-              Authenticator
-              <select name="factor" disabled={totp.isPending}>
-                {factors.map((factor) => (
-                  <option key={factor.id} value={factor.id}>
-                    {factor.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          <div>
-            <label htmlFor="admin-code">Verification code</label>
-            <div className="pc-auth-field">
-              <LockKeyhole size={18} aria-hidden />
-              <input
-                id="admin-code"
-                name="code"
-                autoComplete="one-time-code"
-                inputMode="numeric"
-                pattern="[0-9]{6}"
-                maxLength={6}
-                required
-                readOnly={totp.isPending}
-              />
-            </div>
-          </div>
-          {totp.isError && <p role="alert">Couldn’t verify the code. Please try again.</p>}
-          <button className="pc-auth-submit" type="submit" disabled={totp.isPending}>
-            {totp.isPending ? "Verifying…" : "Verify"}
-          </button>
-          <button className="pc-auth-cancel" type="button" onClick={actions.handleSignOut}>
-            Sign out
-          </button>
-        </form>
-      </>
-    );
-  }
   return (
     <>
       <h1>{backend.errors.access ? "Couldn’t verify access" : "Admin access required"}</h1>
       <p>
         {backend.errors.access
-          ? "Reload the page to try again, or sign out."
+          ? "We couldn’t check your admin permissions. Try again in a moment."
           : "This account doesn’t have admin access. Sign out to use a different account."}
       </p>
-      <button type="button" className="pc-auth-submit" onClick={actions.handleSignOut}>
+      {backend.errors.access && (
+        <button type="button" className="pc-auth-submit" onClick={() => void backend.retryAccess()}>
+          Try again
+        </button>
+      )}
+      <button
+        type="button"
+        className={backend.errors.access ? "pc-auth-cancel" : "pc-auth-submit"}
+        onClick={actions.handleSignOut}
+      >
         Sign out
       </button>
     </>
