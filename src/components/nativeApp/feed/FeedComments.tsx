@@ -23,12 +23,14 @@ import {
   publishComment,
 } from "../../../services/communityFeed";
 import { marketingPalette as C } from "../../../shared/design/palette";
+import { SafetyForm } from "./FeedSafety";
 import { F } from "../../../screens/nativeAppStyles/fonts";
 
 export function FeedComments({
   post,
   client,
-  signedIn,
+  userId,
+  done,
   byline,
   authOpen,
   close,
@@ -36,12 +38,15 @@ export function FeedComments({
 }: {
   post: FeedPost;
   client: QueryClient;
-  signedIn: boolean;
+  userId: string | null;
+  done: (message: string) => void;
   byline: string;
   authOpen: boolean;
   close: () => void;
   signIn: () => void;
 }) {
+  const signedIn = !!userId;
+  const [action, setAction] = React.useState<{ id: string; mode: "report" | "block" } | null>(null);
   const [text, setText] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState("");
@@ -49,7 +54,7 @@ export function FeedComments({
   const draftId = React.useRef("");
   const q = useInfiniteQuery(
     {
-      queryKey: ["feed-comments", post.id],
+      queryKey: ["feed-comments", userId, post.id],
       initialPageParam: null as FeedCursor | null,
       queryFn: ({ pageParam }) => loadComments(post.id, pageParam),
       getNextPageParam: (p) => p.next,
@@ -75,8 +80,8 @@ export function FeedComments({
       void client.invalidateQueries({ queryKey: ["community-feed"] });
       await q.refetch();
       list.current?.scrollToOffset({ offset: 0, animated: false });
-    } catch {
-      setError("Could not post your comment. Try again.");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not post your comment. Try again.");
     } finally {
       lock.current = false;
       setBusy(false);
@@ -152,6 +157,23 @@ export function FeedComments({
                 <View style={s.row}>
                   <Text style={s.author}>{item.author_label}</Text>
                   <Text style={s.body}>{item.body}</Text>
+                  {!item.is_mine && (
+                    <View style={{ flexDirection: "row", gap: 22 }}>
+                      {(["report", "block"] as const).map((mode) => (
+                        <Pressable
+                          key={mode}
+                          accessibilityRole="button"
+                          style={s.button}
+                          disabled={busy}
+                          onPress={() => (signedIn ? setAction({ id: item.id, mode }) : signIn())}
+                        >
+                          <Text style={s.muted}>
+                            {mode === "report" ? "Report comment" : "Block user"}
+                          </Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                  )}
                 </View>
               )}
             />
@@ -198,6 +220,14 @@ export function FeedComments({
             )}
           </View>
         </KeyboardAvoidingView>
+        {action && signedIn && (
+          <SafetyForm
+            target={{ kind: "comment", id: action.id }}
+            mode={action.mode}
+            close={() => setAction(null)}
+            done={done}
+          />
+        )}
       </SafeAreaView>
     </Modal>
   );

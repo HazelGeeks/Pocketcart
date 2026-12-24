@@ -111,3 +111,72 @@ test("a sale removed before publication leaves no published purchase photo", asy
   );
   assert.deepEqual(ops.at(-1), ["remove", "shopper/photo-id.jpg"]);
 });
+
+test("safety actions use content IDs and opaque block IDs without exposing authors", async () => {
+  const calls = [];
+  const feed = sourceModule("src/services/communityFeed.ts", {
+    "base64-js": require("base64-js"),
+    "./supabaseClient": {
+      supabase: {
+        rpc: async (name, args) => {
+          calls.push([name, { ...args }]);
+          return { error: null };
+        },
+      },
+    },
+  });
+  const target = { kind: "comment", id: "c" };
+  await assert.rejects(feed.takeSafetyAction(target, null, false), /reason/);
+  await feed.takeSafetyAction(target, "abuse", true);
+  await feed.takeSafetyAction({ kind: "post", id: "p" }, null, true);
+  await feed.unblockFeedUser("block-id");
+  await feed.reviewFeedItem(target, "remove");
+  assert.deepEqual(calls, [
+    ["feed_safety_action", { p_kind: "comment", p_id: "c", p_reason: "abuse", p_block: true }],
+    ["feed_safety_action", { p_kind: "post", p_id: "p", p_reason: null, p_block: true }],
+    ["feed_unblock", { p_id: "block-id" }],
+    ["feed_review", { p_kind: "comment", p_id: "c", p_decision: "remove" }],
+  ]);
+});
+
+test("filtered text and suspended accounts get actionable errors and discarded uploads", async () => {
+  for (const [code, message] of [
+    ["PC001", /offensive/],
+    ["PC002", /suspended/],
+    ["PC003", /no longer available/],
+  ]) {
+    const { feed, ops } = setup({ insertError: { code } });
+    await assert.rejects(feed.publishPost("shopper", { ...draft, photo }), message);
+    assert.equal(ops.at(-1)[0], "remove");
+    await assert.rejects(feed.publishComment("post", "comment", "test"), message);
+  }
+});
+
+test("normal users never request moderator photos and failed image signing does not expose a path URL", async () => {
+  let queue = null;
+  let requests = 0;
+  const feed = sourceModule("src/services/communityFeed.ts", {
+    "base64-js": require("base64-js"),
+    "./supabaseClient": {
+      supabase: {
+        rpc: async () => ({ data: { blocks: [], pending: [], queue } }),
+        storage: {
+          from: () => ({
+            createSignedUrls: async (paths, ttl) => {
+              requests++;
+              assert.equal(ttl, 600);
+              return { data: [{ path: paths[0], signedUrl: "signed" }] };
+            },
+          }),
+        },
+      },
+    },
+  });
+  assert.equal((await feed.getSafetyDashboard()).queue, null);
+  assert.equal(requests, 0);
+  queue = [{ photo: "review.jpg" }, { photo: "missing.jpg" }];
+  const result = await feed.getSafetyDashboard();
+  assert.equal(requests, 1);
+  assert.equal(result.queue[0].url, "signed");
+  assert.equal(result.queue[1].url, undefined);
+});

@@ -38,6 +38,7 @@ test("anonymous media authorizes by published anonymous post and streams bytes w
   assert.equal(res.headers.get("content-type"), "image/jpeg");
   assert.equal(res.headers.get("location"), null);
   assert.equal(res.headers.get("x-upstream-path"), null);
+  assert.match(s.calls[0], /published_feed_photos/);
   assert.match(s.calls[0], /is_anonymous=is.true/);
   assert.deepEqual(Array.from(new Uint8Array(await res.arrayBuffer())), [255, 216, 255]);
 });

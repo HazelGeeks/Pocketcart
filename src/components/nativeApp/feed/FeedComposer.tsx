@@ -40,7 +40,7 @@ export function FeedComposer({
   onSignIn: () => void;
   userId: string | null;
   close: () => void;
-  onPublished: () => void;
+  onPublished: (pendingPhoto: boolean) => void;
 }) {
   const [draft, setDraft] = React.useState<PostDraft>(() => ({
     id: randomUUID(),
@@ -109,7 +109,7 @@ export function FeedComposer({
     setBusy("publish");
     try {
       await publishPost(userId, draft);
-      onPublished();
+      onPublished(!!draft.photo);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not publish. Please try again.");
     } finally {
@@ -179,6 +179,7 @@ export function FeedComposer({
                   setDraft((current) => ({ ...current, caption }));
                 }}
               />
+              <Text style={rs.muted}>Keep it respectful. No abuse, spam, explicit content, links or personal contact details. Posts are public. Photos are reviewed before publication.</Text>
               {draft.photo && (
                 <Image
                   accessibilityLabel="Selected photo"

@@ -1,0 +1,4247 @@
+{
+  "version": "20261204010000",
+  "projectId": "jmxbvqrvxshlybeomagw",
+  "bucket": "product-images",
+  "objectPrefix": "verified-sale/20261204010000/",
+  "filenameHash": "sha256",
+  "sourceDocuments": {
+    "H15-1": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/15-1.jpg",
+      "sourceFile": "15-1.jpg",
+      "sha256": "b467bc0d21ccb022ca28971fe2265d17d8accc49aea69a8e8835dda137afa057",
+      "pixels": [
+        1065,
+        1062
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "P2": {
+      "retailer": "PriceSmart Foods",
+      "url": "https://www.pricesmartfoods.com/weekly-specials",
+      "sourceFile": "PDF.js viewer-2.png",
+      "sha256": "00831f129ac1c354ab13f872c0b97bb90b8d4dcbbea079aa719eb21cc9dfbcea",
+      "pixels": [
+        4112,
+        5187
+      ],
+      "page": 2,
+      "flyerStart": "2026-12-03"
+    },
+    "H01": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/01.jpg",
+      "sourceFile": "01.jpg",
+      "sha256": "dd8a31279702216f96b1fe1e71945d9ea40e29745fed7b10a86e86bc9af33311",
+      "pixels": [
+        750,
+        3363
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H05": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/05.jpg",
+      "sourceFile": "05.jpg",
+      "sha256": "db8634a9d166483e5a06e84e6b7f3bdf87cb29bdfc5c2477d1e27ad4d90ca903",
+      "pixels": [
+        750,
+        3472
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "A04-1": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/04-1.jpg",
+      "sourceFile": "04-1.jpg",
+      "sha256": "1ab45b8d8eb7f2bc0a6d6a68ef126fe67a7578c171fff2dcc7a4d5376e935e52",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "P1": {
+      "retailer": "PriceSmart Foods",
+      "url": "https://www.pricesmartfoods.com/weekly-specials",
+      "sourceFile": "PDF.js viewer-1.png",
+      "sha256": "7016efa6d0d857a21fd6e506f4175cbb930aca661685de1c710efac786dea73b",
+      "pixels": [
+        4112,
+        5187
+      ],
+      "page": 1,
+      "flyerStart": "2026-12-03"
+    },
+    "P5": {
+      "retailer": "PriceSmart Foods",
+      "url": "https://www.pricesmartfoods.com/weekly-specials",
+      "sourceFile": "PDF.js viewer-5.png",
+      "sha256": "31c237af1b58d27ae4ca22351252926e737ed4d0559db2e0d7e4c62f29e27d4c",
+      "pixels": [
+        4112,
+        5187
+      ],
+      "page": 5,
+      "flyerStart": "2026-12-03"
+    },
+    "H04": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/04.jpg",
+      "sourceFile": "04.jpg",
+      "sha256": "116590e99266773d1c0f3bc79ff66331fcb408e6953a4488d70c34dd771509a0",
+      "pixels": [
+        750,
+        3472
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "A15": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/15.jpg",
+      "sourceFile": "15.jpg",
+      "sha256": "5fa7f0bc6d4ac53c142810988b3f8ac000fe1cf99305b9f20c74053413df587d",
+      "pixels": [
+        825,
+        1068
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "M2": {
+      "retailer": "Market Ribbon",
+      "url": "https://cdn.shopify.com/s/files/1/0559/4716/5742/files/gabby-Week_49-_A1_23.4in_x_33.1in_Weekly_Flyer_for_print_1_-02.jpg",
+      "sourceFile": "gabby-Week_49-_A1_23.4in_x_33.1in_Weekly_Flyer_for_print_1_-02.png",
+      "sha256": "ed849367b9e4cca097f3f37855de636091288d31bc85ca216aa9c36efa366d09",
+      "pixels": [
+        3548,
+        5003
+      ],
+      "flyerStart": "2026-12-04"
+    },
+    "A06": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/06.jpg",
+      "sourceFile": "06.jpg",
+      "sha256": "1e404b48d1e4fbf2821359063d4bdc2c213b43db45740ecf9d23d15fdb5bb566",
+      "pixels": [
+        750,
+        3472
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "A05": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/05.jpg",
+      "sourceFile": "05.jpg",
+      "sha256": "461d97f547f2071c3bca0eec03a14df7662b07915c0db6cc4cde1e3436008290",
+      "pixels": [
+        750,
+        3472
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "H10": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/10.jpg",
+      "sourceFile": "10.jpg",
+      "sha256": "d01262a9d8f874e2971ee1cf0ffba1bffd64376438bb7c866556a150b9c75ddf",
+      "pixels": [
+        750,
+        1792
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "A07": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/07.jpg",
+      "sourceFile": "07.jpg",
+      "sha256": "ede8e2036a25d4d5ab719396b21291ad5fa21eb6187c1e6dd107239496a93a79",
+      "pixels": [
+        750,
+        3876
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "P4": {
+      "retailer": "PriceSmart Foods",
+      "url": "https://www.pricesmartfoods.com/weekly-specials",
+      "sourceFile": "PDF.js viewer-4.png",
+      "sha256": "5281bb0b1ec40fe09bbb000a036d6e9bfbf6d4fed4203156cc58b63c8a8aa39e",
+      "pixels": [
+        4112,
+        5187
+      ],
+      "page": 4,
+      "flyerStart": "2026-12-03"
+    },
+    "M1": {
+      "retailer": "Market Ribbon",
+      "url": "https://cdn.shopify.com/s/files/1/0559/4716/5742/files/gabby-Week_49-_A1_23.4in_x_33.1in_Weekly_Flyer_for_print_1.jpg",
+      "sourceFile": "gabby-Week_49-_A1_23.4in_x_33.1in_Weekly_Flyer_for_print_1.png",
+      "sha256": "c71eb5fb007df5e298627255031835e04b04703bb7f0e262c11eff8d37d6b4c0",
+      "pixels": [
+        3548,
+        5003
+      ],
+      "flyerStart": "2026-12-04"
+    },
+    "H19": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/19.jpg",
+      "sourceFile": "19.jpg",
+      "sha256": "58c0a583157abc83cf9b846fbe9ecee264ab83976bb973696931b9421de0e923",
+      "pixels": [
+        825,
+        1068
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H02-1": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/02-1.jpg",
+      "sourceFile": "02-1.jpg",
+      "sha256": "b5e7170a946a59b27fc29b9c101bcb5eda0c7d5182d4d0b24a4e93070a793de4",
+      "pixels": [
+        1280,
+        5739
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "A08": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/08.jpg",
+      "sourceFile": "08.jpg",
+      "sha256": "548840641f354c183484d800c0cdc5ecdbfb43c8e62a692bc6f8a1c66ed5481c",
+      "pixels": [
+        750,
+        1792
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "H03": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/03.jpg",
+      "sourceFile": "03.jpg",
+      "sha256": "82233af37e0d9052a1bd816848d7aa8313266088856b378c851bcd12fb750edf",
+      "pixels": [
+        1280,
+        1280
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H08": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/08.jpg",
+      "sourceFile": "08.jpg",
+      "sha256": "5c533f8d37002f660d12fe00dff563f7b319c79cc664830ff6e2a11ca897a9a4",
+      "pixels": [
+        750,
+        2962
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H17": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/17.jpg",
+      "sourceFile": "17.jpg",
+      "sha256": "e4dc5bf001fa2b9b73c4b5b2232a4d844604c39c5033d645c22df1bf13e5f783",
+      "pixels": [
+        825,
+        1068
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H06": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/06.jpg",
+      "sourceFile": "06.jpg",
+      "sha256": "3802db95a33c5025d100d5d4b95314b1cbbec40610b92f5e328c07a270ae4d24",
+      "pixels": [
+        750,
+        2240
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H14-1": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/14-1.jpg",
+      "sourceFile": "14-1.jpg",
+      "sha256": "ba91262e5729cc5c3bc243e33112a23e5bd641e2959c1944518093115b414238",
+      "pixels": [
+        1065,
+        1062
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "A16": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/16.jpg",
+      "sourceFile": "16.jpg",
+      "sha256": "5936b044a2128d70373be13470737601150e1c1b4204d2d0649286bf188b832c",
+      "pixels": [
+        825,
+        1068
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "H16": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5596/16.jpg",
+      "sourceFile": "16.jpg",
+      "sha256": "299d1b5249ed3688dbfe6fceb71aa07c0ca5a61b3172265c8d4acae99b8e4960",
+      "pixels": [
+        825,
+        1068
+      ],
+      "flyerStart": "2026-12-03"
+    },
+    "H13": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/13.jpg",
+      "sourceFile": "13.jpg",
+      "sha256": "90afea27984167dca878d2684f27bfdd4c1cfe0bf3d412b44452edf6d2967c7a",
+      "pixels": [
+        1065,
+        1062
+      ],
+      "flyerStart": "2026-11-26"
+    },
+    "H12-1": {
+      "retailer": "Hannam Supermarket",
+      "url": "https://hannamsm.com/cms-assets/img/home/webposter/5594/12-1.jpg",
+      "sourceFile": "12-1.jpg",
+      "sha256": "82f287fdf4a76bdbec8447f6b4af6e264d291d66aaad31bae4ce219d7ac24a45",
+      "pixels": [
+        1283,
+        1280
+      ],
+      "flyerStart": "2026-11-26"
+    }
+  },
+  "rows": [
+    {
+      "productId": "02170902-10cd-43d9-8a6e-47b6315c7750",
+      "productName": "Fuyu Persimmons (8 ct, (3 lb)",
+      "file": "834571652cf0e81806ed8932bd7075f03df07ae0754d03a86394d832f55016f9.webp",
+      "source": {
+        "document": "H15-1",
+        "cropPixels": [
+          374,
+          490,
+          678,
+          665
+        ]
+      }
+    },
+    {
+      "productId": "02295453-f73d-4556-9022-e7cfd4e15780",
+      "productName": "Frozen Roasted Seasoned Whole Cleaned Squid (200– (250 g)",
+      "file": "39a56a8e7cc58834340b241376dae70c8fbb806a7c64b902593a7e535dfd1aa8.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          1538,
+          4330,
+          2048,
+          4671
+        ]
+      }
+    },
+    {
+      "productId": "022d70af-a603-4c8a-b849-8dfcb4158fe9",
+      "productName": "Samyang Buldak Ramyun Multi (5 x 140 g)",
+      "file": "9c0dc229e4ec9054722c1611a26454d660a00471efbb42214dcb7f54474a201b.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          37,
+          2632,
+          280,
+          2891
+        ]
+      }
+    },
+    {
+      "productId": "0279a224-49bc-4196-a7d3-8093074972ba",
+      "productName": "Neulpureun Sweet Pumpkin Snack (150 g)",
+      "file": "26cd0ef38fcef26b9117243472df64a1d8cbd0ae39d5dbf3eb048ecc130cb3d7.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          205,
+          1436,
+          302,
+          1718
+        ],
+        "clearedCropMarginsPx": [
+          [
+            73,
+            254,
+            97,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "02cf13e5-3ab6-4092-a762-99e5e7e0e074",
+      "productName": "Live Barra",
+      "file": "4e24bd669b63a44c2bdc8f39a5c8ca2aa5b3cb3667a9d6f8010dd83009849af6.webp",
+      "source": {
+        "title": "Barra - Live, Ocean Wise, 800 Gram",
+        "url": "https://www.pricesmartfoods.com/product/barra-live-ocean-wise-id-00262300000009",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00262300000009.jpg"
+      }
+    },
+    {
+      "productId": "03620c01-aa0f-4904-914a-de0640524231",
+      "productName": "YUPGI Original Tteokbokki (520 g)",
+      "file": "c59d618b34430ee1b3b92c1c156f695ea85157be393f0f344d30f3b09cf7042a.webp",
+      "source": {
+        "document": "A04-1",
+        "cropPixels": [
+          54,
+          260,
+          328,
+          608
+        ]
+      }
+    },
+    {
+      "productId": "039c8eb7-7909-4209-a1f6-3cd0784eee40",
+      "productName": "Taiwan Food Product Fishball with Pork Filling (365 g)",
+      "file": "2e62e43d4e9a9a42f8b5890bc6ce9a5f16cb8367370bd0fba5e079175ee1356c.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          251,
+          3660,
+          613,
+          4050
+        ]
+      }
+    },
+    {
+      "productId": "068edc99-6937-44ae-8f74-1c7fed14c876",
+      "productName": "Quality 1st Derma Laser Super Mask (7 pc)",
+      "file": "2d45e96cf1dc1136f5b5bea0b7d3bc1e4631cad2c47ca6ce0e348890f1f3f061.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          2451,
+          2471,
+          3146,
+          2895
+        ]
+      }
+    },
+    {
+      "productId": "075f7c04-854d-439e-a7f5-a2291fb90e03",
+      "productName": "Chung Jung One Haetsaldameun Aged Brewed Soy Sauce Gold (1.7 l)",
+      "file": "c3b73383d94c9ba7e814123f3987003fd885dcd163076a5ae6082e101e46c976.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          136,
+          1012,
+          254,
+          1357
+        ]
+      }
+    },
+    {
+      "productId": "08970a17-e7f1-4039-97fb-6c42808d4778",
+      "productName": "Fresh Whole Beef Rib Finger",
+      "file": "5d1acc4c1e3442d1dbaa27c2751aa0cb851e3028b0f82a952a29c30495e51d3f.webp",
+      "source": {
+        "document": "A15",
+        "cropPixels": [
+          512,
+          828,
+          824,
+          1036
+        ]
+      }
+    },
+    {
+      "productId": "09183af3-ed30-456a-b63a-6c1633734636",
+      "productName": "JAEHO Spicy Pollock Roe Soup (630 g)",
+      "file": "ad7a0cb6bc099f471586761ca0215236102a2dc7d2a174b619e99da8a047d3e0.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          46,
+          1432,
+          364,
+          1666
+        ]
+      }
+    },
+    {
+      "productId": "099e5c23-c820-4e81-8ba2-1b885a213363",
+      "productName": "Serena 2 in 1 Egg Rolls – Tin (384 g)",
+      "file": "9b91de488e0138664989459950079a1def345f0c900f25ec87ea6f829734fcd6.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1994,
+          3051,
+          2393,
+          3397
+        ]
+      }
+    },
+    {
+      "productId": "09a3b7a8-f208-4368-ae2c-14a88c3eee31",
+      "productName": "Vegemil Soy Milk, Plain or Sweet (190 ml x 16)",
+      "file": "5a4c95e31d16facf3075be8d0a8e9ca4079ea38804ca9388ecd993e248946977.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          1504,
+          4109,
+          2093,
+          4435
+        ]
+      }
+    },
+    {
+      "productId": "09ffb88f-b1e4-4f10-9e38-14b8e484fce1",
+      "productName": "CW Plang Strawberry/Flat Peach Tart (2 kinds) (160 g)",
+      "file": "75cbed0784f4d006c8888cf9f00e909fd618bcae933844608e26955393d77d73.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          386,
+          2637,
+          684,
+          2934
+        ],
+        "clearedCropMarginsPx": [
+          [
+            221,
+            244,
+            298,
+            297
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "0aec8067-d62e-4b1c-a12e-058a0d8ebc89",
+      "productName": "Chung Jung One Dried Seaweed (200 g)",
+      "file": "cb0e00f5dcbfdf49b2c227a1adb6f5d79297eb2691a3811423555f192120ed9f.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          70,
+          2220,
+          273,
+          2557
+        ]
+      }
+    },
+    {
+      "productId": "0b2797cd-0006-49b2-8d0b-8d90d4275f51",
+      "productName": "Cheonga Seasoned Pollock (180 g)",
+      "file": "155c2f75c65b3666bd01142b135e024e0de52eae5d5ead3d370bd6ec2daedd58.webp",
+      "source": {
+        "document": "H10",
+        "cropPixels": [
+          391,
+          1071,
+          712,
+          1239
+        ]
+      }
+    },
+    {
+      "productId": "0b47dfe3-e22f-4ace-ad1e-3dc97b0e4cbe",
+      "productName": "S&B Golden Curry Mix Mild (220 g)",
+      "file": "cc18568c8e96bc223009382b0ed315a29eacac26a7e9433b9b874e1c5edead2d.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          318,
+          3462,
+          607,
+          3616
+        ],
+        "clearedCropMarginsPx": [
+          [
+            0,
+            132,
+            289,
+            154
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "0bb54be2-9abf-407a-a7eb-d065471cf406",
+      "productName": "Sun Rice Calrose Rice (10 kg)",
+      "file": "43c6efb9df1767f05e4dc169d88e4f34fb96041493735a8add7d2b3b02fd9d20.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1102,
+          1275,
+          1517,
+          1871
+        ]
+      }
+    },
+    {
+      "productId": "0be05e89-fec3-4810-8861-d62b15679d2d",
+      "productName": "HaiDiLao Dried Tofu (220 g)",
+      "file": "629ffc68d255051af678f08d0ca308aa96f998019511f843376b2a8ef12d25cd.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          1018,
+          2806,
+          1231,
+          3218
+        ]
+      }
+    },
+    {
+      "productId": "0c756115-612f-48a4-aa6c-4e1fdc4d1e7d",
+      "productName": "CHUNG JUNG ME Rice (15 lb)",
+      "file": "3b70302ab7e86f12dbc5555176d4614078afbeb7ba9de7fa4122c1a7f782c9b0.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          77,
+          612,
+          262,
+          871
+        ],
+        "clearedCropMarginsPx": [
+          [
+            0,
+            243,
+            59,
+            259
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "0d27ab6c-7141-449a-8597-4b18790a5bd6",
+      "productName": "Live Dungeness Crab (2lb or up)",
+      "file": "d552e1514672c988a78634629c46315a4bfcad25cc9b069f257eb228182331bb.webp",
+      "source": {
+        "title": "Whole live Dungeness crab, 2 lb and up",
+        "url": "https://www.seafooddepot.ca/product-dungenesscrab2",
+        "imageUrl": "https://www.seafooddepot.ca/pictures/74_Crab-Dungeness-web.jpg"
+      }
+    },
+    {
+      "productId": "0fdc1bae-4ced-4ecc-b6d7-91745c70a667",
+      "productName": "Assi Vegetable Pancake Mix (2 lb)",
+      "file": "8a6ea0f8309d9a997fda8b4391203813f93f304fdbd7b35f95fc48008a2ab2a7.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          562,
+          2243,
+          714,
+          2464
+        ]
+      }
+    },
+    {
+      "productId": "1025b4d4-5fe2-4418-b90d-5599521df4ef",
+      "productName": "Sweet Mandarin Box (3 lb)",
+      "file": "3bdd78b58ad6667abff09ff7db6ee42c5f5de1141f7dabfd101d6d8fef935dc1.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          1727,
+          510,
+          2114,
+          847
+        ]
+      }
+    },
+    {
+      "productId": "10b1cdb8-8610-4b5d-b0e4-c2b43bd346ab",
+      "productName": "Neulpureun Purple Sweet Potato Snack (150 g)",
+      "file": "74ff1a0c97639ad4749a5a824bed707688ef6fc2637f8f4cb85b4edc94e34545.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          139,
+          1436,
+          214,
+          1718
+        ]
+      }
+    },
+    {
+      "productId": "10f78d5c-1e01-4463-975e-250e2a7d11b2",
+      "productName": "Ourhome Cooking Tofu",
+      "file": "c738a2bc8dad467fcdb29e6512a6532215b1348b1ac563b7c89f0e6e3782d369.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          2423,
+          1079,
+          3083,
+          1579
+        ]
+      }
+    },
+    {
+      "productId": "11c7fb49-c6b5-40df-b834-097f0ccb4768",
+      "productName": "Soo Mala Flavour Beef Jerky (175 g)",
+      "file": "7718ba02164dfb5979f22876c79308c686573f2042111d4c20c7691b5b7e1bd9.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          736,
+          2989,
+          975,
+          3434
+        ]
+      }
+    },
+    {
+      "productId": "132cf31d-7150-410b-b3fd-3003d717b68c",
+      "productName": "YUPGI Mild Tteokbokki (520 g)",
+      "file": "76237cc2e5be8db90f5dc2d2b3a909237521045afa0ae084f843626258bf22d9.webp",
+      "source": {
+        "document": "A04-1",
+        "cropPixels": [
+          340,
+          259,
+          600,
+          631
+        ]
+      }
+    },
+    {
+      "productId": "149a8c21-6a15-4ade-8c71-d9877016096a",
+      "productName": "IQF Chicken Wingette (2 kg)",
+      "file": "a8a1f909c1b4f5003a0992b4ec4185ad2ec8a176f3c9b5f44a05002c625870b9.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          1534,
+          2077,
+          1871,
+          2475
+        ]
+      }
+    },
+    {
+      "productId": "14d4772f-b8df-40be-86a4-32e53bce506c",
+      "productName": "Haepyo Meat Ssamjang (500 g)",
+      "file": "072b7815c7f27ccca8be73da6c8ebf4606d9ef66fa394ef57f4b40c79856b2aa.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          79,
+          2252,
+          325,
+          2493
+        ]
+      }
+    },
+    {
+      "productId": "16d2a101-1a85-41ac-b446-dffc4bebf768",
+      "productName": "Vinda Kitchen Wet Wipes (80 pc)",
+      "file": "d495eec4e966c978f40623a8fe47284aef86c064db3ed8593b2f2afc830f5120.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          1098,
+          3779,
+          1538,
+          4573
+        ]
+      }
+    },
+    {
+      "productId": "1a4e4120-a66d-469e-8f33-72f018fdc35f",
+      "productName": "Monggo Gupo Dried Noodle (3 kg)",
+      "file": "7b31b54045887605295f8e558c91bac327177b235a41c329fcd7c051c9a1efce.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          89,
+          207,
+          286,
+          511
+        ]
+      }
+    },
+    {
+      "productId": "1a71d9ff-777f-406a-a951-7517d0f16154",
+      "productName": "Clam Doenjang Stew",
+      "file": "1f1ad4eae6030e7dcec831a3252115d57ecfdc5f1cc3085ff90a1ffce530e34f.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          542,
+          189,
+          824,
+          458
+        ]
+      }
+    },
+    {
+      "productId": "1a7443a9-13f5-4c40-b2e7-68a009b6e812",
+      "productName": "Good Choice Sliced Rice Cake (1.36 kg)",
+      "file": "8d2b8ef738e411c145a89e562c5f6664fd21048b4dc2d899ab4880e60ed2a8a9.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          710,
+          3739,
+          997,
+          4178
+        ]
+      }
+    },
+    {
+      "productId": "1b007553-b499-4548-9a1f-6ba15587ccc7",
+      "productName": "Woori Chamsauce (300 g)",
+      "file": "cfc88227dd1ff1c2eb6d700c2ccfab2c74bbacff9306d28e682a5c5ce3bb344d.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          400,
+          2282,
+          500,
+          2555
+        ]
+      }
+    },
+    {
+      "productId": "1b6a2ca9-555f-4a5d-839a-39f40fc18b02",
+      "productName": "Biore Body Wash (1000 ml)",
+      "file": "44428486e8496d316670860a8f8f91c8ba0040b7f0a0425a6911f571204fa5f2.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          218,
+          2278,
+          905,
+          2874
+        ]
+      }
+    },
+    {
+      "productId": "20079d64-fdba-4d83-aa35-2ceac1fdd41e",
+      "productName": "Haetae FrenchPie Mini Peanut Butter Cream (179 g)",
+      "file": "9d78d83e04b8647032bc61e3b2a4f88bd7d18ec0c8913bb9271882090a759f0c.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          50,
+          625,
+          368,
+          839
+        ]
+      }
+    },
+    {
+      "productId": "20708cb9-4ea6-4b65-855d-8e659cb0701e",
+      "productName": "Kikoko Green Kiwi Clamshell (2 lb)",
+      "file": "2c4cd180d7aaaf5be1e8204b49e45a974a6cd163b1c130ef6afce0eb366b90ed.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          3063,
+          518,
+          3438,
+          859
+        ]
+      }
+    },
+    {
+      "productId": "221c38d6-b360-4cfc-abc7-ae7804bdbdfc",
+      "productName": "Assi Glass Noodle (1.5 lb)",
+      "file": "196d893f7c1da5b0083e806f754f90189c6f60abc550ad3053975f7055f1d8e6.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          52,
+          2652,
+          282,
+          2955
+        ],
+        "clearedCropMarginsPx": [
+          [
+            218,
+            261,
+            230,
+            303
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "2476b2a8-ceaa-4504-afec-1dbce0e692fa",
+      "productName": "I'MINT Espresso Xylitol Coffee Candy (32 g)",
+      "file": "ee8e7f5f2dfdf18c76653b89102d5c1c5c936d05be752c5b4084be5d92a79828.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          68,
+          1020,
+          341,
+          1245
+        ],
+        "clearedCropMarginsPx": [
+          [
+            210,
+            198,
+            273,
+            225
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "247c0aee-6980-4445-ae57-c1546b335623",
+      "productName": "CR Kimchi (1 l)",
+      "file": "8cd079b5db14562c16ff88f126d7ae09a717d6dcb824d351e9bbbf6c1d231986.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          1316,
+          1721,
+          1664,
+          2154
+        ]
+      }
+    },
+    {
+      "productId": "250260a7-b528-447c-8162-2b589cc62260",
+      "productName": "Hanmaru Jikhwa Jjamppong Spicy Seafood Noodle Soup (446 g)",
+      "file": "717b8c158746e26b2ea6f9139132c0c6b40f31d1c55f42daabec65a2510ffde9.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          398,
+          2295,
+          573,
+          2546
+        ]
+      }
+    },
+    {
+      "productId": "25b68d32-4e2c-498f-88de-1094ead65ae2",
+      "productName": "Western Family Roasted Seaweed Snack (3 x 5 g)",
+      "file": "d0b02b40331ee338d06c3e2598ea24153a5e3fbb8c6b9ad280e8b4ae845c2203.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          2443,
+          4359,
+          2841,
+          4642
+        ]
+      }
+    },
+    {
+      "productId": "269ca287-1dfe-4233-952e-91f487ff4f68",
+      "productName": "Crown White Heim (284 g)",
+      "file": "8ce88e890dbe2185f43ebdc3bd06df4b7a8a7b450ad5ae24bec7365c3939dc90.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          391,
+          723,
+          614,
+          891
+        ]
+      }
+    },
+    {
+      "productId": "26c36cce-8e98-4353-9291-c760c498f3bc",
+      "productName": "Sweet Planet Peach Iced Tea (230 ml)",
+      "file": "6a491d95167710acca62cb7bf737b44b47afb4dee35def3299abf7dc90cc905a.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          536,
+          2630,
+          614,
+          2739
+        ]
+      }
+    },
+    {
+      "productId": "2719159a-c58a-4c96-8687-9d3a9ed1eb24",
+      "productName": "Ajinomoto Japanese Mayonnaise (400 g)",
+      "file": "de3aa6707d063944d93ceadd497da56b94a760d76b81b360199fd30db5b5df19.webp",
+      "source": {
+        "title": "AJINOMOTO - Japanese Mayonnaise, 400 Gram",
+        "url": "https://www.pricesmartfoods.com/product/ajinomoto-japanese-mayonnaise-id-04901001114030",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/04901001114030.jpg"
+      }
+    },
+    {
+      "productId": "2933ece2-7e10-4184-bf5b-dc441c9d5e6b",
+      "productName": "SUPER CHOICE Seasoned Seaweed Snack (2 kinds) (4 g x 16)",
+      "file": "27f2c5a7cc36354c82ebf5be1795f274997740e159676d5c52062724133bab28.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          59,
+          198,
+          339,
+          507
+        ],
+        "clearedCropMarginsPx": [
+          [
+            218,
+            253,
+            280,
+            309
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "29ca5381-eef7-4e9d-9c7e-5300157d0ca7",
+      "productName": "Neulpureun Five-Grain Health Snack (150 g)",
+      "file": "b7e40587de3faa8a87d976adef3ca10ad6d8e17270b2900719fb49547702a30b.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          54,
+          1437,
+          150,
+          1720
+        ]
+      }
+    },
+    {
+      "productId": "2adf9464-23e7-4105-9352-e31dcad0de1f",
+      "productName": "Watson Preserved Duck Egg (480 g)",
+      "file": "caae598f7bea2e0ff245cb3021008bed66c658774649e407374a9f70b2c5a227.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          3244,
+          481,
+          3853,
+          827
+        ]
+      }
+    },
+    {
+      "productId": "2bb533e1-4644-4d1c-924d-058509de6832",
+      "productName": "Nongshim Shin Ramyun Rosé Multi (4 x 135 g)",
+      "file": "e2b5f327f1e26eb1a3f529dd97705c8291a046f10382a2d7b6eeb4a44c8ced42.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          50,
+          2214,
+          284,
+          2534
+        ]
+      }
+    },
+    {
+      "productId": "2f019d0b-abac-44e3-a7dd-0639e70956a0",
+      "productName": "Softsoap Liquid Hand Soap (221 ml)",
+      "file": "cf1ec134fbe97a86d403fc8f397b2b5566470bcc16e89a5f2ee98cecbb978361.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          2496,
+          892,
+          2878,
+          1509
+        ]
+      }
+    },
+    {
+      "productId": "326f2b45-d278-4996-87fa-09b3910d55c8",
+      "productName": "Korean Pear Juice (10 x 150 ml)",
+      "file": "676062b2b302d8186d313ee3fae1dd8c2e2337f9b5e81baf387f1344baa6f162.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          62,
+          2655,
+          354,
+          2961
+        ],
+        "clearedCropMarginsPx": [
+          [
+            190,
+            220,
+            292,
+            306
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "327b0ac4-982a-48d3-8155-7fc4225b8aca",
+      "productName": "Superior Fresh Medium Firm Tofu (680 g)",
+      "file": "8215a11e091ea4798be9978bafcd48e6bae79f7885276d8c12255d7c12ba1595.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          403,
+          3203,
+          736,
+          3730
+        ]
+      }
+    },
+    {
+      "productId": "32e77b38-0768-40b0-82a1-7ec6274eb632",
+      "productName": "Purex Bathroom Tissue Double (12=24 rolls)",
+      "file": "2959c6d9320653163e288ceca29b728b9b2ad46e4ef42ba7ece71b654088a9de.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          222,
+          609,
+          617,
+          1098
+        ]
+      }
+    },
+    {
+      "productId": "336c7e0e-471b-4798-aaa8-9d939d346837",
+      "productName": "Lee's Rice Cake (1.36 kg)",
+      "file": "6547d2d6dc2305fed732b356f8cf70dfda06028320130f9627a666546f65db20.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          48,
+          1827,
+          277,
+          2136
+        ]
+      }
+    },
+    {
+      "productId": "33a3c145-1582-4b94-a3cb-d5e602a9cb55",
+      "productName": "Crown Choco Heim (284 g)",
+      "file": "1eaa037b2a52a0f85a684bf986001ce0cce45220e5981806889023fe49308619.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          459,
+          612,
+          664,
+          718
+        ]
+      }
+    },
+    {
+      "productId": "342c5938-1049-4bdb-9229-d666dd1adf28",
+      "productName": "JAEHO Monkfish Stew (670 g)",
+      "file": "8755ee3ca8d67ad7b1ffe2c389569ef911db2c922e70a3b94a4961509b33f37d.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          70,
+          1066,
+          359,
+          1268
+        ]
+      }
+    },
+    {
+      "productId": "353e5ae2-86a3-4cd2-9c84-9a0529fa271e",
+      "productName": "Dettol Laundry Detergent, Lemon (1500 ml)",
+      "file": "112ccc2a6501e17b2c70f42114281c3a7598204a2f01707a1934b156311fe6cf.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          1768,
+          3697,
+          2286,
+          4626
+        ]
+      }
+    },
+    {
+      "productId": "3586f7a8-21f0-4f4f-8cc0-901138032db8",
+      "productName": "Sung Kyung Premium Roasted Seaweed Flake (150 g)",
+      "file": "9674b151845d6ec92afcb413dc963df6027f2c0dc0d646d3821c2c3c3e571e72.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2909,
+          1526,
+          3250,
+          1937
+        ]
+      }
+    },
+    {
+      "productId": "359eb630-8f04-4e31-85f2-927381864219",
+      "productName": "Kim Jeong Hwan Red Ginseng Tea (180 g)",
+      "file": "190129d79a942ef3ef1e8209231e79f0029a768998476b0848ad21d23e700fb9.webp",
+      "source": {
+        "document": "H10",
+        "cropPixels": [
+          98,
+          1386,
+          484,
+          1748
+        ]
+      }
+    },
+    {
+      "productId": "35eea4ae-28c4-4992-abbe-ba4996d08275",
+      "productName": "Nonghyup Injeolmi Snack (2 kinds) (125 g)",
+      "file": "cb1b208a52326e5d18596c1c7a9bb699a20e8be9d155b6e211383686d0a3914f.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          414,
+          3037,
+          666,
+          3371
+        ],
+        "clearedCropMarginsPx": [
+          [
+            202,
+            261,
+            252,
+            334
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "37b4c666-1834-4f78-83ec-89b0abdda8b1",
+      "productName": "Australian Mango R2E2",
+      "file": "4d7d2b12abd8e692ed4a490952ed5f29f1a4f854c9ae09bf14e27117bbdd6750.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          1295,
+          502,
+          1678,
+          843
+        ]
+      }
+    },
+    {
+      "productId": "37c9840b-7edf-40ed-a4c9-22bea0b504e3",
+      "productName": "Sunrise Unsweetened Soy Beverage (1.89 l)",
+      "file": "22d8022cd7b8775d920ed9d185d8e5fe6fb745d3cc3b186a0537484f019e3f0b.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          2660,
+          3207,
+          2965,
+          3750
+        ]
+      }
+    },
+    {
+      "productId": "38e37c19-def4-4005-8bce-f7df7eef37cc",
+      "productName": "Nongshim Ansungtangmyun Beef and Fermented Bean Flavor (4 x 125 g)",
+      "file": "f4ab7c0ab93cf17583640307aa050036aeddb7135db872b0e8076c21b07078df.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          701,
+          2420,
+          1082,
+          2865
+        ]
+      }
+    },
+    {
+      "productId": "3982c6eb-a422-4fd1-b591-ecd3fc9d26da",
+      "productName": "Chung Jung One Mushroom Cream Pasta Sauce - Cheese & Spicy (350 g)",
+      "file": "ca056508870f49f57a794227e37d1c38450cb8289fb45b513d3df8d2253d186e.webp",
+      "source": {
+        "document": "H03",
+        "cropPixels": [
+          486,
+          469,
+          788,
+          1093
+        ]
+      }
+    },
+    {
+      "productId": "3bdaea4a-703e-4bd7-ac6e-491c037d0e22",
+      "productName": "Boseong Nonghyup Sprouted Brown Rice (1 kg)",
+      "file": "1b498c9d3ee69e1d9051c422718ad9cafb2b39edd58dcec73177e55b76bffeb6.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          79,
+          961,
+          273,
+          1243
+        ]
+      }
+    },
+    {
+      "productId": "3c84289b-c7d4-4843-b3a2-1e026ea31556",
+      "productName": "JAEHO Spicy Cod Soup (600 g)",
+      "file": "3d548ebd83ee02e6041db51d8dd36302480cd6aeb3cd04e28e62965e1c88b289.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          407,
+          1432,
+          727,
+          1666
+        ]
+      }
+    },
+    {
+      "productId": "3d6db0d4-ec23-41a8-9af6-9fb2f1c80ddc",
+      "productName": "Savoury Choice Frozen Lamb Shoulder Sliced RWA (250 g)",
+      "file": "0e6b36c26aaae876d3e7037cef1b3e14cc84ed6e4ce8786a8717205b702b1ea0.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          296,
+          2068,
+          707,
+          2488
+        ]
+      }
+    },
+    {
+      "productId": "3ff520a6-a335-4c73-ab72-67084073e6b4",
+      "productName": "Korean Roasted Dried Shredded Pollack (200 g)",
+      "file": "52054daadaaafb99cbfc6550f41e743c86986604eefb727dbf7c3e7faa4d7328.webp",
+      "source": {
+        "document": "H17",
+        "cropPixels": [
+          121,
+          792,
+          312,
+          1051
+        ]
+      }
+    },
+    {
+      "productId": "40038418-4d83-492f-8e70-5d05589812bb",
+      "productName": "Huy Fong Sriracha Sauce (28 oz)",
+      "file": "1437e39a399920adb3faa4a0b845f23042c82e0ef8e112d6b4494e461414a6b8.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          464,
+          1414,
+          595,
+          1737
+        ]
+      }
+    },
+    {
+      "productId": "40489605-cde3-45b2-8b0e-e17e701041f2",
+      "productName": "Fresh Beef Chuck Tender",
+      "file": "244e1050042a9eaa1985ac1e50e93284415601db8e028d0e24ec0631deb05dc8.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2776,
+          2220,
+          3442,
+          2669
+        ]
+      }
+    },
+    {
+      "productId": "41578569-404b-48e1-b523-7b8653e2a995",
+      "productName": "NH Scorched Rice, 3 Kinds (150 g)",
+      "file": "2e54a7523798ca45a19b9e4918525724d1fad8d5213f49b732d655e378926677.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          400,
+          1820,
+          695,
+          2154
+        ],
+        "clearedCropMarginsPx": [
+          [
+            209,
+            261,
+            295,
+            334
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "41cc46bd-5c4f-4ab4-b309-afee9e450215",
+      "productName": "Umtri Spicy Sea Snail Sauce (1 kg)",
+      "file": "48fb47723ba4b8ac086ee200ef7be648638f0dd58583708944b442f640ca4d6c.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          111,
+          1412,
+          220,
+          1741
+        ]
+      }
+    },
+    {
+      "productId": "442d7cd7-40bf-4ffa-bcd7-92b527e0b334",
+      "productName": "Dr. Oetker Giuseppe Frozen Pizza (480 g)",
+      "file": "c54ab2d83e8b8ba488a274b8eef2a37ffa003011c026ca322a94a922ca132e5f.webp",
+      "source": {
+        "title": "Dr. Oetker Giuseppe Pizzeria Thin Crust Pepperoni Pizza, 480 g",
+        "url": "https://www.saveonfoods.com/sm/planning/rsid/6679/product/dr-oetker-giuseppe-pizzeria-thin-crust-pepperoni-pizza-id-00058336350306",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00058336350306.jpg"
+      }
+    },
+    {
+      "productId": "4518af0f-aa4d-45a9-a2fc-f0ab5f837aa2",
+      "productName": "Crown Sando Cream/Strawberry (2 kinds) (323 g)",
+      "file": "5fc0aa28707281522b6f92253024503b2c1b693186caad156060806ce6149c45.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          393,
+          2230,
+          700,
+          2512
+        ],
+        "clearedCropMarginsPx": [
+          [
+            243,
+            234,
+            307,
+            282
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "45e584ac-6a09-44d8-a586-b44dca453108",
+      "productName": "Golden Bonbon Almond Nougat Assorted (454 g)",
+      "file": "997426a07c9c228e1530c09fa9d1c00fb28cda7b14d2d8eb0181f1ca5bf93396.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          3154,
+          3031,
+          3651,
+          3656
+        ]
+      }
+    },
+    {
+      "productId": "47102858-193d-4fd3-bc5f-272d6ce96da5",
+      "productName": "Boseong Nonghyup Black Rice (1 kg)",
+      "file": "6e4eeb926f8dc9419d2066649f892cc8552911f867a8f0808100095534e3c385.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          425,
+          961,
+          616,
+          1246
+        ],
+        "clearedCropMarginsPx": [
+          [
+            170,
+            211,
+            191,
+            285
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "472bd20c-5f2d-48b8-96eb-8ea41828b3ce",
+      "productName": "Spicy Marinated Squid & Pork",
+      "file": "01c1c648da174c25b967c85eb5dcdb99cb3228c5a46430176da649015e14dab8.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          1,
+          272,
+          294,
+          443
+        ]
+      }
+    },
+    {
+      "productId": "47836db3-c87a-487d-bbbc-6259874056be",
+      "productName": "CW Choco Chip Cookies (240 g)",
+      "file": "be95727939bca6ea5c2ecaa9fdc99badfd084ba9e55adac4498365d18c2c4048.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          62,
+          2654,
+          346,
+          2889
+        ]
+      }
+    },
+    {
+      "productId": "4837fea6-01f7-484f-b5b2-58f9d274e558",
+      "productName": "CJ bibigo Kimchi (2 kg)",
+      "file": "d90f00d7fc4e3f63144a96cd02e70c07b64d0a1cd8fb3f1406f0c430b14a31a2.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          407,
+          179,
+          675,
+          493
+        ]
+      }
+    },
+    {
+      "productId": "487f815e-d821-4cb7-8af4-70bd763de577",
+      "productName": "Beef Bulgogi",
+      "file": "372d46c942c5ce82f132eb9028e38240052f8ad53f6db015efcc328d2e612972.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          561,
+          783,
+          824,
+          1064
+        ]
+      }
+    },
+    {
+      "productId": "48b2ccf0-c53c-41c1-84f5-3a2b9ac2a141",
+      "productName": "YUPGI Rose Original Tteokbokki (520 g)",
+      "file": "b4bad087c7c32f702da9442fe3531acf1a041747c89de1684349d7b281aecf26.webp",
+      "source": {
+        "document": "A04-1",
+        "cropPixels": [
+          633,
+          259,
+          922,
+          627
+        ]
+      }
+    },
+    {
+      "productId": "4ab0edbb-262a-4f1e-8c32-1dd522f15078",
+      "productName": "IRRORO Korean Pear (5 kg)",
+      "file": "ced438d77db05c9dd95ef7b29dffb178f54609972911d0712a6f1414e90d976f.webp",
+      "source": {
+        "document": "H14-1",
+        "cropPixels": [
+          48,
+          228,
+          313,
+          401
+        ],
+        "clearedCropMarginsPx": [
+          [
+            167,
+            161,
+            265,
+            173
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "4cbb92f4-be79-4fa2-b4c1-9b4fd857684f",
+      "productName": "Chorok Ipsae 15-Grain Mix (1 kg)",
+      "file": "6ae23838d38103306903a96ac8d4377610499f733170f0bd7ca18c15a9c1b18a.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          52,
+          1357,
+          255,
+          1652
+        ]
+      }
+    },
+    {
+      "productId": "4d2898a0-11b9-4aab-8893-e2f5d9adf201",
+      "productName": "CJ bibigo Bulgogi Flavor Udon Noodle (187 g)",
+      "file": "a410599b27a1e8d7aea5676d8aa9e28379c97756fcddef42f78f178c8695c479.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          154,
+          2996,
+          355,
+          3166
+        ]
+      }
+    },
+    {
+      "productId": "4df20e59-81c2-4606-9f05-9c2b3fd512bc",
+      "productName": "Haidilao Hot Pot Base",
+      "file": "145d362ae3be0bbe73c44afbb4570693b125afdb59e79d7245b8cd516cf60c06.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          1270,
+          4407,
+          1980,
+          4779
+        ]
+      }
+    },
+    {
+      "productId": "4e69c18a-29c2-4327-9407-6c98162ce226",
+      "productName": "CJ Haechandle Hot Pepper Paste (3 kg)",
+      "file": "d02334c5824050fa60ae7e52aed77d672428b30a31f37c6343b00f48f4ade112.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          50,
+          2670,
+          361,
+          2889
+        ]
+      }
+    },
+    {
+      "productId": "4eca58e5-b573-44f4-ae2c-327e1c5808c4",
+      "productName": "Assi Tempura Batter Mix (2 lb)",
+      "file": "332ea6651c67ad2920fbc828afeacd5861795dbc6bd7de694cb95241d4c8b478.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          400,
+          2330,
+          562,
+          2521
+        ]
+      }
+    },
+    {
+      "productId": "4ef5cc7f-1a5b-4a4f-9d80-9562dbd1c3f1",
+      "productName": "Kellogg's Rice Krispies (340 g)",
+      "file": "7446857d1da5fab547f74ac0faed72c08c61d921ad7c20b372eb81bde9d777cc.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1308,
+          4404,
+          1517,
+          4704
+        ]
+      }
+    },
+    {
+      "productId": "51686990-c327-48b3-bd71-24f4d8ee9808",
+      "productName": "Korean Small Dried Anchovy (1.5 kg)",
+      "file": "502b821042e6da8c8a4f94fb7287df33fbcc08fb921b4d3d758a8eb9434bab6e.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          518,
+          920,
+          824,
+          1065
+        ]
+      }
+    },
+    {
+      "productId": "527ce30c-8de4-4dc9-9f69-49942ab32391",
+      "productName": "CJ bibigo Tteokbokki Flavor Udon Noodle (187 g)",
+      "file": "1116178d13d166ac4517eb0cfcd5b933e02d6b0affb7257c4338ce13b868d33f.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          32,
+          3125,
+          255,
+          3291
+        ]
+      }
+    },
+    {
+      "productId": "53300883-76a3-4d23-a082-b3844bc5998c",
+      "productName": "Lamb Shoulder (Hot Pot)",
+      "file": "2e80c92cd4555a2abca0f74722db28ce00906b473214614b95a151d1b13f0d26.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          2349,
+          3853,
+          2679,
+          4243
+        ]
+      }
+    },
+    {
+      "productId": "533e1d26-7f6f-40e2-919c-8a11cec963c8",
+      "productName": "Damtu Milk Flavor Powder (22 g x 10)",
+      "file": "00f3863b9295b6a8946fe3d40a6837eaea720466fd3aa5c1bdaff82767a6f29b.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          402,
+          200,
+          698,
+          500
+        ],
+        "clearedCropMarginsPx": [
+          [
+            243,
+            246,
+            296,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "57e8324a-6e10-4a80-a566-e8b2f77fc28f",
+      "productName": "Sashimi Grade Frozen Tuna",
+      "file": "82f0d0e6266daebe6072e91abe784720996c51aaebd262e7da72930cc04fb20e.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          0,
+          874,
+          312,
+          962
+        ]
+      }
+    },
+    {
+      "productId": "5a9bb735-349a-40e0-b01c-f46df74fdb6f",
+      "productName": "Viet Huong Fish Sauce (682 ml)",
+      "file": "1af4d25e9ca19012ddda01e3d08a638bc4551689dda3cf68fb41724e263402e4.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          121,
+          1820,
+          223,
+          2193
+        ]
+      }
+    },
+    {
+      "productId": "5b0f1908-3c96-4380-9d43-9fa0d1bfc8d4",
+      "productName": "Fresh Skin On Pork Belly",
+      "file": "43da0bae6a5e836c0d1068c7aa11b80994554f169fcf7d7befae67ee37951f8b.webp",
+      "source": {
+        "document": "H16",
+        "cropPixels": [
+          0,
+          202,
+          277,
+          438
+        ]
+      }
+    },
+    {
+      "productId": "5c3de772-1bfe-40d8-8e5b-57a2fd771a23",
+      "productName": "NOL Seasonal Body Care Set",
+      "file": "a24823a4c883558f9351a5dbe69a48934fd691a55d0ed9b2c3a6614da776c911.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          3199,
+          2348,
+          3894,
+          2936
+        ]
+      }
+    },
+    {
+      "productId": "5cde72b8-251a-4dd7-a5d3-ca6334b5efee",
+      "productName": "Assi Hangari Hot Pepper Paste (3 kg)",
+      "file": "f707fcc0c946eb6bdaec60d02179ca47d2d658a6fbc1e39dea01773178dba674.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          45,
+          1870,
+          359,
+          2064
+        ]
+      }
+    },
+    {
+      "productId": "5edd699a-445a-4a38-bad7-bde56d4edf71",
+      "productName": "Crown Daisy",
+      "file": "6957b19d49784804314b4044a15f7ef5d7491d8c3494774c2c2e4f221e138e92.webp",
+      "source": {
+        "document": "H14-1",
+        "cropPixels": [
+          390,
+          759,
+          662,
+          955
+        ]
+      }
+    },
+    {
+      "productId": "60a4b6ec-1aff-4691-8812-97db14221adb",
+      "productName": "Assi Soybean Paste (300 g)",
+      "file": "35a35d2c5f17faf2183eeb9ccd82e7afe78edc80577a1bca76e592736872d8ab.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          402,
+          2993,
+          664,
+          3261
+        ],
+        "clearedCropMarginsPx": [
+          [
+            231,
+            236,
+            262,
+            268
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "60af6bf0-d83b-4fc9-aecd-e6edbd24bd53",
+      "productName": "Haitai Original Crackers (168 g)",
+      "file": "70db38e42c53fbb63e848aa45160d5f7b62d3e62a590839f4aa9d9db988b5579.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          844,
+          3619,
+          1132,
+          3807
+        ]
+      }
+    },
+    {
+      "productId": "60feee10-0aa9-472d-b41b-d2a9f810fb9d",
+      "productName": "Black Bean Sauce",
+      "file": "dc0b8fb9a58bd5f00e845166d1192391aa1d47b62f07bdd5a59f5f29012ad5ab.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          0,
+          867,
+          289,
+          1065
+        ]
+      }
+    },
+    {
+      "productId": "61418acb-1728-4e87-bda6-56095e40f263",
+      "productName": "Korean Pear (3 ct)",
+      "file": "c13c799c541e46a0323023f3a256dcc858a3f8e6d58d79dac487c6f52d0b6ae7.webp",
+      "source": {
+        "document": "H15-1",
+        "cropPixels": [
+          383,
+          233,
+          690,
+          397
+        ]
+      }
+    },
+    {
+      "productId": "61bf13df-e270-465f-9bd7-40e120a20258",
+      "productName": "Lotte Binch Biscuits (204 g)",
+      "file": "fab3dbfe51aebb6caa0b266c4184d0095511aa49537fbbefc449a4ceae6aab5c.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          61,
+          1170,
+          273,
+          1316
+        ]
+      }
+    },
+    {
+      "productId": "61e6266c-ac62-4308-8182-9445f47c3c4a",
+      "productName": "Sajo Canned Tuna, Savory (4 x 150 g)",
+      "file": "66e29f80fd6beb47306f49cbb85bc2b1cf13dcfb01b36284c72ff7f87347abef.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          57,
+          3089,
+          207,
+          3362
+        ]
+      }
+    },
+    {
+      "productId": "63b09373-37d3-4c54-8a5d-78124028463c",
+      "productName": "CR Beef Bone Soup (600 ml)",
+      "file": "ccbff7e958da70ed7bfed4dbf809978dca7549b81d486613ea3345eccc766a2a.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          1306,
+          3275,
+          1629,
+          3718
+        ]
+      }
+    },
+    {
+      "productId": "63c907e9-1edb-4022-8f3f-a4cadcb244e9",
+      "productName": "Korean Boiled River Snail (300 g)",
+      "file": "05c556d137148ef953e0bfd9a4ed06f6850e0faf5a8b12af6a4cd295b3d2a0eb.webp",
+      "source": {
+        "document": "H17",
+        "cropPixels": [
+          556,
+          781,
+          749,
+          1050
+        ]
+      }
+    },
+    {
+      "productId": "63d65553-66c9-461b-bb20-fb1871b161e5",
+      "productName": "Daerim Mini Saechambbar Fish Cake Stick (520 g)",
+      "file": "613368de6a36c3eb5318097dbfe822b9b8499ae5556cbfef2e840f14d1f66b27.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          61,
+          1834,
+          359,
+          2088
+        ]
+      }
+    },
+    {
+      "productId": "640f374b-31c7-4d63-bc71-7780bcb8d6fa",
+      "productName": "Ryeo-Ju Rice (40 lb)",
+      "file": "911906778c877bbe5125ffb195c909b4cd957bd753a9f5bfbd681ecce9e98dff.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          259,
+          983,
+          720,
+          1597
+        ]
+      }
+    },
+    {
+      "productId": "653b9a03-fa57-4e7a-bbb6-3d0f0184bed1",
+      "productName": "Nongshim Taekyung Japchae (2 kinds) (2 pk)",
+      "file": "9cc7bf679e5bfb771c5a437ccc37962bb8d247a9655820b52ff63eb12262521e.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          402,
+          1011,
+          700,
+          1286
+        ],
+        "clearedCropMarginsPx": [
+          [
+            229,
+            226,
+            298,
+            275
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "6583aa50-50c5-40c8-8877-2ae85ba607a3",
+      "productName": "Chung Jung One Carbonara Pasta Sauce - Cream & Savory (350 g)",
+      "file": "62a3013985c2420b97536701823292614dd1d799d7b74ccbd0856c08b640c332.webp",
+      "source": {
+        "document": "H03",
+        "cropPixels": [
+          790,
+          469,
+          1089,
+          1093
+        ]
+      }
+    },
+    {
+      "productId": "66dfb727-88a6-4f57-a0f8-3f9cfdbc9128",
+      "productName": "Thai Best Pacific White Shrimp (300 g)",
+      "file": "eb01484deda66353f98fc5cbe24fbcf7fa06ab8dd91b35b01503312b02aaf390.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2927,
+          2171,
+          3211,
+          2569
+        ]
+      }
+    },
+    {
+      "productId": "67dea376-b6a8-450b-8aa0-9205247ee4ba",
+      "productName": "Haitai Homerun Ball Chocolate (128 g)",
+      "file": "a12c6b191d81b3e9974de0bb7351565b30aad15d44d858b30555f1c2a67cd6d9.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          55,
+          1870,
+          361,
+          2089
+        ],
+        "clearedCropMarginsPx": [
+          [
+            285,
+            177,
+            306,
+            219
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "6b267b47-1f54-4938-b291-c8d34960f4ef",
+      "productName": "Avocado (4 ct, Large)",
+      "file": "a5bd66641e2fdafe56f9dd68a84cb430794e71624a8b08bae3486cad62e20841.webp",
+      "source": {
+        "document": "H13",
+        "cropPixels": [
+          372,
+          762,
+          650,
+          965
+        ]
+      }
+    },
+    {
+      "productId": "6b62ab2a-115c-4baa-b5fc-a8130bb5e2e9",
+      "productName": "Suhyup Square Fish Cake (1 kg)",
+      "file": "c5763a4962484e7967f69e044798f4a8f2f52f56da4eafe81cfaab6a6062cc99.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          64,
+          4410,
+          463,
+          4955
+        ]
+      }
+    },
+    {
+      "productId": "6c06ebb6-823c-4853-ae43-d94388e0fd54",
+      "productName": "Sweet Planet Blue Lemon Ade (230 ml)",
+      "file": "c11f944c1752d6f4209c79853e2cc05e929eabc2a34c9a3b8802f9f55ae4ade9.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          618,
+          2629,
+          696,
+          2789
+        ]
+      }
+    },
+    {
+      "productId": "6c3f31da-f57f-4c35-9254-28694b66f9cc",
+      "productName": "Jinqia Sangju Herbs Beverage (150 g)",
+      "file": "5a7bbac7f56efea21fe7ab66157a709c9bbe87e9c0d25c4b79484e469845d195.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          2023,
+          3660,
+          2364,
+          4075
+        ]
+      }
+    },
+    {
+      "productId": "6d5655e1-9c22-46aa-8c14-5a1e3de70b9c",
+      "productName": "DuSol Yubunara Frozen Fried Tofu Pouch (300 g)",
+      "file": "3c78b77d5b9c5d82b202131b05f08896d0e0ff1fcd3172d015ed1be0966e0e72.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          404,
+          3041,
+          687,
+          3302
+        ]
+      }
+    },
+    {
+      "productId": "6dc455b7-07ec-4eed-9687-a6935577b948",
+      "productName": "Nissin Fukin Instant Rice Noodle (5 x 65 g)",
+      "file": "b4f8a365297811bc1c66f3111ef6451bdd341d0e175d45ab66fedea1668cb32d.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          2529,
+          1258,
+          3125,
+          1846
+        ]
+      }
+    },
+    {
+      "productId": "6dfbf34b-7309-4212-ba4d-9807eb78baa1",
+      "productName": "Envy Apple",
+      "file": "7b1c1e4fdca41e355eebf28102ff054f9b6bc6b5e41cc31db41ad83555ca2140.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          209,
+          1714,
+          717,
+          2147
+        ]
+      }
+    },
+    {
+      "productId": "708955e6-0432-46b9-86ef-fdc84621f4e6",
+      "productName": "Persimmon 8's (3 lb)",
+      "file": "834571652cf0e81806ed8932bd7075f03df07ae0754d03a86394d832f55016f9.webp",
+      "source": {
+        "document": "H15-1",
+        "cropPixels": [
+          374,
+          490,
+          678,
+          665
+        ]
+      }
+    },
+    {
+      "productId": "747ad87f-8c01-40d4-88c2-2e5d99eb46aa",
+      "productName": "Kenko Sesame Dressing (600 ml)",
+      "file": "884ba9be1fe3fc8fb5c5174a7782317f5aaf7ceffbe49950aaaeeee7c5210b92.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          1377,
+          3796,
+          1543,
+          4247
+        ]
+      }
+    },
+    {
+      "productId": "747d9c63-5e34-46e4-878b-7d4a26732565",
+      "productName": "Orion Chocomont (2 kinds) (144 g)",
+      "file": "d9f6f17f9e6379f60467c68318b2febb6ecb87f8e20947daf819d19601f83f03.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          52,
+          2229,
+          339,
+          2525
+        ],
+        "clearedCropMarginsPx": [
+          [
+            232,
+            240,
+            287,
+            296
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "74f4a102-da17-4832-b6b6-5fb67fc08c4a",
+      "productName": "S&B Golden Curry Mix Hot (220 g)",
+      "file": "530e292cfdcd0f151f2dae69c99ec199b3841ee2a2315c3270001696cec664a2.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          54,
+          3661,
+          327,
+          3777
+        ]
+      }
+    },
+    {
+      "productId": "758c45b7-3f1f-4943-aaa1-5d9215caadc1",
+      "productName": "Haitai Cheese Crackers (172 g)",
+      "file": "f63ed7cf514b413c97a0b6c4e189aced0f07b0fb1c40f2b7db20bdaadcc46715.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          1128,
+          3615,
+          1433,
+          3811
+        ]
+      }
+    },
+    {
+      "productId": "76920516-910d-4824-ac13-c1deb9b8069d",
+      "productName": "Western Family Paper Towels, Split-to-Fit (3 rolls)",
+      "file": "2ef62e271a67546f50074b7f1e67106dd0cbb99ca32a82b23b5cb354b3c8138a.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          243,
+          3878,
+          884,
+          4437
+        ]
+      }
+    },
+    {
+      "productId": "77cbfe60-b444-4c68-a2a5-ced0ae23ff02",
+      "productName": "I-Mei Lemon Cream Wafer (400 g)",
+      "file": "507aaa55640c4cc7fe524a568bbf17ccbd8594a7575d274491c1b3ae23e728c4.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1834,
+          2146,
+          2290,
+          2739
+        ]
+      }
+    },
+    {
+      "productId": "7b6ebf41-93a6-47d4-bfb9-fff79f44dc39",
+      "productName": "Korean Semi-Dried Pollack (2 ct, (680 g)",
+      "file": "74e8240e164d8980a7605486affe4971e7158632f2f7f8c8c4e97cc937cfd2ae.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          24,
+          597,
+          286,
+          852
+        ]
+      }
+    },
+    {
+      "productId": "7bb5616a-796f-4f5f-9168-2364ff8298ad",
+      "productName": "Sung Kyung Seasoned Seaweed (4 g x 9)",
+      "file": "8fec626a4e64591db4a1c2784ce0c610e1d3b8dd9c4f30721107d26750efb168.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2200,
+          1526,
+          2643,
+          1927
+        ]
+      }
+    },
+    {
+      "productId": "7da3034c-0bfa-46ae-a099-900abc7a86f6",
+      "productName": "Suhyup Fish Cake (500 g)",
+      "file": "a286771c92f1bd2e628987a24177e674edf240d09ba70837e406156858456407.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          407,
+          1829,
+          643,
+          2123
+        ],
+        "clearedCropMarginsPx": [
+          [
+            212,
+            259,
+            236,
+            294
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "7eb9c014-1a9a-4856-8a98-d701dc8a0d8d",
+      "productName": "Korean Singo Pear",
+      "file": "36dc04f961eb9ded182c9aa13389c4d3d0fd51f8b839d571fd4af351121ba26f.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          206,
+          2885,
+          855,
+          3147
+        ]
+      }
+    },
+    {
+      "productId": "7f28440b-aabc-47f0-a1e9-72b1e20480b6",
+      "productName": "Superior Fried Bean Curd Roll (120 g)",
+      "file": "ef83fad47620ee55661c6493f7ffe82e85b8d55cc7f066bf2342cbf849d3a753.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1069,
+          3228,
+          1637,
+          3656
+        ]
+      }
+    },
+    {
+      "productId": "7f87fac6-3e42-4f2b-b86b-053031d500c5",
+      "productName": "Huangji Durian Pulp Musang King (400 g)",
+      "file": "b677c4eda85679638f706875671e15f35e35c45667564bd08fb7af7685a7b3a9.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          707,
+          3660,
+          1016,
+          4071
+        ]
+      }
+    },
+    {
+      "productId": "7faa1e0d-585f-4923-b5da-00fbc176e616",
+      "productName": "Heinz Golden Mark Oyster Sauce (500 g)",
+      "file": "83fd67397a97ea6396ac9019a0ad5d2b1766f1214e00b4f5843aad98c25621f0.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1966,
+          362,
+          2171,
+          954
+        ]
+      }
+    },
+    {
+      "productId": "812e63d0-09a3-40a7-83c3-8651954293a2",
+      "productName": "Chung Jung One Fresh Mayonnaise (500 g)",
+      "file": "9273be534ff1033926304f75e4d3f6fe56c6b5587aa8ed658f54fbd9b20ced70.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          496,
+          1045,
+          620,
+          1337
+        ]
+      }
+    },
+    {
+      "productId": "8162688b-e3cc-4a3c-9246-8d3dd0ee62e5",
+      "productName": "Tamjingang Korean Rice (10 kg)",
+      "file": "d120e9ce3ad0dea18bc9a6d04533e74a9a0c4f80ce4df356c23eaf710e82170b.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          43,
+          559,
+          248,
+          848
+        ]
+      }
+    },
+    {
+      "productId": "82427f18-25d9-4f2a-b16c-b0c7b56a584e",
+      "productName": "Dong Suh Barley Tea (1.5 g x 20)",
+      "file": "a5bb6bce2d82193462a0d7906640f1068bd1f14a6ea2df0fa1c3bb200320413a.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          48,
+          625,
+          362,
+          870
+        ]
+      }
+    },
+    {
+      "productId": "83d7c197-11d4-4159-9e84-4c0a488b8d77",
+      "productName": "Cheonghwa Dried Seaweed (300 g)",
+      "file": "ad19841cc19a6e7cf7b698a4346872249acff4e961e009eacb44e6276cf88c15.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          432,
+          1005,
+          570,
+          1375
+        ]
+      }
+    },
+    {
+      "productId": "846ed05f-09ed-457b-89ac-5468b8ec8fa9",
+      "productName": "Dr. Oetker Giuseppe Frozen Pizza (720 g)",
+      "file": "831be50acebc97f965e5ca2f4735f8a165589a12788827d4964bad616e470f28.webp",
+      "source": {
+        "title": "Dr. Oetker Giuseppe Pizzeria Rising Crust Pepperoni Pizza, 720 g",
+        "url": "https://www.pricesmartfoods.com/product/giuseppe-rising-crust-pizza-pepperoni-id-00058336250316",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00058336250316.jpg"
+      }
+    },
+    {
+      "productId": "86329abb-a53f-4220-878a-fe8769333d89",
+      "productName": "Seokgwan-dong Topokki (2 kinds) (520 g)",
+      "file": "a8af106f7ec26dfe47bb7a273484be3d4be96b5c9b52a2c972bbc479c6fe1136.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          402,
+          207,
+          691,
+          487
+        ],
+        "clearedCropMarginsPx": [
+          [
+            208,
+            244,
+            289,
+            280
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "871d476c-6049-4655-8e2c-ac148d53e2e0",
+      "productName": "Frozen Greenland Halibut Steak",
+      "file": "d1f6a85e62b0a3e2f254bf55f973ce503a104b5cba2d0af585b12a5f13a3c6ad.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2146,
+          3680,
+          2652,
+          4034
+        ]
+      }
+    },
+    {
+      "productId": "87f77d0f-121b-47ec-8a08-59de71924db0",
+      "productName": "Korean Seasoned Pollack Roe (300 g)",
+      "file": "e707ee44f6ee66040860646172e7e024c8bc1d9a74dc5d54c5513f827b340150.webp",
+      "source": {
+        "document": "H17",
+        "cropPixels": [
+          546,
+          274,
+          791,
+          461
+        ]
+      }
+    },
+    {
+      "productId": "8972bac5-e2b8-4141-b501-dc60498d6248",
+      "productName": "Nongshim Anchovy Kalguksu Multi (5 x 98 g)",
+      "file": "7566a59792a3bbf43dcce8241a005cbaa82b66619eab96f104c19ca85d4eed85.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          396,
+          1827,
+          655,
+          2130
+        ],
+        "clearedCropMarginsPx": [
+          [
+            249,
+            273,
+            259,
+            303
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "8ae3db75-de8e-4b1b-b23e-8058ddd657f7",
+      "productName": "Shabu Mushroom Mixed (454 g)",
+      "file": "b4638bc5d1974a7ccbd809084e8d47d341fb2e93a2a700395a216bf3b44b77e8.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          3487,
+          563,
+          3886,
+          827
+        ]
+      }
+    },
+    {
+      "productId": "8aebed95-eea6-464f-9704-a9d030e6cd33",
+      "productName": "Chung Jung One Alfredo Pasta Sauce - Cream & Cheese (350 g)",
+      "file": "65e157ba688a28395ea36067c0698b59c99ba6767b56bf11e13d1ee7a3cb1382.webp",
+      "source": {
+        "document": "H03",
+        "cropPixels": [
+          175,
+          469,
+          482,
+          1093
+        ]
+      }
+    },
+    {
+      "productId": "8bf5aab9-b9e6-4f8d-a22a-64ce37261091",
+      "productName": "Bok Choy",
+      "file": "a35235eb749901f7c1b772f91d6b7ce11c8e6e7590c1637e9b6878da4410b649.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          3076,
+          1184,
+          3425,
+          1480
+        ]
+      }
+    },
+    {
+      "productId": "8f6a3211-51f9-417e-9db5-820c93fa2d63",
+      "productName": "CJ bibigo Young Radish Kimchi (450 g)",
+      "file": "0df43791aa836ae363d5ff8db940aafcd3d61195bcf164a626fbd904264c28a8.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          64,
+          602,
+          275,
+          896
+        ],
+        "clearedCropMarginsPx": [
+          [
+            192,
+            259,
+            211,
+            294
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "8f95fe5a-54d9-4f1e-80c8-c00698bbb25c",
+      "productName": "Gwangcheon Seasoned Seaweed Snack (4 g x 16)",
+      "file": "78e75259379ba69193f2e1d0c344cb346130fa3038fb372d5892310f4936138a.webp",
+      "source": {
+        "document": "H10",
+        "cropPixels": [
+          77,
+          1011,
+          357,
+          1241
+        ]
+      }
+    },
+    {
+      "productId": "8fe08917-e867-4f93-ac08-3ec025524f40",
+      "productName": "HaiDiLao Spicy Stir Fry Sauce (220 g)",
+      "file": "68ef0a4a88705d299969bf670e04b8cca4101a04b9eecb536dcd399f9b290273.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          319,
+          2810,
+          621,
+          3222
+        ]
+      }
+    },
+    {
+      "productId": "903d24fc-be3e-4af2-93f5-2f638360f466",
+      "productName": "Hansung Imitation Crab Meat (180 g)",
+      "file": "ef3cf652a680862d26a73b9c991b687842df07475a95bf8a6cd8fb5ef52ed4ba.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          421,
+          1427,
+          671,
+          1712
+        ],
+        "clearedCropMarginsPx": [
+          [
+            210,
+            268,
+            250,
+            285
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "91ff34de-1efe-4f16-bc64-a72ae5ae5164",
+      "productName": "YUPGI Rose Mild Tteokbokki (520 g)",
+      "file": "9e7a60feea03bae3bdb612bfc77f7b6bc3d6df296a228b59aaa0a1b756394acc.webp",
+      "source": {
+        "document": "A04-1",
+        "cropPixels": [
+          926,
+          259,
+          1200,
+          664
+        ]
+      }
+    },
+    {
+      "productId": "92dca284-cd38-4fc4-b442-1158b4753f08",
+      "productName": "Cactus Gold Honey Powder (1 lb / (454 g)",
+      "file": "e4964e2aaedc9b3f6ec809df9e5ec83da9f1a1dcfff7e9c457bec84f1ce40912.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          55,
+          612,
+          298,
+          941
+        ]
+      }
+    },
+    {
+      "productId": "942b5516-350a-44aa-877e-84c98f70b7e8",
+      "productName": "Daap Maesil Plum Persimmon Vinegar (750 ml)",
+      "file": "65b24a58bacc6f17ff6b642c6029a408ed5e7313d4e457617ba2e8890d3a8f9a.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          480,
+          1730,
+          571,
+          2073
+        ]
+      }
+    },
+    {
+      "productId": "973e64b3-8ff3-4591-86d2-e99986328e87",
+      "productName": "Chuhung Jikhwa Jjajangmyeon (510 g)",
+      "file": "a1f018a8644e210f6b027d2da5632380e717a04d382a304a87e9d1233925635e.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          407,
+          2725,
+          575,
+          2952
+        ]
+      }
+    },
+    {
+      "productId": "9a32403f-6ed4-4304-acd7-75865abdaedc",
+      "productName": "Jeju Mandarin (10 kg)",
+      "file": "56e7e0983ae196f435f0c7c944949e0acd33a85a69a316c0a8830310d5ea7601.webp",
+      "source": {
+        "document": "H15-1",
+        "cropPixels": [
+          726,
+          267,
+          1029,
+          397
+        ],
+        "clearedCropMarginsPx": [
+          [
+            194,
+            124,
+            303,
+            130
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "9b2800db-ec5f-418a-b291-d12f98da5ced",
+      "productName": "Sweet Planet Sweet Iced Americano (230 ml)",
+      "file": "760b4812cc2481c5d06caf4bd25360db4a1c1c949d7f2ca8f5f54aff60dcbb68.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          550,
+          2739,
+          632,
+          2896
+        ]
+      }
+    },
+    {
+      "productId": "9cd043bd-51b9-4353-93a5-47207ced906e",
+      "productName": "CJ Bibigo Duru Duru Fully Cooked Vegetable and Pork Dumplings (709 g)",
+      "file": "6dcfff424a1586e6f147acf6ae6c3b9d0a5cd6249bc7ce064ca247de7c1de9ad.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          652,
+          5129,
+          1051,
+          5653
+        ]
+      }
+    },
+    {
+      "productId": "9de896fd-f4fc-48bf-8390-4d9042cfb3c2",
+      "productName": "Vietnam Longan (2 kg)",
+      "file": "8f182117e2394d819b6226a9a2dd4880ebce9896e05c6c3578fc2fc0b5edd4f3.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2611,
+          576,
+          3002,
+          827
+        ]
+      }
+    },
+    {
+      "productId": "9f47a7cd-df23-4510-8840-812b40bfa343",
+      "productName": "Chuhung Jikhwa Black Bean Sauce (280 g)",
+      "file": "4a9081b50e21e5909842e0dc3eaab2aaf6b0483e3f72b5ed5530f4fd735cfa30.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          77,
+          2739,
+          262,
+          2957
+        ]
+      }
+    },
+    {
+      "productId": "a32f594e-aaa1-4cfd-abf6-c1e2f38deba0",
+      "productName": "Ribbon Korean Style Vermicelli (454 g)",
+      "file": "ff8f7e7ab76ee541eab108a8c094abffd5409463c54e4d7130bf12825257f582.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          334,
+          2186,
+          624,
+          2562
+        ]
+      }
+    },
+    {
+      "productId": "a6433845-8854-4544-bdf1-3e0c5d13c09c",
+      "productName": "Fancy Qiu Yue Pear",
+      "file": "73f745cf8728d77b9224872352f5c481d32f148bc24901a663421cfc1e06c9ee.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2171,
+          543,
+          2562,
+          847
+        ]
+      }
+    },
+    {
+      "productId": "a6c4eacf-593d-4292-ab6c-d7ceaf2e1b4c",
+      "productName": "Sweet Planet Iced Black Coffee (230 ml)",
+      "file": "5ea621689630a1944b60961abb447eb8d7c0edcf7d10431e4f91367ec0d340df.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          475,
+          2737,
+          548,
+          2896
+        ]
+      }
+    },
+    {
+      "productId": "a6d273bf-7468-4b46-8884-1cfffff22245",
+      "productName": "Korean Sandlance (600 g)",
+      "file": "424dd8aa87491b40fa31ef472164cffb41b70e5029b3dba39dd395a78906a383.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          300,
+          259,
+          495,
+          462
+        ]
+      }
+    },
+    {
+      "productId": "a75c1901-8952-4801-ac2d-243272dac2af",
+      "productName": "Nongshim Shin Ramyun Lite Multi (4 x 97 g)",
+      "file": "832856bda088d411e4278dc1ee58dd796c73f8daaef8f79b637a874b72a7cd24.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          420,
+          2218,
+          695,
+          2505
+        ],
+        "clearedCropMarginsPx": [
+          [
+            245,
+            273,
+            275,
+            287
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "a761ec16-0f5f-4c16-91ef-b699c145d8dc",
+      "productName": "Gangjin County Nonghyup Tamjin River Cheoljin Rice, Saecheongmu Rice (10 kg)",
+      "file": "d120e9ce3ad0dea18bc9a6d04533e74a9a0c4f80ce4df356c23eaf710e82170b.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          43,
+          559,
+          248,
+          848
+        ]
+      }
+    },
+    {
+      "productId": "a92f996e-f93b-48de-a664-87d3ba776923",
+      "productName": "Autumn Sunshine Asian Pear (8 ct)",
+      "file": "416e1c829a91ac003da4a5237501ba2902a710a5c3a8e31a38cbac984ce462e2.webp",
+      "source": {
+        "document": "H13",
+        "cropPixels": [
+          26,
+          483,
+          329,
+          678
+        ]
+      }
+    },
+    {
+      "productId": "a943264b-1426-45ce-bea3-77273527e0da",
+      "productName": "Boseong Nonghyup Black Soybean (1 kg)",
+      "file": "5c79b518d03c633c77c6c068f9a385c634da43ebb561d0b1e65e1a992c989ebd.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          420,
+          1350,
+          629,
+          1646
+        ]
+      }
+    },
+    {
+      "productId": "a95619e0-d436-43e5-a4b4-3dccf8370a84",
+      "productName": "Imperial Danish Style Butter Cookies (200 g)",
+      "file": "422fec2e3848eb2373b77148d63cf1b51bb2303b40b7b738e2b95fe890771638.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          77,
+          1854,
+          323,
+          2105
+        ],
+        "clearedCropMarginsPx": [
+          [
+            209,
+            228,
+            246,
+            251
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "a998a8ad-353f-4b2c-a5c5-9dbf191a4fb0",
+      "productName": "Samyook Multigrain Soy Drink (15 x 190 ml)",
+      "file": "f52f521ff090f16172ab664d44a68dfc63676b482bfd52b8b8f4e8b9e4278ca1.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          677,
+          3042,
+          1219,
+          3444
+        ]
+      }
+    },
+    {
+      "productId": "a9c411f7-10fe-44c3-ac33-313a085653b6",
+      "productName": "Danisa Butter Cookie Large (908 g)",
+      "file": "03c5446a20b40c9892079623634d3aedf3a094e6b447960e3263aaaf5150d894.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          2438,
+          3092,
+          2821,
+          3409
+        ]
+      }
+    },
+    {
+      "productId": "ab76517f-963f-49bc-8391-8d54aaded4b0",
+      "productName": "Argentina Whole Squid (L)",
+      "file": "31453e5252ea8f64c3afd0c91dfa4eb9a400163486ab62a6b881ce44dfd28288.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          503,
+          249,
+          708,
+          461
+        ]
+      }
+    },
+    {
+      "productId": "ab94c54c-9668-4f04-9eff-d1eca4d5cfd4",
+      "productName": "Lim Ga Na Red Pepper Powder (1 kg)",
+      "file": "a81b64cb3effbd7095a6e4624b347c8714e90064bba7f546d0d3a593833cf481.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          409,
+          625,
+          609,
+          912
+        ],
+        "clearedCropMarginsPx": [
+          [
+            178,
+            264,
+            200,
+            287
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "abc0b270-11bc-45bf-a4aa-1d9cd47991ef",
+      "productName": "Mix Bell Pepper (2 lb)",
+      "file": "f611167bc1e2eb90cde8f25b5297d1b85b676e5fd456f0792c43b08a0c777010.webp",
+      "source": {
+        "document": "H12-1",
+        "cropPixels": [
+          49,
+          574,
+          369,
+          819
+        ]
+      }
+    },
+    {
+      "productId": "abcbdc15-c7e1-4289-9e12-5bc9c9a23060",
+      "productName": "Nongshim Ramyun Chef Creamy Garlic Chicken (4 x 120 g)",
+      "file": "107341774a480d38aac9f354d0aa1a6f26e8d9b345c0c700555e8add708649fd.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          79,
+          1407,
+          282,
+          1648
+        ]
+      }
+    },
+    {
+      "productId": "ac4c28f2-6397-47bc-a3f2-b3fe239dfb1e",
+      "productName": "Paldo Rice Punch (1.5 l)",
+      "file": "e7434c3a923938f8a8ebfd108a556c24cbab293f29444c15cba683e7ed7c5bfe.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          96,
+          182,
+          230,
+          562
+        ]
+      }
+    },
+    {
+      "productId": "ace3baac-c58a-4514-b958-d81e70340f7e",
+      "productName": "CJ Haechandle Soybean Paste (3 kg)",
+      "file": "7c7f97248d74467b377b55d50954df8b51ac4ee269584b5fbfdeffdb517fd73a.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          387,
+          2661,
+          714,
+          2884
+        ]
+      }
+    },
+    {
+      "productId": "acf2654b-6515-4ca8-aecd-a1abeddac330",
+      "productName": "IRRORO Korean Singo Pears (8 ct, (5 kg)",
+      "file": "ced438d77db05c9dd95ef7b29dffb178f54609972911d0712a6f1414e90d976f.webp",
+      "source": {
+        "document": "H14-1",
+        "cropPixels": [
+          48,
+          228,
+          313,
+          401
+        ],
+        "clearedCropMarginsPx": [
+          [
+            167,
+            161,
+            265,
+            173
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "af95a296-68f9-49c8-8352-da604a3f0315",
+      "productName": "Nongshim Shin Ramyun Kimchi Flavor (4 x 120 g)",
+      "file": "83e82019887bffca9d6cdb145a1865d8565f245eacda321fe6b4676342030836.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          67,
+          2359,
+          451,
+          2846
+        ]
+      }
+    },
+    {
+      "productId": "afe20eef-e21b-4781-a7ab-5ad32a4e31d0",
+      "productName": "Ryo Shampoo/Conditioner (480 ml)",
+      "file": "5f81ef091b9c334cd65ef92f49802a7614910572778b522d92f3c8139d074c79.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          970,
+          2003,
+          1628,
+          3084
+        ]
+      }
+    },
+    {
+      "productId": "b0f689a1-6a2f-4a65-a356-49365142d078",
+      "productName": "Brown Rice (15 lb)",
+      "file": "ffe727335bc0529ea26db85615b21445c816cf99d92b3fc96d2bd863ace05e0e.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          443,
+          609,
+          632,
+          873
+        ]
+      }
+    },
+    {
+      "productId": "b2cf5ff6-f73a-4791-bf2c-80be8b0910ca",
+      "productName": "Samyang Buldak Ramyun Carbonara Multi (5 x 130 g)",
+      "file": "524cdf4af63f8a9264e44a934649acadaa9dd54b10f6299f3d0c15ede9bb354e.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          396,
+          2636,
+          629,
+          2891
+        ]
+      }
+    },
+    {
+      "productId": "b378eec9-55c7-403e-9fce-c2149b561402",
+      "productName": "Cabbage (40 lb)",
+      "file": "1d9795e06351aec6575b97ef4999a85698c71a1282e382b0defc52d8f0fd4758.webp",
+      "source": {
+        "document": "H14-1",
+        "cropPixels": [
+          395,
+          197,
+          718,
+          397
+        ]
+      }
+    },
+    {
+      "productId": "b5977f87-776c-4d9a-ba9e-528e90ef21bf",
+      "productName": "Seasoned Seaweed Snack (5 g x 27)",
+      "file": "32ae2b9de4fb931de2786ea8cf9db8639e13356e4ca3a367beef4fcb3d067b54.webp",
+      "source": {
+        "document": "H10",
+        "cropPixels": [
+          461,
+          562,
+          659,
+          854
+        ],
+        "clearedCropMarginsPx": [
+          [
+            184,
+            277,
+            198,
+            292
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "b71dff00-2fec-4dac-897b-dc51707cf9d9",
+      "productName": "Beef Ox Bone Soup (450 ml)",
+      "file": "a2ee4e0d8353630ee619c09e859d59959d84424003f937a2e2adf0e1aa5e27cb.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1875,
+          3187,
+          2262,
+          3738
+        ]
+      }
+    },
+    {
+      "productId": "b853a95e-1b5e-4f14-a132-9e069a85af82",
+      "productName": "Assi Doenjang Soybean Paste (3 kg)",
+      "file": "c25bf5d17a17a69e4804469ef4c0eca3733fff280660e5c9f2c68ea90173c3b5.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          387,
+          1871,
+          705,
+          2064
+        ]
+      }
+    },
+    {
+      "productId": "b87782ab-575e-40fd-9070-540580de8522",
+      "productName": "Acorn Jelly",
+      "file": "7face74836da46a4a5ceab892f1e0eaed2bc9323c7ada9039ad2667333346a9f.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          0,
+          636,
+          302,
+          821
+        ]
+      }
+    },
+    {
+      "productId": "b8cadd70-3d2c-4fad-8a9b-9317ea7d75b3",
+      "productName": "Lotte Xylitol Alpha Original Gum (86 g)",
+      "file": "c8ce7b6668bff6fafee5e8353c17045504261688ce2679bc093866a364fc0c4b.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          404,
+          2257,
+          559,
+          2516
+        ]
+      }
+    },
+    {
+      "productId": "b931a6e1-e318-4adb-ac1e-1da15eddc940",
+      "productName": "Lotte Xylitol Alpha Fresh Gum (86 g)",
+      "file": "6d04c4a4e6c136754ce1615a7e4234c8d2784f766cdaf82debd6cb4439585b0d.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          552,
+          2234,
+          680,
+          2454
+        ]
+      }
+    },
+    {
+      "productId": "bbed6aab-3a40-4fc2-9ac8-2fe581c82ce0",
+      "productName": "Irish Spring Body Wash (591 ml)",
+      "file": "e7faaaca0b631b651e7c34dc65037fffd7b6fce7da0720677c0daac16b010c3e.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          3224,
+          592,
+          3524,
+          1336
+        ]
+      }
+    },
+    {
+      "productId": "c0acd8cb-ed49-4d08-8d2c-cae3231f0634",
+      "productName": "Ediya Special Gold Blend Coffee Mix (100 ct)",
+      "file": "8f5ad0a9530a5200ef6729eb2c6075f8d5b3d635c8678617cf902a9a34175a8c.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          67,
+          3099,
+          360,
+          3538
+        ]
+      }
+    },
+    {
+      "productId": "c0e91320-f139-4569-a166-9a7c54e4c937",
+      "productName": "Seasoned Capelin Roe (500 g)",
+      "file": "fa6e74d8b880c2ee44af8de057fe56ee3f43b01ef55fc2633c20de683ea0454e.webp",
+      "source": {
+        "document": "H17",
+        "cropPixels": [
+          34,
+          289,
+          293,
+          459
+        ]
+      }
+    },
+    {
+      "productId": "c11b06dc-13f4-4045-a034-d26ac0aa53ca",
+      "productName": "Family Garden Shrimp Pork Shaomai (460 g)",
+      "file": "9d63de6805dffbd43ac8fe72583c91c17cd172df2a6247c8690de04e551d6750.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1604,
+          3672,
+          1892,
+          4063
+        ]
+      }
+    },
+    {
+      "productId": "c14ef6cd-4146-49de-a9d0-ed5bd9dad5b5",
+      "productName": "Damtuh Walnuts, Almonds & Job's Tears Tea (18 g x 15)",
+      "file": "8584df31f93c3e5b52b7dd1aef4e9a0540c5403edb5f37e4528bd440ec41c752.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2863,
+          4087,
+          3296,
+          4470
+        ]
+      }
+    },
+    {
+      "productId": "c1dfbdbd-3d57-43dd-87df-833242a3f9b3",
+      "productName": "Frozen Vegway Tiger Prawn Roll (250 g)",
+      "file": "4aa45cf6447047ebe5e711c30876501d9928e514a74aebd6b3c1087c68f8a47c.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2171,
+          4363,
+          2652,
+          4626
+        ]
+      }
+    },
+    {
+      "productId": "c32134b6-ccae-423f-9fa8-0bb26bbe8b35",
+      "productName": "Suhyup Roasted Seasoned Seaweed (30 g)",
+      "file": "df74eb9ac5b775b076b0094f282106bedff083922fcbaf31753a58c3446643fe.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          423,
+          3045,
+          661,
+          3321
+        ]
+      }
+    },
+    {
+      "productId": "c3ba70ab-81cb-4fec-bb84-028a33a0f109",
+      "productName": "Maesil Plus Plum Extract (375 ml)",
+      "file": "074c114c877fd20dec201a252c0260bbb1520f057f39fd88813dc64a381e5f9e.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          130,
+          1730,
+          246,
+          2077
+        ]
+      }
+    },
+    {
+      "productId": "c3cec4af-fb4c-4c78-b335-ca32eeed88d4",
+      "productName": "O'Food Korean BBQ Sauce, Bulgogi Marinade (840 g)",
+      "file": "603fc49fcd7bd9c8c7ac22f2074dce2db2aa6a4c04066ac7a354ce6c00c9ac15.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          489,
+          1418,
+          620,
+          1730
+        ]
+      }
+    },
+    {
+      "productId": "c477cb0f-cc4f-4b47-92cb-11d3d2072d21",
+      "productName": "Sweet Planet Iced Hazelnut Drink (230 ml)",
+      "file": "8841ae19b382256f2dcb79cfd292c5121c08f0f587461126e9b0a11ba6052dde.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          454,
+          2630,
+          536,
+          2741
+        ]
+      }
+    },
+    {
+      "productId": "c5d1a82d-5cb6-4c56-a762-7abe05064e8b",
+      "productName": "Good Choice Rice Cake (Stick) (1.24 kg)",
+      "file": "7873960e6229a1ea792f2e2d000c2e1236feffa53ffca54ff8d45fdd500daf5a.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          908,
+          3730,
+          1189,
+          4102
+        ],
+        "clearedCropMarginsPx": [
+          [
+            230,
+            279,
+            281,
+            372
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "c629c35c-cc2e-4d40-a76f-97934077976e",
+      "productName": "Kellogg's Raisin Bran (375 g)",
+      "file": "47364b27170de93d0aa264d6a2e16c24159a689b0ec84b3ff03e47a5c8c1dc6d.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1110,
+          4334,
+          1312,
+          4663
+        ]
+      }
+    },
+    {
+      "productId": "c73dfc50-3ca8-4b6d-8ff3-f8d7f1e9631b",
+      "productName": "Blue Jay California Seedless Mandarins (4 lb)",
+      "file": "97e3e34478c20074c5ffc45a1b8a444e23fc7e0a0549617b5d63488de971b005.webp",
+      "source": {
+        "document": "H13",
+        "cropPixels": [
+          38,
+          760,
+          318,
+          952
+        ]
+      }
+    },
+    {
+      "productId": "c7531b57-ad13-417f-b93e-7d53cafbf644",
+      "productName": "House Tongari Corn Snack, Salty Flavour (68 g)",
+      "file": "00b35c9c9f23033530629ca936a8325ea1b3fac668fff47b341b64528249a4e6.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          3380,
+          2151,
+          3730,
+          2763
+        ]
+      }
+    },
+    {
+      "productId": "c81e035f-2c54-4a54-afe6-95d08f7ef091",
+      "productName": "K&T Cuttlefish Paste / Shrimp Paste (340 g)",
+      "file": "c9dd13c35437c2b5d7b09bda0af26f1dbd962845342d7d34ac2e16996fc07d53.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2747,
+          4326,
+          3248,
+          4684
+        ]
+      }
+    },
+    {
+      "productId": "c8a3c301-69d2-4de9-940d-aeccc6cfbb93",
+      "productName": "Sun Ten Papaya Essence (6 x 100 ml)",
+      "file": "a8e8ee82d96a4fcded53c66b88536acd61c6f05a94dd73e8716d3cd4ccb1dc85.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1127,
+          3006,
+          1493,
+          3417
+        ]
+      }
+    },
+    {
+      "productId": "c9436da5-152d-4e32-a77f-0e2a78bfa775",
+      "productName": "Haetae Buttering Échiré Butter (194 g)",
+      "file": "4ca9b1b1c330fa9227c258e27b549088d74e9487249477fcfd8094440c8803a1.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          420,
+          602,
+          702,
+          837
+        ]
+      }
+    },
+    {
+      "productId": "c97510b9-5320-4ce6-9d4a-1c91a3ccaeac",
+      "productName": "Sajo Canned Tuna, Hot Pepper (4 x 150 g)",
+      "file": "2cb9458424e2ab07af7ac6c65a822dce93fdb385011416a2517488b28acbbc6b.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          204,
+          3037,
+          334,
+          3309
+        ]
+      }
+    },
+    {
+      "productId": "cac7e95f-a2dc-44ae-b9a9-c11cc4ca6a70",
+      "productName": "JAEHO Spicy Pollock Soup (630 g)",
+      "file": "25e2639959b70d7adc3fd8500556e48d2b9e4f4403619feed126c3fc59b52f7e.webp",
+      "source": {
+        "document": "H01",
+        "cropPixels": [
+          421,
+          1064,
+          723,
+          1266
+        ]
+      }
+    },
+    {
+      "productId": "cacd71ba-f968-4757-bc41-14c5dae9d94c",
+      "productName": "S&B Golden Curry Mix Medium Hot (220 g)",
+      "file": "f52fe2839663f51797dd170d206c26eec6bc9c6592ab265e11323bea23ae2ad1.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          50,
+          3498,
+          332,
+          3675
+        ]
+      }
+    },
+    {
+      "productId": "cc139928-8727-4d38-ac6b-f22a2a3e7cef",
+      "productName": "Haday Seasoning Soy Sauce Weijixian (1.9 l)",
+      "file": "3420c8535cc4fb22c042b223dc603a5f05e111bc328c64ce63bc597bde7ebf6c.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          3211,
+          3972,
+          3499,
+          4659
+        ]
+      }
+    },
+    {
+      "productId": "cc332c4f-3afd-4f6e-bb4e-681b134ee8f7",
+      "productName": "Western Family Signature Coffee, Ground (340 g)",
+      "file": "6a33050dfa30abe6ff3e98a472c846b38582a901e94113d210101bac59a2aa6f.webp",
+      "source": {
+        "title": "Western Family Signature French Roast Ground Coffee, 340 g",
+        "url": "https://www.pricesmartfoods.com/product/western-family-signature-french-roast-ground-coffee-dark-roast-id-00062639367510",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00062639367510.jpg"
+      }
+    },
+    {
+      "productId": "cd05eeb0-7908-4ffc-bb7f-82ab7cf2ee73",
+      "productName": "Hsin Tung Yang Pineapple Cakes (8 x 25 g)",
+      "file": "02a75623b464e6629099d3cfef30748be8a269e7148ca9e67bd62670022c3ecb.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1016,
+          2225,
+          1612,
+          2685
+        ]
+      }
+    },
+    {
+      "productId": "cdce1738-fb72-49ff-b66d-bec0cdaa2f4c",
+      "productName": "Awoorim Rich Loach Soup (400 g)",
+      "file": "09346f12584ed72cd40f3c44030e7faf76418a2783c162fded6e1edd0811412a.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          302,
+          5090,
+          591,
+          5504
+        ]
+      }
+    },
+    {
+      "productId": "d040c89a-42c3-4b56-ad32-c7e47fc1f696",
+      "productName": "Squid Jeotgal",
+      "file": "55255bbe75c4f6116d9a632e2255b72927f3d5e237d52a63f3d9b78f3ad3f1ad.webp",
+      "source": {
+        "document": "H19",
+        "cropPixels": [
+          302,
+          242,
+          514,
+          459
+        ]
+      }
+    },
+    {
+      "productId": "d0c33d68-162b-472c-911e-6b65485db06d",
+      "productName": "Passion Original Sunflower Seeds (208 g)",
+      "file": "293d88219374e60027147d79e4bf2442182289f977cbe6e9f64794330b6a2f5b.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          2586,
+          2146,
+          3010,
+          2755
+        ]
+      }
+    },
+    {
+      "productId": "d1228d80-2128-4951-b5ae-bdb74dd8c936",
+      "productName": "UMJINE Seasoned Scallop (140 g)",
+      "file": "20f0acfc9b50f4939b29e48c5fc33ba67a8184d257da898dd9a9e5fa3e1d57c9.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          350,
+          2570,
+          618,
+          2837
+        ]
+      }
+    },
+    {
+      "productId": "d1291914-2151-4c60-a750-45a9632e0b1d",
+      "productName": "Korean Strawberry",
+      "file": "b732e9d6aa811cc805bf4f19732cff706d3e99a6d8109351fd6dbe9240c4b493.webp",
+      "source": {
+        "document": "H15-1",
+        "cropPixels": [
+          739,
+          521,
+          995,
+          672
+        ]
+      }
+    },
+    {
+      "productId": "d1c52bd0-89d9-485e-8a01-a6ee8b228b33",
+      "productName": "Gurye Farm Omija Extract (500 ml)",
+      "file": "dadef41438d89e2d8116b84621c4d22a1778302f282a358e6898736f3096b377.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          471,
+          2143,
+          562,
+          2486
+        ]
+      }
+    },
+    {
+      "productId": "d2ca378c-51f4-4e9c-b64a-8a749f631fc1",
+      "productName": "Nongshim Ramyun Chef Curry Chicken (4 x 114 g)",
+      "file": "498865f5bdb9fbf1935e69ef4559095883090045537a7d3a2b5c97fd6dd4d968.webp",
+      "source": {
+        "document": "A08",
+        "cropPixels": [
+          412,
+          1412,
+          629,
+          1661
+        ]
+      }
+    },
+    {
+      "productId": "d51ca631-1191-44ab-b788-c5aff27a725b",
+      "productName": "Bon Ga Early Kimchi (2.5 kg)",
+      "file": "4a1d73dbec27f42cb22aff647cf321b5fbc690655e3258e45e146426372fd120.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          39,
+          3034,
+          357,
+          3323
+        ]
+      }
+    },
+    {
+      "productId": "d5903754-a0f8-4d27-a855-71e0154173e6",
+      "productName": "UMJINE Seasoned Cockles (140 g)",
+      "file": "ff541d7b7449124bee9f15d9c4952be2bdcefc4414a49e8b6200aded9a54acc3.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          73,
+          2591,
+          343,
+          2852
+        ]
+      }
+    },
+    {
+      "productId": "d72cff93-381d-4b69-aa8e-c5216d1c7fb9",
+      "productName": "Haepyo Perilla Oil (320 ml)",
+      "file": "f57188f8dcf683df0d8f767c780658cf72394808585dc577d876050753b5e789.webp",
+      "source": {
+        "document": "H04",
+        "cropPixels": [
+          443,
+          3034,
+          555,
+          3409
+        ]
+      }
+    },
+    {
+      "productId": "d74ca305-2a92-4373-b474-176bee3d51eb",
+      "productName": "Kadoya Pure Sesame Oil (1.65 l)",
+      "file": "e71deea3af704b2b4c45fe24b1b0359a1fd2bb4ade59563b6f94b17b7142dc17.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          71,
+          1436,
+          282,
+          1736
+        ],
+        "clearedCropMarginsPx": [
+          [
+            179,
+            246,
+            211,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "d75bf247-424c-47d9-9486-edf789bc8e69",
+      "productName": "Savoury Choice Hot Pot Beef Combo Pack (630 g)",
+      "file": "4ed009b8a9903f8df0beba404ca895cf31da5c9c38154108161f151101473d1a.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          954,
+          2077,
+          1234,
+          2488
+        ]
+      }
+    },
+    {
+      "productId": "d786a156-9aab-478f-b6d0-082dfcda4468",
+      "productName": "S&B Golden Curry Mix Extra Hot (220 g)",
+      "file": "17f40aea232f1ad0c22015a945c6e1d41f74eb7d2c4f4413fc61a6abf02d428d.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          329,
+          3614,
+          607,
+          3764
+        ]
+      }
+    },
+    {
+      "productId": "d83ed7a6-e752-45ce-bafa-e03a40101d38",
+      "productName": "Sweet Planet Green Grape Ade (230 ml)",
+      "file": "2b6a33dbb62225d4e31668f6c5855173fd0868dc60dee9aa3e247187f9b300cc.webp",
+      "source": {
+        "document": "H05",
+        "cropPixels": [
+          393,
+          2736,
+          477,
+          2896
+        ]
+      }
+    },
+    {
+      "productId": "da87fa04-41db-4323-8337-3d60ee4a46d1",
+      "productName": "Nature's Wisdom Glasswort Salt (140 g)",
+      "file": "b4c3ae532a6aade775edca8d8a989d3815e28e982a21f68ecb2ac5601112d701.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          136,
+          2145,
+          252,
+          2484
+        ]
+      }
+    },
+    {
+      "productId": "db3a5849-1e9f-42f9-974e-d8629bb725b5",
+      "productName": "Brands Essence of Chicken (6 x 68 ml)",
+      "file": "5b8f33795931ed2a9c0e215cada6867533d096497a79f31ce9d9f7e979fff66a.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          218,
+          3100,
+          617,
+          3376
+        ]
+      }
+    },
+    {
+      "productId": "dba97bf4-534b-4703-b412-68804083c525",
+      "productName": "Korean Cabbage (33 lb)",
+      "file": "d3db4aef5edc411c8a67131c2aee8ab72e0b935756735b50188940029ee5ddc5.webp",
+      "source": {
+        "document": "H12-1",
+        "cropPixels": [
+          57,
+          235,
+          428,
+          482
+        ]
+      }
+    },
+    {
+      "productId": "dbe900c2-8297-45d3-a3cd-37b0f76fbb3a",
+      "productName": "Korean Seaweed Salad (1 kg)",
+      "file": "f3bc83c4c68310599576a401768b94abd38de586ecf095e334883a9c70dcf86f.webp",
+      "source": {
+        "document": "H17",
+        "cropPixels": [
+          327,
+          244,
+          501,
+          468
+        ]
+      }
+    },
+    {
+      "productId": "dbf24f46-95b9-4328-a14c-c293d4ea123e",
+      "productName": "Boseong Nonghyup Glutinous Barley (1 kg)",
+      "file": "eeb9eaa97e9f98bd17b5c91c62e872a2cd5abddd9d68ab6c1f9517744d32603c.webp",
+      "source": {
+        "document": "H08",
+        "cropPixels": [
+          400,
+          548,
+          616,
+          848
+        ]
+      }
+    },
+    {
+      "productId": "ddd2da3f-9c7d-4ca9-91c0-b0fa0899df59",
+      "productName": "Shinsong Pickled Radish (1 kg)",
+      "file": "2a2e48e836be693067ca6885bf6ee53b4aa6934502c5bec418d6c7624559c5fc.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          396,
+          604,
+          614,
+          905
+        ],
+        "clearedCropMarginsPx": [
+          [
+            198,
+            277,
+            218,
+            301
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "e04e68f0-fe59-4d93-b3d1-d52d2c941a85",
+      "productName": "Damtuh Barley Tea (1.5 g x 50)",
+      "file": "7d4dc77e0a95d9736f20c08f0aa28042a2efe8b3be4e3730f87a395a8578b1fb.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2225,
+          4087,
+          2647,
+          4478
+        ]
+      }
+    },
+    {
+      "productId": "e249fac4-ce91-4259-8d58-f14de5cbb2ed",
+      "productName": "Beef Trotters",
+      "file": "58939340c0461d1421dd5c02ef70d4e21c7c5691e87558ac4bf6271da9d5542f.webp",
+      "source": {
+        "document": "A15",
+        "cropPixels": [
+          0,
+          816,
+          338,
+          1064
+        ]
+      }
+    },
+    {
+      "productId": "e2fe335a-5a5e-4305-816d-ebb8a21f1495",
+      "productName": "O'Food Korean BBQ Sauce, Beef Short Rib Marinade (840 g)",
+      "file": "d8c9f1087fafe44de92e15dd5899de3d7acf40e4deab9c519bf2d5bac4b6f9d6.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          389,
+          1418,
+          495,
+          1727
+        ]
+      }
+    },
+    {
+      "productId": "e3735f82-cd7f-4016-808e-3414f7739ce9",
+      "productName": "Ottogi Stir-Fry Cheesy Ramen (110 g)",
+      "file": "9129faf5a5e8d1c6a45556ee8806b4158f57b205e5d11cb21e9b7edb10d25b72.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          841,
+          1575,
+          1412,
+          1909
+        ]
+      }
+    },
+    {
+      "productId": "e72cb04d-c9e4-4f49-854b-ca39340bc56e",
+      "productName": "Ribbon Tteok-Galbi (500 g)",
+      "file": "b2d9f52f13b4fb505782e101dfd3da21c0d648e65e7689b11c16f41365ce1d71.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          2242,
+          2178,
+          2629,
+          2565
+        ]
+      }
+    },
+    {
+      "productId": "e7a9ebdc-f513-468d-9d27-39b9400777e2",
+      "productName": "Frozen Beef Brisket Finger Meat",
+      "file": "57ea5022d3c1edfb19976149575f753124e2d7c2da0d509d8fa82f9461532d56.webp",
+      "source": {
+        "document": "P2",
+        "cropPixels": [
+          2093,
+          2085,
+          2504,
+          2451
+        ]
+      }
+    },
+    {
+      "productId": "e843d331-793c-40a4-ac1b-9bb12b2028a1",
+      "productName": "Chung Jung Me Sweet Rice (15 lb)",
+      "file": "06b6faeb1f71a5c3d55e5055b4153c8304071e0ad5eae7d05d510c171b6bb6f4.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          402,
+          618,
+          588,
+          868
+        ],
+        "clearedCropMarginsPx": [
+          [
+            0,
+            225,
+            69,
+            250
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "e87ac7b1-5ec0-4631-a8a1-f5aa4f9b3759",
+      "productName": "Korean Shine Muscat (450 g)",
+      "file": "e7a58d2967ed69d3b127c3708b421314f041587f7a99a78c8cde8435a6b1af9d.webp",
+      "source": {
+        "document": "M1",
+        "cropPixels": [
+          238,
+          2306,
+          692,
+          2657
+        ]
+      }
+    },
+    {
+      "productId": "e8facc00-1726-4a6b-9eca-9d9612b507a9",
+      "productName": "Old Pot Rice Noodles (200 g)",
+      "file": "92ac553a26344a43584881b9937eb613d11eaee8abfd2872cf8ca23543a4ce31.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1818,
+          1246,
+          2319,
+          1859
+        ]
+      }
+    },
+    {
+      "productId": "e9c73d26-fcfa-42e3-b812-e3be57b5d147",
+      "productName": "Yellow Croaker (800 g)",
+      "file": "fea536aff5adcd50027694742d575364d416b2765e409768eed24e5c02cce65e.webp",
+      "source": {
+        "document": "A16",
+        "cropPixels": [
+          20,
+          277,
+          292,
+          448
+        ]
+      }
+    },
+    {
+      "productId": "eaa89825-8918-4253-8ce1-3074d1d8673d",
+      "productName": "Chuhung Bul Jjajangmyeon (510 g)",
+      "file": "55f6a2ed9cb625a0209dcc00a4a40ac1a2f9b7f985889b995ab452cb92cc7bfc.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          514,
+          2639,
+          686,
+          2864
+        ]
+      }
+    },
+    {
+      "productId": "ec082087-e6c9-4aa5-821f-bf33676ed7f3",
+      "productName": "Western Family Quail Eggs (18 ct)",
+      "file": "74571087d939f41c2d067f2a07cff0a9c81fd10c6ce4fd9da26062378383ded4.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          2780,
+          1974,
+          3232,
+          2270
+        ]
+      }
+    },
+    {
+      "productId": "f1f21fb1-590a-4aef-9c91-70e5c22ab750",
+      "productName": "True Roast Boneless Roast Duck (500 g)",
+      "file": "796f18aadae1c4d606c06262af225ce89c75fa6dcfaf1dd1b77e54c60fbae135.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          395,
+          4276,
+          695,
+          4696
+        ]
+      }
+    },
+    {
+      "productId": "f2541d9d-869e-4c2d-ab0e-2e1ddf8297db",
+      "productName": "YinOn Five Flower Tea (2 l)",
+      "file": "89f1f7db01280a85b412e53dd7edd3988a5d6f6f4690d270337c063321867693.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          3401,
+          3220,
+          3688,
+          3754
+        ]
+      }
+    },
+    {
+      "productId": "f2c00025-cb41-4e8d-8649-c6ddc83ba937",
+      "productName": "Mom's Kitchen Soybeans (4 lb)",
+      "file": "d09d4e0a49cdcfffebde3a1d36fd836846882d942adf96f6f50057da0b742a5e.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          62,
+          1034,
+          271,
+          1345
+        ]
+      }
+    },
+    {
+      "productId": "f2d7d46f-73e3-43c4-84dd-7d46fcbadf91",
+      "productName": "Woori Tonkatsu Sauce (300 g)",
+      "file": "685620de6e9af646dd42f4127169a395eae8ad2f3f028b7a8f8a584ce249c5d4.webp",
+      "source": {
+        "title": "우리식품 돈까스소스 300g",
+        "url": "https://woorifoodsmall.com/product/detail.html?product_no=15",
+        "imageUrl": "https://woorifoodsmall.com/web/product/big/202410/a63f05452a4a6e004ca56f57ac1dc214.jpg"
+      }
+    },
+    {
+      "productId": "f37df39a-43af-40c8-bdb3-9dd6056dd964",
+      "productName": "Awoorim Spicy Pollock Roe Soup (400 g)",
+      "file": "82dc6e6101dbcb76fae50ac5aa27b8c067ec92b59893f095183fc5374cd5da8e.webp",
+      "source": {
+        "document": "H02-1",
+        "cropPixels": [
+          55,
+          5208,
+          332,
+          5595
+        ]
+      }
+    },
+    {
+      "productId": "f4bb1765-4a3f-480a-941d-527cb9ddd48c",
+      "productName": "IQF Blue Cod Fillet (350 g)",
+      "file": "b86d9809ba6a45ac695e0e97933b8518f0bbf0176661260aac7928122a08139a.webp",
+      "source": {
+        "title": "Black Tie - IQF Blue Cod Fillets, 350 Gram",
+        "url": "https://www.pricesmartfoods.com/product/black-tie-iqf-blue-cod-fillets-id-00061391241403",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00061391241403.jpg"
+      }
+    },
+    {
+      "productId": "f56c1d54-d70e-4ca0-9b0b-7c5a6533f2cc",
+      "productName": "Premier Protein Cookies and Cream Shake (4 x 325 ml)",
+      "file": "4e9e27d7557645ac9cc53a5e9677b22708fbb11052e8d96b6ecec41c22479b8d.webp",
+      "source": {
+        "title": "Premier Protein Cookies & Cream High Protein Shake, 4 pack",
+        "url": "https://www.walmart.ca/en/ip/Premier-Protein-Cookies-Cream-High-Protein-Shake-4-pack/6000208719353",
+        "imageUrl": "https://i5.walmartimages.ca/asr/22704351-8637-4d25-8467-2b5b7eebebf2.7f83dd43fc0a2ba4fbc9e09d7e1db2cb.jpeg?odnBg=FFFFFF&odnHeight=640&odnWidth=640"
+      }
+    },
+    {
+      "productId": "f5780b06-e92d-41e1-8f28-899791b889f8",
+      "productName": "Hanmaru Jikhwa Jjajangmyeon (640 g)",
+      "file": "e26d7e90b538a87cd08a0c5bba6a26d5b564301ab446bb4d2b7f1033b44c4824.webp",
+      "source": {
+        "document": "A07",
+        "cropPixels": [
+          530,
+          2220,
+          691,
+          2479
+        ]
+      }
+    },
+    {
+      "productId": "f60f0d2b-5c21-4300-8590-a65391e29cb9",
+      "productName": "Doll Shrimp Rice Roll (204 g)",
+      "file": "9d4f524b3d9e8e7dc0baa6c52d703ea1988b0b4ac81deac80b54dd7d0d22c348.webp",
+      "source": {
+        "document": "P4",
+        "cropPixels": [
+          1801,
+          4281,
+          2336,
+          4642
+        ]
+      }
+    },
+    {
+      "productId": "f6f9a754-5e86-4a9a-9bd6-e9359168089e",
+      "productName": "Western Family Signature Coffee, Pods (12 ct)",
+      "file": "3ff216df34d103c83d1aa895aeec1a5539dd62629437d8d5189591b70681a5d5.webp",
+      "source": {
+        "title": "Western Family Signature French Roast Coffee Pods, 12 count",
+        "url": "https://www.pricesmartfoods.com/product/western-family-signature-french-roast-coffee-kcups-id-00062639367657",
+        "imageUrl": "https://images.cdn.saveonfoods.com/cell/00062639367657.jpg"
+      }
+    },
+    {
+      "productId": "fb746057-23aa-48d5-a285-264936a5b5db",
+      "productName": "Haitai Snack Buttering Gold (194 g)",
+      "file": "9d6df82ed3fbd7a91c8983deaa5d5f330d39f32b42cc201ecd5accf66e8a89aa.webp",
+      "source": {
+        "document": "M2",
+        "cropPixels": [
+          241,
+          3452,
+          724,
+          3842
+        ]
+      }
+    },
+    {
+      "productId": "fc2c6011-ef62-4412-9178-376a15b0f3b9",
+      "productName": "Haitai Matdongsan Sweet Peanuts Pretzel (300 g)",
+      "file": "a4bd958f90e828bad33b41b1064f76f1c96f389c2d53798e5cf711b1cce89c30.webp",
+      "source": {
+        "document": "A06",
+        "cropPixels": [
+          416,
+          1425,
+          677,
+          1723
+        ],
+        "clearedCropMarginsPx": [
+          [
+            230,
+            265,
+            261,
+            298
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "fd349fda-d734-409b-9a01-297c3c63be65",
+      "productName": "Shu Shin Pineapple Cake Gift (500 g)",
+      "file": "508c16b5f5dd2768567dc9328f225a2d192f763bee877d81387ddd34c2896f94.webp",
+      "source": {
+        "document": "P1",
+        "cropPixels": [
+          1600,
+          2969,
+          1908,
+          3438
+        ]
+      }
+    },
+    {
+      "productId": "fe97aa11-e323-43bc-9a11-4351b2835804",
+      "productName": "Softsoap Body Wash (591 ml)",
+      "file": "9be0e96ff8026effa8efdbcf75be8d11222a6cc7967aba8207b6ef19585c69fc.webp",
+      "source": {
+        "document": "P5",
+        "cropPixels": [
+          3561,
+          584,
+          3861,
+          1332
+        ]
+      }
+    },
+    {
+      "productId": "ff95e36a-1081-4c26-9c01-0dced9fbabea",
+      "productName": "Chung Jung One O'Food Scorched Rice (250 g)",
+      "file": "42fd53cf2c45d8d2bffeb992689efbe00a4a714d483d22193cbeea8eeb2b746e.webp",
+      "source": {
+        "document": "A05",
+        "cropPixels": [
+          71,
+          1837,
+          300,
+          2112
+        ],
+        "clearedCropMarginsPx": [
+          [
+            208,
+            256,
+            229,
+            275
+          ]
+        ]
+      }
+    },
+    {
+      "productId": "ffa68016-7ae8-4651-a63d-d5649372eeae",
+      "productName": "Cheonghwa Dried Kelp (300 g)",
+      "file": "bc03018540161ede2bc9ad3f942790a332d81c79c074f03b334ce0dc2e7a0bfe.webp",
+      "source": {
+        "document": "H06",
+        "cropPixels": [
+          54,
+          1018,
+          261,
+          1341
+        ]
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "productId": "01d2b4d3-1f94-4a4f-b50f-fb2093b2add8",
+      "productName": "Smart Choice Frozen Cooked White Shrimp Thai HOSO 16/20 (500 g)",
+      "reason": "Flyer lists 300 g; catalog entry lists 500 g."
+    },
+    {
+      "productId": "027a329b-d7ef-4af3-8645-9c3565ecba6d",
+      "productName": "Woori Green Onion Salad Sauce (300 g)",
+      "reason": "Manufacturer lists 310 g; the catalog and the grouped flyer caption say 300 g."
+    },
+    {
+      "productId": "574a6e89-61b7-4c5a-8b95-0c1cc8e68e4d",
+      "productName": "Lotte Ace Crackers (364 g)",
+      "reason": "ACE is made by Haitai; the catalog names Lotte."
+    },
+    {
+      "productId": "6ec65376-efd7-477a-bfe0-675ea7fd2b06",
+      "productName": "Frozen Basa Steak (600 g)",
+      "reason": "Flyer lists 680 g; catalog entry lists 600 g."
+    },
+    {
+      "productId": "78d5c17d-9066-4c93-8843-6064aed15bed",
+      "productName": "Onion Mesh Bag Chestnuts",
+      "reason": "The name combines two separate flyer items, chestnuts and a mesh bag of onions."
+    },
+    {
+      "productId": "79acb1e5-6f12-44f4-a811-9ee94a0535bb",
+      "productName": "Onion Mesh Bag (5 lb)",
+      "reason": "Flyer lists a 3 lb bag; catalog entry lists 5 lb."
+    },
+    {
+      "productId": "7da1c586-9d84-469b-8d00-475be4925001",
+      "productName": "Japanese Taro",
+      "reason": "The flyer identifies a Japanese yam; the catalog identifies taro."
+    },
+    {
+      "productId": "9af0422c-3b47-415c-909b-c6be7c766a17",
+      "productName": "Ediya Original Coffee Mix (100 ct)",
+      "reason": "The second pictured coffee is Gold Mocha Blend; the catalog specifies Original."
+    },
+    {
+      "productId": "a8f7c0bc-1cf8-4f24-8222-3c6a67a6fa21",
+      "productName": "Frozen White Shrimp Meat 31/40 (360 g)",
+      "reason": "Flyer lists 380 g; catalog entry lists 360 g."
+    },
+    {
+      "productId": "d23dc483-6965-4658-8692-48e734425d60",
+      "productName": "Crown Grand-Shell Cookie Apple (195 g)",
+      "reason": "Flyer and manufacturer identify Cheongwoo (CW); the catalog names Crown."
+    },
+    {
+      "productId": "e307171e-bd88-4280-ab0a-0651b3790c04",
+      "productName": "Frozen Squid Ring (500 g)",
+      "reason": "Flyer lists 300 g; catalog entry lists 500 g."
+    },
+    {
+      "productId": "ee8936e0-242f-4546-a9a3-386b7576f010",
+      "productName": "Crown Flan-Strawberry (160 g)",
+      "reason": "Flyer identifies Cheongwoo (CW); the catalog names Crown."
+    },
+    {
+      "productId": "f00d915e-724e-448e-8c8b-0e065da0efc1",
+      "productName": "Crown Bronoir Brownie Choc Chip Cookie (165 g)",
+      "reason": "Flyer and manufacturer identify Cheongwoo (CW); the catalog names Crown."
+    },
+    {
+      "productId": "f2017004-1243-43fa-98d4-4708f7703f41",
+      "productName": "Red Dragon Thai Hom Mali Rice (16 lb)",
+      "reason": "Flyer lists 18 lb; catalog entry lists 16 lb."
+    }
+  ]
+}

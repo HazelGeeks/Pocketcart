@@ -46,7 +46,10 @@
       "support and account deletion request details",
       "app preferences and favourite stores",
       "private or family fridge and freezer inventory",
-      "account-linked receipt photos and itemized purchase records"
+      "account-linked receipt photos and itemized purchase records",
+      "public Feed posts, photos and comments",
+      "account-linked Feed likes with public totals",
+      "account-linked Feed reports, blocks and moderation decisions"
     ]
   },
   "release": {
