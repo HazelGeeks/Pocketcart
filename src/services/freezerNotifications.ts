@@ -10,7 +10,7 @@ const preferenceKey = (userId: string) => `freezer-reminders:${userId}`;
 let activeUserId: string | null = null;
 let queue: Promise<unknown> = Promise.resolve();
 export type FreezerReminderStatus = { enabled: boolean; granted: boolean; message: string | null };
-export async function getFreezerReminderStatus(userId: string): Promise<FreezerReminderStatus> {
+async function getFreezerReminderStatus(userId: string): Promise<FreezerReminderStatus> {
   const enabled = (await AsyncStorage.getItem(preferenceKey(userId))) !== "off";
   if (Platform.OS === "web") return { enabled, granted: false, message: "Reminders are available in the mobile app." };
   const permission = await Notifications.getPermissionsAsync();

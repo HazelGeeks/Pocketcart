@@ -52,7 +52,7 @@ function catalogHarness(service = {}) {
           if (name.endsWith("useCatalogStoreFilter"))
             return { useCatalogStoreFilter: () => filter };
           if (name.endsWith("nativeAppData"))
-            return { buildPriceChart: () => null, buildPreviousPriceRows: () => [] };
+            return { buildPriceChart: () => null };
           if (name.endsWith("marketData")) return market;
           if (name.endsWith("useHomeCatalogPages")) return pages;
           if (name.endsWith("productNames")) return {};

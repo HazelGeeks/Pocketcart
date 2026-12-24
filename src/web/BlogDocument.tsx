@@ -6,7 +6,7 @@ import { SITE_COPY } from "../i18n/siteCopy";
 import { BASE_URL, getBlogSEOConfig, getSEOConfig, localizedPath, type SEOConfig } from "./seo";
 declare const __PUBLIC_ANALYTICS_ID__: string;
 
-export function jsonForHtml(value: unknown) {
+function jsonForHtml(value: unknown) {
   return JSON.stringify(value)
     .replace(/</g, "\\u003c")
     .replace(/\u2028/g, "\\u2028")

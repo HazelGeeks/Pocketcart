@@ -425,11 +425,3 @@ const BLOG_POSTS: Record<Locale, BlogPost[]> = {
 export function getBlogPosts(locale: Locale): BlogPost[] {
   return BLOG_POSTS[locale];
 }
-
-export function getBlogPost(
-  locale: Locale,
-  slug: string | null,
-): BlogPost | null {
-  if (!slug) return null;
-  return BLOG_POSTS[locale].find((post) => post.slug === slug) ?? null;
-}

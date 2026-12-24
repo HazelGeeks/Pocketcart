@@ -17,7 +17,7 @@ export function saleSessionStart(input: SaleSessionInput): string {
     input.observedAt;
 }
 
-export function saleSessionEnd(input: SaleSessionInput): string | null {
+function saleSessionEnd(input: SaleSessionInput): string | null {
   return normalizeSessionDate(input.validTo);
 }
 

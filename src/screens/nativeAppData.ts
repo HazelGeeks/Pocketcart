@@ -41,13 +41,6 @@ export type PriceChart = {
   ticks: Array<{ value: number; y: number }>;
 };
 
-export type PreviousPriceRow = {
-  key: string;
-  label: string;
-  price: number;
-  diff: number;
-};
-
 export const TABS: Array<{ id: NativeTabId; label: string }> = [
   { id: "home", label: "Home" },
   { id: "shopping", label: "Cart" },
@@ -166,24 +159,6 @@ export function nearestPriceChartPoint(chart: PriceChart, x: number): number {
     if (Math.abs(point.x - x) < Math.abs(chart.points[nearest].x - x)) nearest = index;
   });
   return nearest;
-}
-
-export function buildPreviousPriceRows(chart: PriceChart | null): PreviousPriceRow[] {
-  if (!chart || chart.points.length <= 1) return [];
-
-  return chart.points
-    .slice(0, -1)
-    .map((point, index) => {
-      const next = chart.points[index + 1];
-      const diff = next.value - point.value;
-      return {
-        key: `${point.observed_at}-${index}`,
-        label: point.label,
-        price: point.value,
-        diff,
-      };
-    })
-    .reverse();
 }
 
 function dateTime(dateLike: string): number {

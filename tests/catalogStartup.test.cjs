@@ -40,7 +40,7 @@ function harness({ active = [], rows = [], summaryError = null, productError = n
     "../../utils/productCategory": { canonicalProductCategory: (value) => value, productCategoryQueryValues: (value) => value ? [value] : [] },
     "../supabaseClient": { hasSupabaseEnv: true, supabase: client },
     "./fallbacks": { FALLBACK_PRODUCTS: [] },
-    "./prices": { listProductPriceSummaries: async (storeIds) => {
+    "./priceSummaries": { listProductPriceSummaries: async (storeIds) => {
       summaryCalls.push(storeIds);
       return { data: storeIds?.length ? preferredSummaries : summaries, error: summaryError };
     } },

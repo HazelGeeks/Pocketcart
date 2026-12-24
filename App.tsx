@@ -20,7 +20,7 @@ import FooterSection from "./src/components/FooterSection";
 import HeroSection from "./src/sections/HeroSection";
 import FeaturesSection from "./src/sections/FeaturesSection";
 import HowItWorksSection from "./src/sections/HowItWorksSection";
-import FaqSection from "./src/sections/FaqSection";
+import FaqSection from "./src/sections/FaqSection.web";
 import CtaSection from "./src/sections/CtaSection";
 import PrivacyScreen from "./src/screens/PrivacyScreen";
 import TermsScreen from "./src/screens/TermsScreen";

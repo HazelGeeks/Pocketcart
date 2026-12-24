@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Platform } from "react-native";
 
 import { BASE_URL, type SEOConfig } from "../web/seo";
-export { BASE_URL, getSEOConfig, getBlogSEOConfig } from "../web/seo";
+export { getSEOConfig, getBlogSEOConfig } from "../web/seo";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.png`;
 
 /**

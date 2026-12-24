@@ -61,7 +61,7 @@ test("home sorting moves behind the search filter action", () => {
   assert.match(catalogHook, /useState\(true\)/);
   assert.match(catalogHook, /onSaleOnly,/);
   assert.match(productsService, /!onSaleOnly \|\| priceSummaries\.data\.has\(product\.id\)/);
-  assert.match(productsService, /\.select\("category"\)/);
+  assert.match(catalogHook, /categories: page\?\.categories \?\? \[\]/);
   assert.doesNotMatch(controls, /sortSegmentedControl|sortSegment/);
   assert.match(styles, /searchInput:[\s\S]*height: 42/);
   assert.match(headerStyles, /headerIconButton:[\s\S]*width: 44,[\s\S]*height: 44/);
@@ -108,8 +108,9 @@ test("product details use divider sections instead of nested bordered cards", ()
   assert.match(detailStyles, /productHeroBody:[^}]*borderBottomWidth: 1/);
   assert.match(detailStyles, /productTrendCard:[^}]*borderBottomWidth: 1/);
   assert.doesNotMatch(detailStyles, /productTrendCard:[^}]*borderRadius/);
-  assert.match(historyStyles, /periodHistoryGroup:[^}]*borderBottomWidth: 1/);
-  assert.doesNotMatch(historyStyles, /periodLowestRow:[^}]*borderWidth/);
+  const trendStyles = read("src/screens/nativeAppStyles/productPriceTrendStyles.ts");
+  assert.match(trendStyles, /trendSelectedSection:[^}]*borderTopWidth: 1/);
+  assert.doesNotMatch(trendStyles, /trendSelectedRow:[^}]*borderWidth/);
   assert.match(historyStyles, /storeCompareRow:[^}]*borderBottomWidth: 1/);
 });
 

@@ -3,7 +3,6 @@ import { productNameSearchText } from "../utils/productNames";
 import { useHomeCatalogPages } from "./useHomeCatalogPages";
 import { useCatalogStoreFilter } from "./useCatalogStoreFilter";
 import {
-  buildPreviousPriceRows,
   buildPriceChart,
   type HomeRoute,
   type NativeTabId,
@@ -115,8 +114,6 @@ export default function useNativeCatalog({
     if (!selectedProduct || priceHistory.length === 0) return null;
     return buildPriceChart(priceHistory, width, horizontalPad);
   }, [horizontalPad, priceHistory, selectedProduct, width]);
-
-  const previousPriceRows = React.useMemo(() => buildPreviousPriceRows(chart), [chart]);
 
   const loadProductPriceDetails = React.useCallback(async (productId: string) => {
     const requestId = priceDetailsRequestIdRef.current + 1;
@@ -231,7 +228,6 @@ export default function useNativeCatalog({
     message,
     onSaleOnly,
     openProduct,
-    previousPriceRows,
     productById,
     query,
     route,

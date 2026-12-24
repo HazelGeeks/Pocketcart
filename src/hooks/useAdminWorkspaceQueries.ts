@@ -247,5 +247,3 @@ export default function useAdminWorkspaceQueries(state: AdminWorkspaceState) {
     handleRefresh,
   };
 }
-
-export type AdminWorkspaceQueries = ReturnType<typeof useAdminWorkspaceQueries>;

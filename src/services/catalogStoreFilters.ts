@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export type CatalogStoreFilter = { ids: string[]; name: string } | null;
-export function normalizeCatalogStoreFilter(value: unknown): CatalogStoreFilter {
+function normalizeCatalogStoreFilter(value: unknown): CatalogStoreFilter {
   if (!value || typeof value !== "object") return null;
   const entry = value as { ids?: unknown; name?: unknown };
   if (!Array.isArray(entry.ids) || typeof entry.name !== "string") return null;

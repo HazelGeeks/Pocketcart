@@ -26,7 +26,7 @@ test("service domains expose directory entry points without file-folder collisio
       "productIdentityReviews",
       "schemaReadiness",
     ],
-    marketData: ["types", "products", "stores", "prices"],
+    marketData: ["types", "products", "stores", "homePage"],
   };
 
   for (const [domain, exports] of Object.entries(serviceDomains)) {
@@ -38,6 +38,10 @@ test("service domains expose directory entry points without file-folder collisio
       assert.match(indexSource, new RegExp(`export \\* from "\\./${exportedModule}";`));
     }
   }
+
+  const marketData = readProjectFile("src/services/marketData/index.ts");
+  assert.match(marketData, /export \{ listProductPriceDetails \} from "\.\/priceDetails";/);
+  assert.match(marketData, /export \{ listLatestStorePricesForProducts \} from "\.\/storePrices";/);
 });
 
 test("style domains use directory entry points without file-folder collisions", () => {

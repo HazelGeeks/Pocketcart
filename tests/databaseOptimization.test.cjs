@@ -55,8 +55,10 @@ test("catalog, shopping, and alert queries use server filters and batched prices
   const scheduledAlerts = read("supabase/functions/sync-sale-alerts/index.ts");
 
   assert.match(products, /korean_name\.ilike/);
-  assert.match(products, /CATEGORY_CACHE_TTL_MS/);
-  assert.match(products, /rpc\("list_product_categories"\)/);
+  assert.match(products, /productRequestCache/);
+  const home = read("src/services/marketData/homePage.ts");
+  assert.match(home, /rpc\("list_home_catalog_page"/);
+  assert.match(home, /categories: page\.categories/);
   assert.match(shopping, /listLatestStorePricesForProducts\(ids\)/);
   assert.match(alerts, /listLatestStorePricesForProducts\(productIds\)/);
   assert.match(scheduledAlerts, /rpc\("list_product_recent_price_rows"/);
