@@ -38,9 +38,9 @@ export function coordinateError(latitude: number, longitude: number): string | n
   return null;
 }
 
-export function isMissingStoreDetailsColumn(error: { code?: string; message?: string } | null): boolean {
-  const text = `${error?.code ?? ""} ${error?.message ?? ""}`.toLowerCase();
-  return text.includes("pgrst204") || text.includes("could not find") || text.includes("column");
+export function isMissingStoreDetailsColumn(error: { code?: string } | null): boolean {
+  // Only retry a write for an undefined column or a missing PostgREST column.
+  return error?.code === "42703" || error?.code === "PGRST204";
 }
 
 export function normalizeStoreRow(row: StoreRow, fallback?: { latitude: number; longitude: number }): AdminStore | null {
