@@ -8,9 +8,9 @@ import {
 } from "./shared";
 import type { AdminStore, ServiceResult, StoreRow } from "./types";
 
-const STORE_EXTENDED_FIELDS =
-  "id, brand, name, area, latitude, longitude, price_note, address, place_id, phone, website, hours, store_type, is_active, created_at";
 const STORE_BASE_FIELDS = "id, name, area, latitude, longitude, price_note, created_at";
+const STORE_LOCATION_FIELDS = `${STORE_BASE_FIELDS}, address, place_id`;
+const STORE_EXTENDED_FIELDS = `${STORE_LOCATION_FIELDS}, brand, phone, website, hours, store_type, is_active`;
 
 type StorePayloadParams = {
   brand?: string;
@@ -44,11 +44,14 @@ function buildStorePayload(params: StorePayloadParams) {
     longitude: lng,
     price_note: params.priceNote?.trim() ? params.priceNote.trim() : null,
   };
-  const extendedPayload = {
+  const locationPayload = {
     ...basePayload,
+    ...(params.address !== undefined && { address: params.address.trim() || null }),
+    ...(params.placeId !== undefined && { place_id: params.placeId.trim() || null }),
+  };
+  const extendedPayload = {
+    ...locationPayload,
     brand: params.brand?.trim() ? params.brand.trim() : null,
-    address: params.address?.trim() ? params.address.trim() : null,
-    place_id: params.placeId?.trim() ? params.placeId.trim() : null,
     phone: params.phone?.trim() ? params.phone.trim() : null,
     website: params.website?.trim() ? params.website.trim() : null,
     hours: params.hours?.trim() ? params.hours.trim() : null,
@@ -56,95 +59,73 @@ function buildStorePayload(params: StorePayloadParams) {
     is_active: params.isActive ?? true,
   };
 
-  return { basePayload, extendedPayload, latitude: lat, longitude: lng };
+  return { basePayload, locationPayload, extendedPayload };
 }
 
 export async function listAdminStores(): Promise<ServiceResult<AdminStore[]>> {
   if (!hasSupabaseEnv || !supabase) return missingEnvResult([]);
 
-  const initial = await supabase
-    .from("stores")
-    .select(STORE_EXTENDED_FIELDS)
-    .order("created_at", { ascending: false });
-  let data = initial.data as StoreRow[] | null;
-  let error = initial.error;
+  const db = supabase;
+  const read = (fields: string) =>
+    db.from("stores")
+      .select(fields)
+      .order("created_at", { ascending: false })
+      .overrideTypes<StoreRow[], { merge: false }>();
 
-  if (error && isMissingStoreDetailsColumn(error)) {
-    const fallback = await supabase
-      .from("stores")
-      .select(STORE_BASE_FIELDS)
-      .order("created_at", { ascending: false });
-    data = fallback.data as StoreRow[] | null;
-    error = fallback.error;
-  }
+  let result = await read(STORE_EXTENDED_FIELDS);
+  if (isMissingStoreDetailsColumn(result.error)) result = await read(STORE_LOCATION_FIELDS);
+  if (isMissingStoreDetailsColumn(result.error)) result = await read(STORE_BASE_FIELDS);
+  if (result.error) return { data: [], error: result.error.message };
 
-  if (error) return { data: [], error: error.message };
-
-  const stores = ((data ?? []) as StoreRow[])
+  const stores = (result.data ?? [])
     .map((row) => normalizeStoreRow(row))
     .filter((row): row is AdminStore => row !== null);
   return { data: stores, error: null };
 }
 
-export async function createAdminStore(params: StorePayloadParams): Promise<ServiceResult<AdminStore | null>> {
+async function saveAdminStore(
+  params: StorePayloadParams,
+  id?: string,
+): Promise<ServiceResult<AdminStore | null>> {
   if (!hasSupabaseEnv || !supabase) return missingEnvResult(null);
+  if (id === "") return { data: null, error: "Store ID is required." };
 
   const payload = buildStorePayload(params);
   if ("error" in payload) return { data: null, error: payload.error ?? "Invalid store payload." };
 
-  const initial = await supabase.from("stores").insert(payload.extendedPayload).select(STORE_EXTENDED_FIELDS).single();
-  let data = initial.data as StoreRow | null;
-  let error = initial.error;
+  const db = supabase;
+  const write = (values: typeof payload.basePayload, fields: string) => {
+    const stores = db.from("stores");
+    const query = id === undefined ? stores.insert(values) : stores.update(values).eq("id", id);
+    return query.select(fields).single<StoreRow>();
+  };
 
-  if (error && isMissingStoreDetailsColumn(error)) {
-    const fallback = await supabase.from("stores").insert(payload.basePayload).select(STORE_BASE_FIELDS).single();
-    data = fallback.data as StoreRow | null;
-    error = fallback.error;
+  // Some stores tables have address and place_id but predate the other details.
+  let result = await write(payload.extendedPayload, STORE_EXTENDED_FIELDS);
+  if (isMissingStoreDetailsColumn(result.error)) {
+    result = await write(payload.locationPayload, STORE_LOCATION_FIELDS);
+  }
+  if (isMissingStoreDetailsColumn(result.error)) {
+    if (payload.locationPayload.address || payload.locationPayload.place_id) {
+      return {
+        data: null,
+        error: "This database cannot save the store address or Place ID. Update the stores schema first.",
+      };
+    }
+    result = await write(payload.basePayload, STORE_BASE_FIELDS);
   }
 
-  if (error) return { data: null, error: error.message };
-  if (!data) return { data: null, error: "Store insert returned no data." };
-  return {
-    data: normalizeStoreRow(data as StoreRow, { latitude: payload.latitude, longitude: payload.longitude }),
-    error: null,
-  };
+  if (result.error) return { data: null, error: result.error.message };
+  if (!result.data) return { data: null, error: "Store save returned no data." };
+  return { data: normalizeStoreRow(result.data, payload.basePayload), error: null };
 }
 
-export async function updateAdminStore(params: StorePayloadParams & { id: string }): Promise<ServiceResult<AdminStore | null>> {
-  if (!hasSupabaseEnv || !supabase) return missingEnvResult(null);
+export function createAdminStore(params: StorePayloadParams) {
+  return saveAdminStore(params);
+}
 
-  const id = params.id.trim();
-  if (!id) return { data: null, error: "Store ID is required." };
-
-  const payload = buildStorePayload(params);
-  if ("error" in payload) return { data: null, error: payload.error ?? "Invalid store payload." };
-
-  const initial = await supabase
-    .from("stores")
-    .update(payload.extendedPayload)
-    .eq("id", id)
-    .select(STORE_EXTENDED_FIELDS)
-    .single();
-  let data = initial.data as StoreRow | null;
-  let error = initial.error;
-
-  if (error && isMissingStoreDetailsColumn(error)) {
-    const fallback = await supabase
-      .from("stores")
-      .update(payload.basePayload)
-      .eq("id", id)
-      .select(STORE_BASE_FIELDS)
-      .single();
-    data = fallback.data as StoreRow | null;
-    error = fallback.error;
-  }
-
-  if (error) return { data: null, error: error.message };
-  if (!data) return { data: null, error: "Store update returned no data." };
-  return {
-    data: normalizeStoreRow(data as StoreRow, { latitude: payload.latitude, longitude: payload.longitude }),
-    error: null,
-  };
+export function updateAdminStore(params: StorePayloadParams & { id: string }) {
+  return saveAdminStore(params, params.id.trim());
 }
 
 export async function deleteAdminStore(storeId: string): Promise<ServiceResult<null>> {
