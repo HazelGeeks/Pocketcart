@@ -145,6 +145,16 @@ export async function signInUser(params: {
   return syncAuthenticatedUserProfile(data.user);
 }
 
+export async function resendSignUpVerification(email: string): Promise<ServiceResult<null>> {
+  if (!hasSupabaseEnv || !supabase) return missingEnvResult(null);
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email: email.trim(),
+    options: authRedirectUrl ? { emailRedirectTo: authRedirectUrl } : undefined,
+  });
+  return { data: null, error: error?.message ?? null };
+}
+
 export async function requestPasswordReset(email: string): Promise<ServiceResult<null>> {
   if (!hasSupabaseEnv || !supabase) return missingEnvResult(null);
 

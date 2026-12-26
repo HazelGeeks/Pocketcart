@@ -7,8 +7,7 @@ export function displayPriceForProduct(product: MarketProduct): number | null {
   return (
     product.preferred_store_price ??
     product.current_price ??
-    product.best_store_price ??
-    product.previous_price
+    product.best_store_price
   );
 }
 

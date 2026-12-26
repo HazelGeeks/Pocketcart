@@ -17,10 +17,12 @@ export function FreezerSection({
   onEdit,
   onDelete,
   onRename,
+  readOnly,
   emoji,
   color,
 }: {
   onRename?: () => void;
+  readOnly?: boolean;
   emoji?: string | null;
   color?: string;
   title: string;
@@ -39,7 +41,7 @@ export function FreezerSection({
           {onRename ? <Text style={st.freezerHelp}>{storageTypeLabel(area)}</Text> : null}
         </View>
         <Text style={st.freezerSectionCount}>{items.length}</Text>
-        {onRename ? <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${title} storage`} onPress={onRename} style={st.freezerIconButton}><AppIcon name="edit" color={C.textSoft} size={18} /></Pressable> : null}
+        {onRename && !readOnly ? <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${title} storage`} onPress={onRename} style={st.freezerIconButton}><AppIcon name="edit" color={C.textSoft} size={18} /></Pressable> : null}
       </View>
       {items.length === 0 ? (
         <Text style={st.freezerSectionEmpty}>No items recorded here.</Text>
@@ -50,6 +52,7 @@ export function FreezerSection({
               key={item.id}
               item={item}
               deleting={deletingId === item.id}
+              readOnly={readOnly}
               onEdit={() => onEdit(item)}
               onDelete={() => onDelete(item)}
             />
@@ -60,7 +63,8 @@ export function FreezerSection({
   );
 }
 
-function FreezerItemRow({ item, deleting, onEdit, onDelete }: {
+function FreezerItemRow({ item, deleting, onEdit, onDelete, readOnly }: {
+  readOnly?: boolean;
   item: MyFreezerItem;
   deleting: boolean;
   onEdit: () => void;
@@ -81,14 +85,14 @@ function FreezerItemRow({ item, deleting, onEdit, onDelete }: {
         {expiryLabel ? <Text style={[st.freezerExpiry, expiry !== "later" && st.freezerExpiryAttention]}>{expiryLabel}</Text> : null}
         {item.note ? <Text style={st.freezerItemNote}>{item.note}</Text> : null}
       </View>
-      <View style={st.freezerItemActions}>
+      {!readOnly ? <View style={st.freezerItemActions}>
         <Pressable accessibilityRole="button" accessibilityLabel={`Edit ${item.name}`} onPress={onEdit} style={st.freezerIconButton}>
           <AppIcon name="edit" color={C.textSoft} size={17} />
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={`Delete ${item.name}`} accessibilityState={{ disabled: deleting }} disabled={deleting} onPress={onDelete} style={st.freezerIconButton}>
           <AppIcon name="delete" color="#A83939" size={17} />
         </Pressable>
-      </View>
+      </View> : null}
     </View>
   );
 }

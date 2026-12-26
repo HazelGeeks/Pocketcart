@@ -11,7 +11,7 @@ export const storeMapStyles = StyleSheet.create({
   storeMapSearchBox: {
     minWidth: 0,
     flex: 1,
-    height: 58,
+    minHeight: 58,
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
@@ -29,7 +29,7 @@ export const storeMapStyles = StyleSheet.create({
   storeMapSearchInput: {
     minWidth: 0,
     flex: 1,
-    height: "100%",
+    minHeight: 54,
     color: C.text,
     fontSize: 16,
     fontFamily: F.semibold,

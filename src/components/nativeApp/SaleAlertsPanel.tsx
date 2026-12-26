@@ -9,7 +9,7 @@ import type { WatchlistItem } from "../../services/watchlist";
 
 type SaleAlertsPanelProps = {
   onOpenFlyerStore: (id: string) => void;
-  onOpenProduct: (id: string) => void;
+  onOpenProduct: (id: string, isCurrent?: () => boolean, storeId?: string | null) => void;
   monitoredItems: WatchlistItem[];
   removingId: string | null;
   onRemoveProduct: (id: string) => Promise<string | null>;
@@ -75,7 +75,7 @@ export function SaleAlertsPanel({
         alerts.map((alert) => (
           <Pressable accessibilityRole={(alert.product_id || alert.alert_key.startsWith("flyer|")) ? "button" : undefined} disabled={!alert.product_id && !alert.alert_key.startsWith("flyer|")}
             accessibilityLabel={alert.product_id ? `${alert.title}. ${alert.body}. ${formatAlertActivityTime(alert.created_at)}. View current price` : alert.alert_key.startsWith("flyer|") ? `${alert.title}. ${alert.body}. View retailer deals` : undefined}
-            onPress={() => { if (alert.product_id) onOpenProduct(alert.product_id); else if (alert.alert_key.startsWith("flyer|")) onOpenFlyerStore(alert.id); }}
+            onPress={() => { if (alert.product_id) onOpenProduct(alert.product_id, undefined, alert.store_id); else if (alert.alert_key.startsWith("flyer|")) onOpenFlyerStore(alert.id); }}
             key={alert.id}
             style={[st.alertActivityRow, alert.read_at === null && st.alertActivityRowUnread]}
           >

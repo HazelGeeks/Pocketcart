@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const ts = require('typescript');
 
+const servers = new WeakMap();
 exports.shoppingHookHarness = function shoppingHookHarness(storage, sync = {}) {
   const slots = []; let cursor = 0; let effects = []; let dirty = false;
   const same = (a, b) => a && b && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
@@ -29,6 +30,12 @@ exports.shoppingHookHarness = function shoppingHookHarness(storage, sync = {}) {
     },
   };
   let nextId = 0;
+  if (!servers.has(storage)) servers.set(storage, new Map());
+  const server = servers.get(storage);
+  function rows(user) {
+    if (!server.has(user)) server.set(user, new Map());
+    return server.get(user);
+  }
   const mod = { exports: {} };
   vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/hooks/usePersonalShoppingList.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
@@ -39,8 +46,13 @@ exports.shoppingHookHarness = function shoppingHookHarness(storage, sync = {}) {
       if (name === 'expo-crypto') return { randomUUID: () => `test-${++nextId}` };
       if (name.includes('async-storage')) return storage;
       if (name.includes('services/shoppingList')) return {
-        listSyncedShoppingListItems: sync.read ?? (async () => ({ data: [], error: null })),
-        replaceSyncedShoppingListItems: sync.write ?? (async () => null),
+        listSyncedShoppingListItems: sync.read ?? (async user => ({ data: [...rows(user).values()], error: null })),
+        saveShoppingListChange: sync.write ?? (async (user, { productId, after }) => {
+          const updatedAt = String(++nextId);
+          if (after) rows(user).set(productId, { productId, quantity: after.quantity, name: after.name, unit: after.unit, updatedAt });
+          else rows(user).delete(productId);
+          return { conflict: false, updatedAt };
+        }),
       };
       if (name.includes('productNames')) return { productDisplayName: (p) => p.english_name };
       if (name.includes('shoppingFreezer')) return require('../../.tmp-tests/utils/shoppingFreezer.js');

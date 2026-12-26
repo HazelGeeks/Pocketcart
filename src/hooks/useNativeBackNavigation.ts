@@ -67,7 +67,7 @@ export default function useNativeBackNavigation({
     setForwardProduct(null);
   }, [canNavigateForward, catalog.openProduct, forwardProduct, setForwardProduct]);
 
-  const canNavigateBack = hasNativeBackDestination(
+  const canNavigateBack = (shell.activeTab === "home" && catalog.viewingFlyer) || hasNativeBackDestination(
     shell.activeTab,
     catalog.route,
     account.accountRoute,
@@ -96,8 +96,13 @@ export default function useNativeBackNavigation({
       catalog.setRoute("catalog");
       return true;
     }
+    if (shell.activeTab === "home" && catalog.viewingFlyer) {
+      catalog.leaveFlyer();
+      return true;
+    }
     return false;
   }, [
+    catalog.viewingFlyer, catalog.leaveFlyer,
     account.accountRoute,
     account.closeSubpage,
     account.setAccountRoute,
@@ -177,6 +182,7 @@ export default function useNativeBackNavigation({
   const selectTab = React.useCallback(
     (tabId: NativeTabId) => {
       if (tabId === "scan" && !FOOD_SCAN_ENABLED) return;
+      if (catalog.viewingFlyer) catalog.leaveFlyer();
       if (tabId === "more") {
         account.setAccountRoute("settings");
         if (!account.pendingEmailVerification) account.setMoreMessage(null);
@@ -184,6 +190,7 @@ export default function useNativeBackNavigation({
       shell.setActiveTab(tabId);
     },
     [
+      catalog.viewingFlyer, catalog.leaveFlyer,
       account.pendingEmailVerification,
       account.setAccountRoute,
       account.setMoreMessage,

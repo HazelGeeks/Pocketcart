@@ -50,34 +50,28 @@ function fallbackStorePrices(productId: string): MarketStorePrice[] {
 }
 
 export function latestStorePricesFromRows(rows: PriceRow[]): MarketStorePrice[] {
-  const metaRows = rows
-    .map(rowToMeta)
-    .filter((row): row is PriceRowWithMeta => row !== null);
-  const currentSession = getCurrentSaleSession(metaRows);
-  const previousSession = getPreviousVisibleSession(metaRows, currentSession);
-  if (!currentSession) return [];
-
-  const byStore = new Map<string, {
-    current?: PriceRowWithMeta;
-    previous?: PriceRowWithMeta;
-    storeName?: string;
-    storeArea?: string | null;
-  }>();
-  for (const row of metaRows) {
-    if (!row.store_id) continue;
-    const state = byStore.get(row.store_id) ?? {};
-    if (row.priceSession === currentSession) {
-      state.current = row;
-      state.storeName = storeDisplayName(row.stores);
-      state.storeArea = row.stores?.area ?? null;
-    } else if (row.priceSession === previousSession) {
-      state.previous = row;
-    }
-    byStore.set(row.store_id, state);
+  // The recent-price RPC returns each branch's current and previous sessions.
+  // A later flyer at B must not hide A's still-valid price from a shopper
+  // tracking A, from the cart, or from the detail comparison.
+  const byStore = new Map<string, PriceRowWithMeta[]>();
+  for (const source of rows) {
+    const row = rowToMeta(source);
+    if (!row?.store_id) continue;
+    const branch = byStore.get(row.store_id) ?? [];
+    branch.push(row);
+    byStore.set(row.store_id, branch);
   }
 
   const result: MarketStorePrice[] = [];
-  for (const [storeId, state] of byStore) {
+  const now = Date.now();
+  for (const [storeId, branch] of byStore) {
+    const currentSession = getCurrentSaleSession(branch, now);
+    if (!currentSession) continue;
+    const previousSession = getPreviousVisibleSession(branch, currentSession, now);
+    const lowest = (session: string | null) => branch
+      .filter(row => row.priceSession === session)
+      .sort((a, b) => a.price - b.price || a.id.localeCompare(b.id))[0];
+    const state = { current: lowest(currentSession), previous: lowest(previousSession) };
     if (!state.current) continue;
     const delta = toPriceDelta(state.current.price, state.previous?.price ?? null);
     const currentLabel = buildSessionLabel(state.current.priceSession);
@@ -88,8 +82,8 @@ export function latestStorePricesFromRows(rows: PriceRow[]): MarketStorePrice[] 
       id: state.current.id,
       product_id: state.current.product_id,
       store_id: storeId,
-      store_name: state.storeName ?? storeDisplayName(state.current.stores),
-      store_area: state.storeArea ?? state.current.stores?.area ?? null,
+      store_name: storeDisplayName(state.current.stores),
+      store_area: state.current.stores?.area ?? null,
       price: state.current.price,
       observed_at: state.current.observed_at,
       valid_from: state.current.valid_from ?? null,

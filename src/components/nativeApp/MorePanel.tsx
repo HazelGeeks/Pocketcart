@@ -8,6 +8,7 @@ import { SettingsLinkRow, SettingsSection } from "./SettingsMenu";
 import { SettingsLocationCard } from "./SettingsLocationCard";
 import { FamilyPanel } from "./FamilyPanel";
 import { SettingsProfileCard } from "./SettingsProfileCard";
+import { openStoreSubscriptions } from "./SubscriptionPanel";
 import { FOOD_SCAN_ENABLED } from "../../shared/features";
 
 const PRIVACY_URL = "https://pocketcart.app/privacy";
@@ -20,6 +21,9 @@ type MorePanelProps = {
   loading: boolean;
   message: string | null;
   locationLabel: string;
+  locationBlocked: boolean;
+  hasSavedLocation: boolean;
+  onClearLocation: () => void;
   alertsEnabled: boolean;
   settingsPostalCode: string;
   onChangeSettingsPostalCode: (value: string) => void;
@@ -114,6 +118,9 @@ function PreferencesSection({
   profile,
   message,
   locationLabel,
+  locationBlocked,
+  hasSavedLocation,
+  onClearLocation,
   alertsEnabled,
   settingsPostalCode,
   loading,
@@ -128,6 +135,9 @@ function PreferencesSection({
     <SettingsSection label="Preferences">
       <SettingsLocationCard message={message}
         locationLabel={locationLabel}
+        locationBlocked={locationBlocked}
+        hasSavedLocation={hasSavedLocation}
+        onClearLocation={onClearLocation}
         settingsPostalCode={settingsPostalCode}
         loading={loading}
         onChangeSettingsPostalCode={onChangeSettingsPostalCode}
@@ -198,6 +208,8 @@ function AccountSection({
           <Text style={st.settingsHelp}>
             This permanently deletes your profile, shopping preferences, receipts and receipt photos, My Freezer inventory, and saved price alert subscriptions. Shared family items remain with the family if other members are still present.
           </Text>
+          <Text style={st.settingsHelp}>Deleting your account does not cancel a paid store subscription. Cancel it separately to stop renewals.</Text>
+          <SettingsLinkRow label="Manage store subscriptions" onPress={openStoreSubscriptions} disabled={deletingAccount} />
           {accountActionError?.action === "delete" ? (
             <Text accessibilityRole="alert" style={st.shoppingWarningText}>{accountActionError.message}</Text>
           ) : null}

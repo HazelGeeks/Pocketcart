@@ -155,6 +155,8 @@ export const appChromeStyles = StyleSheet.create({
     backgroundColor: "#EEF1EF",
   },
   tabBtnContent: {
+    maxWidth: "100%",
+    paddingHorizontal: 3,
     alignItems: "center",
     justifyContent: "center",
     position: "relative",

@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { QueryClient, useInfiniteQuery } from "@tanstack/react-query";
 import { randomUUID } from "expo-crypto";
 import X from "lucide-react-native/icons/x";
@@ -45,6 +45,7 @@ export function FeedComments({
   close: () => void;
   signIn: () => void;
 }) {
+  const insets = useSafeAreaInsets();
   const signedIn = !!userId;
   const [action, setAction] = React.useState<{ id: string; mode: "report" | "block" } | null>(null);
   const [text, setText] = React.useState("");
@@ -97,7 +98,7 @@ export function FeedComments({
         if (!lock.current) close();
       }}
     >
-      <SafeAreaView style={s.back}>
+      <View style={[s.back, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <KeyboardAvoidingView
           style={s.center}
           behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -228,7 +229,7 @@ export function FeedComments({
             done={done}
           />
         )}
-      </SafeAreaView>
+      </View>
     </Modal>
   );
 }

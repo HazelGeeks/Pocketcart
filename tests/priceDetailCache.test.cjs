@@ -9,7 +9,7 @@ function setup() {
   const cache = sourceModule("src/utils/requestCache.ts", {}, { Date: { now: () => now } });
   const data = [
     {
-      id: "price",
+      id: "price", store_id: "local",
       observed_at: new Date(0).toISOString(),
       valid_from: new Date(10).toISOString(),
       valid_to: new Date(20).toISOString(),
@@ -75,4 +75,36 @@ test("detail errors are not cached and distinct products have separate entries",
   assert.equal((await h.service.listProductPriceDetails("milk")).error, null);
   await h.service.listProductPriceDetails("bread");
   assert.equal(h.calls(), 3);
+});
+
+test("a manual or foreground refresh replaces the still valid cached result", async () => {
+  const h = setup();
+  const original = await h.service.listProductPriceDetails("milk");
+  h.setNow(5);
+  const refreshed = await h.service.listProductPriceDetails("milk", true);
+  assert.equal(original.checkedAt, 0);
+  assert.equal(refreshed.checkedAt, 5);
+  assert.equal((await h.service.listProductPriceDetails("milk")).checkedAt, 5);
+  assert.equal(h.calls(), 2);
+});
+
+test("overlapping store flyers keep the selected store active until its own end date", () => {
+  const base = {
+    "../supabaseClient": {}, "./priceRowQueries": {}, "./fallbacks": {},
+    "./priceDataHelpers": sourceModule("src/services/marketData/priceDataHelpers.ts", {
+      "../../utils/businessDateTime": { BUSINESS_TIME_ZONE: "America/Vancouver" },
+      "../../utils/saleSession": sourceModule("src/utils/saleSession.ts", {}),
+      "./shared": { parseNumber: Number },
+    }),
+  };
+  const service = sourceModule("src/services/marketData/storePrices.ts", base);
+  const date = days => new Date(Date.now() + days * 86400000).toISOString();
+  const sale = (store_id, price, from, to) => ({ id: store_id + price, product_id: "apple",
+    store_id, price, observed_at: date(from), valid_from: date(from), valid_to: date(to) });
+  const prices = service.latestStorePricesFromRows([
+    sale("A", 9, -14, -6), sale("A", 6, -5, 1), sale("B", 7, -3, 3),
+    sale("C", 1, -2, -1), sale("D", 3, 1, 7),
+  ]);
+  assert.deepEqual(Array.from(prices, row => [row.store_id, row.price, row.previous_price]),
+    [["A", 6, 9], ["B", 7, null]]);
 });

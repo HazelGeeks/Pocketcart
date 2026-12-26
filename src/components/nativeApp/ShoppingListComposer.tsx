@@ -9,31 +9,47 @@ import { AppIcon } from "../icons/AppIcon";
 
 type Props = {
   disabled: boolean;
-  onAddProduct: (product: MarketProduct) => void;
-  onAddCustom: (name: string) => void;
+  shared: boolean;
+  signedIn: boolean;
+  onAddProduct: (product: MarketProduct) => Promise<boolean>;
+  onAddCustom: (name: string) => Promise<boolean>;
 };
 
-export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Props) {
+export function ShoppingListComposer({ disabled, shared, signedIn, onAddProduct, onAddCustom }: Props) {
   const { fontScale } = useWindowDimensions();
   const [query, setQuery] = React.useState("");
   const [notice, setNotice] = React.useState("");
   const { products, loading, error } = useShoppingProductSearch(disabled ? "" : query);
-  const finish = (name: string) => { setQuery(""); setNotice(`Added ${name}`); };
-  const addCustom = () => {
-    if (disabled || !query.trim()) return;
-    onAddCustom(query.trim());
-    finish(query.trim());
+  const [saving, setSaving] = React.useState(false);
+  const submitting = React.useRef(false);
+  const add = async (product?: MarketProduct) => {
+    if (disabled || submitting.current || !query.trim()) return;
+    submitting.current = true;
+    setSaving(true);
+    setNotice("");
+    try {
+      const saved = await (product ? onAddProduct(product) : onAddCustom(query.trim()));
+      if (saved) {
+        setQuery("");
+        setNotice(`Added ${product ? productDisplayName(product) : query.trim()}`);
+      }
+    } catch {
+      setNotice("Couldn’t add this item. Please retry.");
+    } finally {
+      setSaving(false);
+      submitting.current = false;
+    }
   };
   return (
     <View style={st.shoppingComposer}>
       <View style={st.shoppingSearchBox}>
         <AppIcon name="search" color={C.textSoft} size={20} />
         <TextInput accessibilityLabel="Search products or add a custom item" placeholder="Add an item…"
-          placeholderTextColor={C.textMuted} value={query} editable={!disabled} maxLength={120}
+          placeholderTextColor={C.textMuted} value={query} editable={!disabled && !saving} maxLength={120}
           onChangeText={(text) => { setQuery(text); setNotice(""); }} style={st.shoppingSearchInput}
           returnKeyType="search" autoCorrect={false} />
         {query ? <Pressable accessibilityRole="button" accessibilityLabel="Clear item search"
-          onPress={() => setQuery("")} style={st.shoppingRemoveBtn}>
+          disabled={saving} onPress={() => setQuery("")} style={st.shoppingRemoveBtn}>
           <AppIcon name="close" color={C.textSoft} size={18} />
         </Pressable> : null}
       </View>
@@ -46,7 +62,7 @@ export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Pr
           {products.map((product) => (
             <Pressable key={product.id} accessibilityRole="button"
               accessibilityLabel={`Add ${productDisplayName(product)} to shopping list`}
-              onPress={() => { onAddProduct(product); finish(productDisplayName(product)); }} style={st.shoppingSearchResult}>
+              disabled={saving} onPress={() => void add(product)} style={st.shoppingSearchResult}>
               <View style={st.shoppingItemCopy}>
                 <Text style={st.shoppingProductName}>{productDisplayName(product)}</Text>
                 <Text style={st.shoppingBodyText}>{[product.unit, product.category].filter(Boolean).join(" · ")}</Text>
@@ -54,10 +70,10 @@ export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Pr
               <AppIcon name="add" color={C.primaryDeep} size={20} />
             </Pressable>
           ))}
-          <Pressable accessibilityRole="button" onPress={addCustom} style={st.shoppingSearchResult}>
+          <Pressable accessibilityRole="button" disabled={saving} onPress={() => void add()} style={st.shoppingSearchResult}>
             <View style={st.shoppingItemCopy}>
               <Text style={st.shoppingRefreshText}>Add “{query.trim()}”</Text>
-              <Text style={st.shoppingFootnote}>No tracked price · saved on this device</Text>
+              <Text style={st.shoppingFootnote}>No tracked price · {shared ? "shared with your family" : signedIn ? "personal Cart on this device" : "saved on this device"}</Text>
             </View>
             <AppIcon name="add" color={C.primaryDeep} size={20} />
           </Pressable>

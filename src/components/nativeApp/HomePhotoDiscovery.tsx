@@ -15,11 +15,11 @@ export function HomePhotoBanner() {
       <View style={st.homePhotoBannerShade} />
       <View style={st.homePhotoBannerCopy}>
         <View style={st.homePhotoBannerEyebrowWrap}>
-          <Text style={st.homePhotoBannerEyebrow}>WEEKLY PRICE BOARD</Text>
+          <Text style={st.homePhotoBannerEyebrow}>GROCERY GUIDE</Text>
         </View>
-        <Text style={st.homePhotoBannerTitle}>Start with today&apos;s price.</Text>
+        <Text style={st.homePhotoBannerTitle}>Plan your grocery list.</Text>
         <Text style={st.homePhotoBannerBody}>
-          Compare grocery prices before you make your list.
+          Check active sales and past prices as you shop.
         </Text>
       </View>
     </ImageBackground>

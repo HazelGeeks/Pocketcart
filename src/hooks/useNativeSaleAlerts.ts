@@ -12,6 +12,7 @@ import type { NativeTabId } from "../screens/nativeAppData";
 import { isSignInRequiredMessage } from "../utils/serviceErrors";
 
 type UseNativeSaleAlertsOptions = {
+  userId: string | null;
   activeTab: NativeTabId;
   alertsUserId?: string;
   showToast: (message: string) => void;
@@ -19,6 +20,7 @@ type UseNativeSaleAlertsOptions = {
 
 export default function useNativeSaleAlerts({
   activeTab,
+  userId,
   alertsUserId,
   showToast,
 }: UseNativeSaleAlertsOptions) {
@@ -30,11 +32,27 @@ export default function useNativeSaleAlerts({
   const [activeIds, setActiveIds] = React.useState<string[]>([]);
   const [removingId, setRemovingId] = React.useState<string | null>(null);
   const generation = React.useRef(0);
+  const scope = React.useMemo(() => ({ userId }), [userId]);
+  const current = React.useRef(scope);
+  const visible = current.current === scope && Boolean(userId);
+
+  React.useEffect(() => {
+    current.current = scope;
+    generation.current++;
+    setAlertsMessage(null);
+    setAlertsLoading(false);
+    setAlertsMarkingRead(false);
+    setRemovingId(null);
+    setSaleAlerts([]);
+    setMonitoredItems([]);
+    setActiveIds([]);
+    return () => { generation.current++; };
+  }, [scope]);
 
   const notifyCreatedSaleAlerts = React.useCallback(
     (createdAlerts: SaleAlert[]) => {
       if (createdAlerts.length === 0) return;
-      if (alertsUserId) {
+      if (alertsUserId && alertsUserId === userId) {
         void sendSaleAlertPushNotifications(createdAlerts, alertsUserId);
         const notification = (globalThis as { Notification?: typeof Notification }).Notification;
         if (Platform.OS === "web" && notification && notification.permission === "granted") {
@@ -51,7 +69,7 @@ export default function useNativeSaleAlerts({
         createdAlerts.length === 1 ? "New sale alert." : `${createdAlerts.length} new sale alerts.`,
       );
     },
-    [alertsUserId, showToast],
+    [alertsUserId, userId, showToast],
   );
 
   const loadSaleAlerts = React.useCallback(
@@ -63,9 +81,11 @@ export default function useNativeSaleAlerts({
       }
 
       setAlertsLoading(true);
-      const { data, error } = await syncSaleAlertsForWatchlist(items);
+      const { data, error } = await syncSaleAlertsForWatchlist(items, userId).catch(() => ({
+        data: { alerts: [], created: [] }, error: "Couldn’t load alerts. Please try again.",
+      }));
       if (request !== generation.current) return;
-      setSaleAlerts(data.alerts);
+      setSaleAlerts(data.alerts.filter(item => item.user_id === userId));
       setAlertsLoading(false);
       if (isSignInRequiredMessage(error)) {
         setAlertsMessage(null);
@@ -74,20 +94,24 @@ export default function useNativeSaleAlerts({
       } else if (!keepMessage) {
         setAlertsMessage(null);
       }
-      notifyCreatedSaleAlerts(data.created);
+      notifyCreatedSaleAlerts(data.created.filter(item => item.user_id === userId));
     },
-    [notifyCreatedSaleAlerts],
+    [notifyCreatedSaleAlerts, userId],
   );
 
   const loadWatchlist = React.useCallback(
     async (keepMessage = false) => {
+      if (!scope.userId || current.current !== scope) return;
       const request = ++generation.current;
       if (!hasSupabaseEnv) {
         setSaleAlerts([]);
         return;
       }
 
-      const { data, error } = await getWatchlistAccess();
+      setAlertsLoading(true);
+      const { data, error } = await getWatchlistAccess().catch(() => ({
+        data: null, error: "Couldn’t load alerts. Please try again.",
+      }));
       if (request !== generation.current) return;
       if (isSignInRequiredMessage(error)) {
         setAlertsMessage(null);
@@ -97,11 +121,14 @@ export default function useNativeSaleAlerts({
         setAlertsMessage(null);
       }
       if (!error && data) {
-        setMonitoredItems(data.items); setActiveIds(data.activeIds);
-        await loadSaleAlerts(data.items.filter(item => data.activeIds.includes(item.id)), true);
-      }
+        const owned = data.items.filter(item => item.user_id === scope.userId);
+        const active = owned.filter(item => data.activeIds.includes(item.id));
+        setMonitoredItems(owned);
+        setActiveIds(active.map(item => item.id));
+        await loadSaleAlerts(active, true);
+      } else setAlertsLoading(false);
     },
-    [loadSaleAlerts],
+    [loadSaleAlerts, scope],
   );
 
   React.useEffect(() => {
@@ -110,8 +137,10 @@ export default function useNativeSaleAlerts({
   }, [activeTab, loadWatchlist]);
 
   const markAlertsRead = React.useCallback(async () => {
+    if (!scope.userId || current.current !== scope) return;
     setAlertsMarkingRead(true);
-    const { error } = await markSaleAlertsRead();
+    const { error } = await markSaleAlertsRead().catch(() => ({ error: "Couldn’t mark alerts as read." }));
+    if (current.current !== scope) return;
     setAlertsMarkingRead(false);
 
     if (error) {
@@ -127,7 +156,7 @@ export default function useNativeSaleAlerts({
       })),
     );
     showToast("Alerts marked as read.");
-  }, [showToast]);
+  }, [showToast, scope]);
 
   const clearWatchlist = React.useCallback(() => {
     generation.current++; setAlertsLoading(false);
@@ -136,10 +165,11 @@ export default function useNativeSaleAlerts({
   }, []);
 
   const removeMonitoredProduct = async (id: string) => {
-    if (removingId) return null;
+    if (removingId || !scope.userId || current.current !== scope) return null;
     setRemovingId(id);
     try {
       const { error } = await removeWatchlistItem(id);
+      if (current.current !== scope) return null;
       if (error) return error;
       setMonitoredItems(items => items.filter(item => item.id !== id));
       setActiveIds(ids => ids.filter(value => value !== id));
@@ -148,7 +178,7 @@ export default function useNativeSaleAlerts({
       return null;
     } catch {
       return "Couldn’t remove this alert. Please try again.";
-    } finally { setRemovingId(null); }
+    } finally { if (current.current === scope) setRemovingId(null); }
   };
 
   const unreadAlertCount = React.useMemo(
@@ -157,14 +187,17 @@ export default function useNativeSaleAlerts({
   );
 
   return {
-    monitoredItems, activeIds, removingId, removeMonitoredProduct,
-    alertsLoading,
-    alertsMarkingRead,
-    alertsMessage,
+    monitoredItems: visible ? monitoredItems : [],
+    activeIds: visible ? activeIds : [],
+    removingId: visible ? removingId : null,
+    removeMonitoredProduct,
+    alertsLoading: visible && alertsLoading,
+    alertsMarkingRead: visible && alertsMarkingRead,
+    alertsMessage: visible ? alertsMessage : null,
     clearWatchlist,
     loadWatchlist,
     markAlertsRead,
-    saleAlerts,
-    unreadAlertCount,
+    saleAlerts: visible ? saleAlerts : [],
+    unreadAlertCount: visible ? unreadAlertCount : 0,
   };
 }

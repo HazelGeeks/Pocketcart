@@ -7,9 +7,10 @@ export function requestCache<T>(ttlMs: number, maxEntries = 100) {
     read: () => Promise<T>,
     cacheable: (value: T) => boolean = () => true,
     expiresAt: (value: T) => number = () => Date.now() + ttlMs,
+    refresh = false,
   ): Promise<T> => {
     const entry = entries.get(key);
-    if (entry && entry.expiresAt > Date.now()) return entry.value;
+    if (!refresh && entry && entry.expiresAt > Date.now()) return entry.value;
     entries.delete(key);
     const inflight = pending.get(key);
     if (inflight) return inflight;

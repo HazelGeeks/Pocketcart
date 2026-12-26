@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import type { UserProfile } from "../../services/userProfile";
+import { resendSignUpVerification, type UserProfile } from "../../services/userProfile";
 import { marketingPalette as C } from "../../shared/design/palette";
 import { st } from "../../screens/nativeAppStyles";
 import { AppIcon } from "../icons/AppIcon";
@@ -14,6 +14,21 @@ export function EmailVerificationPanel({
   onContinue: () => void;
   onLater: () => void;
 }) {
+  const [sending, setSending] = React.useState(false);
+  const [message, setMessage] = React.useState<string | null>(null);
+  const resend = async () => {
+    if (sending || !email.trim()) return;
+    setSending(true);
+    setMessage(null);
+    try {
+      const { error } = await resendSignUpVerification(email);
+      setMessage(error || "Verification email sent. Check your inbox and spam folder.");
+    } catch {
+      setMessage("Email could not be sent. Check your connection and try again.");
+    } finally {
+      setSending(false);
+    }
+  };
   return (
     <View style={st.authPage}>
       <View style={st.flowHeroCard}>
@@ -24,6 +39,11 @@ export function EmailVerificationPanel({
         <Text style={st.authDescription}>
           We sent a verification link to {email || "your email address"}. Open it to finish securing your account.
         </Text>
+        <Pressable accessibilityRole="button" disabled={sending || !email.trim()}
+          onPress={() => void resend()} style={st.authTextButton}>
+          <Text style={st.authTextButtonLabel}>{sending ? "Sending…" : "Resend verification email"}</Text>
+        </Pressable>
+        {message ? <Text accessibilityRole="alert" style={st.settingsHelp}>{message}</Text> : null}
       </View>
       <View style={st.authCard}>
         <Text style={st.settingsRowTitle}>While you wait</Text>

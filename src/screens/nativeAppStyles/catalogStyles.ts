@@ -46,6 +46,8 @@ export const catalogStyles = StyleSheet.create({
     alignItems: "flex-start",
     gap: 12,
   },
+  homeProductOpen: { flex: 1, minWidth: 0, flexDirection: "row", gap: 12, alignItems: "flex-start" },
+  homeProductOpenStacked: { flexBasis: "100%" },
   homeProductThumb: {
     width: 88,
     height: 88,
@@ -131,17 +133,19 @@ export const catalogStyles = StyleSheet.create({
     gap: 8,
   },
   homeListBtn: {
-    minHeight: 30,
+    minHeight: 44,
     borderRadius: 8,
     backgroundColor: C.primaryGhost,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 9,
+    paddingVertical: 5,
   },
   homeListBtnActive: {
     backgroundColor: C.primaryPale,
   },
   homeListBtnText: {
+    textAlign: "center",
     color: C.primaryDeep,
     fontSize: 11,
     fontWeight: "800",

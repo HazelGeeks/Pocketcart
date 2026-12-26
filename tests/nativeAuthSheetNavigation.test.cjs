@@ -18,6 +18,7 @@ function harness() {
       if (!(index in state)) state[index] = initial;
       return [state[index], value => { state[index] = typeof value === "function" ? value(state[index]) : value; }];
     },
+    useRef(initial) { const i = cursor++; state[i] ??= { current: initial }; return state[i]; },
     useCallback: fn => fn,
     useEffect() {},
   };

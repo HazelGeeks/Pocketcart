@@ -27,7 +27,7 @@ export const RECEIPT_CURRENCIES = ["CAD", "USD", "EUR", "GBP", "AUD"] as const;
 
 // Parse decimal text as integer cents; never silently round a mistyped third decimal.
 export function parseReceiptMoney(value: string): number | null {
-  const text = value.trim();
+  const text = value.trim().replace(",", ".");
   if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) return null;
   const [whole, fraction = ""] = text.split(".");
   const cents = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));

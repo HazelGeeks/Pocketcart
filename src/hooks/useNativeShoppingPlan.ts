@@ -1,4 +1,5 @@
 import React from "react";
+import { AppState } from "react-native";
 import type { NativeTabId } from "../screens/nativeAppData";
 import { listLatestStorePricesForProducts, listProducts, type MarketProduct } from "../services/marketData";
 import { buildShoppingRecommendation } from "../utils/shoppingOptimizer";
@@ -27,7 +28,7 @@ export default function useNativeShoppingPlan({
   const [message, setMessage] = React.useState<string | null>(null);
   const requestIdRef = React.useRef(0);
   const {
-    familyName, importPersonal, personalCount, reload,
+    familyName, importPersonal, personalItems, personalCount, reload, readOnly, reservePurchase,
     markStored,
     addCustomItem,
     toggleCompleted,
@@ -45,6 +46,19 @@ export default function useNativeShoppingPlan({
     removeProduct,
     syncMessage,
   } = useShoppingList(profileId);
+
+  // A personal Cart can change while another device is shopping. Refresh
+  // on return without coupling network reads to every quantity change.
+  const latestReload = React.useRef(reload);
+  latestReload.current = reload;
+  React.useEffect(() => {
+    if (!profileId || readOnly || familyName || activeTab !== "shopping") return;
+    void latestReload.current();
+    const listener = AppState.addEventListener("change", next => {
+      if (next === "active") void latestReload.current();
+    });
+    return () => listener.remove();
+  }, [activeTab, profileId, familyName, readOnly]);
 
   const productIds = React.useMemo(
     () => new Set(items.map((item) => item.productId)),
@@ -119,7 +133,7 @@ export default function useNativeShoppingPlan({
   }, [activeTab, loadPrices, loaded]);
 
   return {
-    familyName, importPersonal, personalCount, reload,
+    familyName, importPersonal, personalItems, personalCount, reload, readOnly, reservePurchase,
     profileId,
     markStored,
     addCustomItem,

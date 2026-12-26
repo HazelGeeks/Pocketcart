@@ -11,6 +11,7 @@ import Svg, {
   Stop,
   Text as SvgText,
 } from "react-native-svg";
+import { BUSINESS_TIME_ZONE } from "../../utils/businessDateTime";
 import useScopedState from "../../hooks/useScopedState";
 import {
   fitPriceChart,
@@ -81,6 +82,9 @@ export function ProductPriceTrendSection({ chart, historyLoading }: ProductPrice
           <View style={st.trendSummary}>
             <View style={st.trendSummaryPriceBlock}>
               <Text style={st.trendCaption}>Latest recorded low</Text>
+              <Text style={st.itemMeta}>{new Date(latest.observed_at).toLocaleDateString("en-CA", {
+                month: "short", day: "numeric", year: "numeric", timeZone: BUSINESS_TIME_ZONE,
+              })}</Text>
               <Text style={st.trendPrice}>{money.format(latest.value)}</Text>
             </View>
             {delta !== null ? (

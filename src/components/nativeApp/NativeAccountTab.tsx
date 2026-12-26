@@ -48,6 +48,9 @@ export function NativeAccountTab({
         loading={account.moreLoading}
         message={account.moreMessage}
         locationLabel={permissions.locationSettingsLabel}
+        locationBlocked={permissions.locationBlocked}
+        hasSavedLocation={permissions.hasSavedLocation}
+        onClearLocation={permissions.clearLocation}
         alertsEnabled={permissions.alertsEnabled}
         settingsPostalCode={onboarding.postalCode}
         onChangeSettingsPostalCode={onboarding.setPostalCode}
@@ -107,7 +110,7 @@ export function NativeAccountTab({
   }
 
   if (route === "personalize" || route === "editPreferences") {
-    if (!account.profilePreferencesLoaded) {
+    if (!account.profilePreferencesLoaded && !account.surveyDraft) {
       return (
         <View style={st.authCard}>
           <Text style={st.authDescription}>Loading your shopping profile...</Text>
@@ -115,9 +118,11 @@ export function NativeAccountTab({
       );
     }
     return (
-      <PersonalizationPanel editing={route === "editPreferences"}
+      <PersonalizationPanel key={account.profile?.id ?? account.signUpEmail}
+        editing={route === "editPreferences"}
         error={account.preferencesError}
-        initialPreferences={account.profilePreferences}
+        initialPreferences={account.surveyDraft ?? account.profilePreferences}
+        onDraftChange={account.updateSurveyDraft}
         storeOptions={storeOptions}
         saving={account.preferencesSaving}
         onSave={(next) => {

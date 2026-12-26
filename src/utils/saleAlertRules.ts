@@ -1,6 +1,7 @@
 import type { MarketProduct, MarketStorePrice } from "../services/marketData";
 import type { WatchlistItem } from "../services/watchlist";
 import { buildCanonicalSaleAlertIdentity } from "./saleAlertIdentity";
+import { compareActiveStorePrices } from "./saleSession";
 import { productDisplayName } from "./productNames";
 
 export type SaleAlertCandidate = {
@@ -41,12 +42,12 @@ export function buildSaleAlertCandidates(params: {
   for (const price of params.preferredStorePrices ?? []) {
     priceByProductAndStore.set(`${price.product_id}\u0000${price.store_id}`, price);
     const lowest = lowestPriceByProduct.get(price.product_id);
-    if (!lowest || price.price < lowest.price) {
+    if (!lowest || compareActiveStorePrices(price, lowest) < 0) {
       lowestPriceByProduct.set(price.product_id, price);
     }
     if (!favoriteStoreIdSet.has(price.store_id)) continue;
     const existing = preferredPriceByProduct.get(price.product_id);
-    if (!existing || price.price < existing.price) {
+    if (!existing || compareActiveStorePrices(price, existing) < 0) {
       preferredPriceByProduct.set(price.product_id, price);
     }
   }

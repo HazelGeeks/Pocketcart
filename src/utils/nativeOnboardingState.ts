@@ -6,6 +6,7 @@ export type NativeOnboardingState = {
   postalCode: string | null;
   locationLatitude: number | null;
   locationLongitude: number | null;
+  locationUpdatedAt?: number;
   alertsCompleted: boolean;
   alertsEnabled: boolean;
   alertsUserId?: string;
@@ -27,6 +28,9 @@ export function normalizeStoredOnboardingState(
     locationLongitude: typeof stored.locationLongitude === "number" && Number.isFinite(stored.locationLongitude)
       ? stored.locationLongitude
       : null,
+    ...(locationMode === "share" && typeof stored.locationUpdatedAt === "number" &&
+      stored.locationUpdatedAt > 0 && Number.isFinite(new Date(stored.locationUpdatedAt).getTime())
+      ? { locationUpdatedAt: stored.locationUpdatedAt } : {}),
     alertsCompleted: Boolean(stored.alertsCompleted),
     alertsEnabled: Boolean(stored.alertsEnabled),
     ...(stored.alertsEnabled && typeof stored.alertsUserId === "string" && stored.alertsUserId

@@ -8,6 +8,8 @@ import type { FreezerStorageArea } from "../utils/freezerItem";
 export default function useFreezerStorage(userId: string) {
   const family = useFamily();
   const familyId = family.family?.id ?? null;
+  const ready = family.ready && family.userId === userId;
+  const canRead = ready || (family.lastConfirmed && family.userId === userId && !familyId);
   const scope = `${userId}:${familyId ?? "personal"}`;
   const currentScope = React.useRef(scope); currentScope.current = scope;
   const generation = React.useRef(0);
@@ -18,7 +20,7 @@ export default function useFreezerStorage(userId: string) {
   const [saving, setSaving] = React.useState(false);
 
   const load = React.useCallback(async () => {
-    if (!family.ready || submitting.current) return;
+    if (!ready || submitting.current) return;
     const request = ++generation.current;
     try {
       const result = await listFreezerStorage(userId, familyId);
@@ -27,17 +29,18 @@ export default function useFreezerStorage(userId: string) {
     } catch {
       if (request === generation.current && currentScope.current === scope) setState(previous => ({ scope, units: previous.scope === scope ? previous.units : [], error: "Could not load your storage locations. Please retry." }));
     } finally { if (request === generation.current && currentScope.current === scope) setLoading(false); }
-  }, [userId, familyId, family.ready, scope]);
+  }, [userId, familyId, ready, scope]);
 
   React.useEffect(() => {
+    if (!ready) return;
     setLoading(true); void load();
     const timer = setInterval(() => { if (AppState.currentState === "active") void load(); }, 10000);
     const resume = AppState.addEventListener("change", next => { if (next === "active") void load(); });
     return () => { generation.current++; clearInterval(timer); resume.remove(); };
-  }, [load]);
+  }, [load, ready]);
 
   const save = async (name: string, area: FreezerStorageArea, creationId: string, unit?: FreezerStorageUnit, appearance?: StorageAppearance) => {
-    if (!family.ready || submitting.current) return false;
+    if (!ready || submitting.current) return false;
     submitting.current = true; generation.current++; setSaving(true);
     try {
       const result = await saveFreezerStorage({ userId, expectedFamilyId: familyId, name, area, creationId, unit, appearance });
@@ -53,7 +56,7 @@ export default function useFreezerStorage(userId: string) {
   };
 
   const remove = async (unit: FreezerStorageUnit) => {
-    if (!family.ready || submitting.current) return false;
+    if (!ready || submitting.current) return false;
     submitting.current = true; generation.current++; setDeleting(true);
     try {
       const error = await deleteFreezerStorage(userId, familyId, unit);
@@ -66,6 +69,6 @@ export default function useFreezerStorage(userId: string) {
     } finally { submitting.current = false; setDeleting(false); }
   };
 
-  return { units: family.ready && state.scope === scope ? state.units : [], error: state.scope === scope ? state.error : null,
-    loading: !family.ready || loading, saving, deleting, save, remove, reload: load };
+  return { units: canRead && state.scope === scope ? state.units : [], error: state.scope === scope ? state.error : null,
+    loading: !ready || loading, saving, deleting, save, remove, reload: load };
 }

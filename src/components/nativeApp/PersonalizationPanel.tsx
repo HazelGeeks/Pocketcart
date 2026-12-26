@@ -25,6 +25,7 @@ const FREQUENCY_OPTIONS: [ShoppingFrequency | null, string][] = [
 type PersonalizationPanelProps = {
   editing?: boolean;
   initialPreferences: ProfilePreferences;
+  onDraftChange?: (preferences: ProfilePreferences) => void;
   storeOptions: string[];
   saving: boolean;
   onSave: (preferences: ProfilePreferences) => void;
@@ -35,19 +36,22 @@ type PersonalizationPanelProps = {
 export function PersonalizationPanel({
   editing = false,
   initialPreferences,
+  onDraftChange,
   storeOptions,
   saving,
   onSave,
   error,
   onSkip,
 }: PersonalizationPanelProps) {
-  const [interests, setInterests] = React.useState(initialPreferences.interestedCategories);
-  const [frequency, setFrequency] = React.useState<ShoppingFrequency | null>(initialPreferences.shoppingFrequency);
-  const [favoriteStores, setFavoriteStores] = React.useState(initialPreferences.favoriteStores);
-
-  const toggleValue = (value: string, values: string[], setValues: (next: string[]) => void) => {
-    setValues(values.includes(value) ? values.filter((item) => item !== value) : [...values, value]);
+  const [draft, setDraft] = React.useState(initialPreferences);
+  const { interestedCategories: interests, shoppingFrequency: frequency, favoriteStores } = draft;
+  const update = (patch: Partial<ProfilePreferences>) => {
+    const next = { ...draft, ...patch, completed: false };
+    setDraft(next);
+    onDraftChange?.(next);
   };
+  const toggle = (values: string[], value: string) =>
+    values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
 
   return (
     <View style={st.personalizationPage}>
@@ -66,7 +70,7 @@ export function PersonalizationPanel({
               disabled={saving}
               label={option}
               selected={interests.includes(option)}
-              onPress={() => toggleValue(option, interests, setInterests)}
+              onPress={() => update({ interestedCategories: toggle(interests, option) })}
             />
           ))}
         </View>
@@ -80,7 +84,7 @@ export function PersonalizationPanel({
               disabled={saving}
               accessibilityRole="radio"
               accessibilityState={{ checked: frequency === value }}
-              onPress={() => setFrequency(value)}
+              onPress={() => update({ shoppingFrequency: value })}
               style={[st.surveyRadioRow, frequency === value && st.surveyRadioRowSelected]}
             >
               <View style={[st.surveyRadio, frequency === value && st.surveyRadioSelected]}>
@@ -100,7 +104,7 @@ export function PersonalizationPanel({
               disabled={saving}
               label={option}
               selected={favoriteStores.includes(option)}
-              onPress={() => toggleValue(option, favoriteStores, setFavoriteStores)}
+              onPress={() => update({ favoriteStores: toggle(favoriteStores, option) })}
             />
           ))}
         </View>
@@ -110,12 +114,7 @@ export function PersonalizationPanel({
         {error ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{error}</Text> : null}
         <Pressable
           accessibilityRole="button"
-          onPress={() => onSave({
-            interestedCategories: interests,
-            shoppingFrequency: frequency,
-            favoriteStores,
-            completed: true,
-          })}
+          onPress={() => onSave({ ...draft, completed: true })}
           style={[st.settingsButton, st.settingsButtonPrimary]}
           disabled={saving}
         >

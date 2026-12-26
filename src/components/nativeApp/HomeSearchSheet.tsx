@@ -1,6 +1,6 @@
 import React from "react";
-import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { listStores, type MarketProduct, type MarketStore } from "../../services/marketData";
 import { readRecentCatalogSearches, updateRecentCatalogSearches } from "../../services/recentCatalogSearches";
 import { marketingPalette as C } from "../../shared/design/palette";
@@ -22,6 +22,12 @@ type Props = {
 };
 
 export function HomeSearchSheet({ query, profileId, products, findSuggestionNames, favoriteStoreIds, onClose, onSearch, onStore }: Props) {
+  // The full-screen iOS modal has a separate native window. Its own safe-area
+  // view can report zero during a Dynamic Type change, so use the app's insets.
+  const insets = useSafeAreaInsets();
+  const ios = Platform.OS === "ios";
+  const { fontScale, width } = useWindowDimensions();
+  const tileWidth = Math.min(Math.max((width - 52) / 2, 72 * fontScale), 92 * Math.max(1, fontScale));
   const [draft, setDraft] = React.useState(query);
   const [recent, setRecent] = React.useState<string[]>([]);
   const [editing, setEditing] = React.useState(false);
@@ -75,7 +81,7 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
   const suggestions = searchSuggestions(
     current && !current.error ? current.names : products.map((p) => p.english_name || p.korean_name || ""),
     term,
-  );
+  ).filter((value, _, all) => all.length === 1 || value.toLowerCase() !== term.toLowerCase());
   const matchingStores = retailers.filter((retailer) => retailer.name.toLowerCase().includes(term.toLowerCase()));
   const submit = (value: string) => {
     const search = cleanSearch(value);
@@ -92,25 +98,27 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
       {items.map((retailer) => {
         const logo = getStoreLogo(retailer.store);
         return <Pressable key={retailer.name} accessibilityRole="button" accessibilityLabel={`Search products at ${retailer.name}`}
-          onPress={() => onStore(retailer.ids, retailer.name)} style={s.store}>
+          onPress={() => onStore(retailer.ids, retailer.name)} style={[s.store, { width: tileWidth }]}>
           <View style={[s.logoFrame, { backgroundColor: getStoreLogoBackground(retailer.store) ?? C.bg }]}>
             {logo ? <Image source={logo} resizeMode="contain" style={s.logo} /> : <Text style={s.action}>{getStoreInitials(retailer.store)}</Text>}
           </View>
-          <Text style={s.storeName} numberOfLines={2}>{retailer.name}</Text>
+          <Text style={s.storeName}>{retailer.name}</Text>
         </Pressable>;
       })}
     </ScrollView>
   );
   return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose} onShow={focusSearch}>
-    <SafeAreaView style={s.screen}>
+    <SafeAreaView edges={ios ? [] : undefined} style={[s.screen, ios && {
+      paddingTop: insets.top, paddingBottom: insets.bottom, paddingLeft: insets.left, paddingRight: insets.right,
+    }]}>
       {/* Android's native modal already resizes its content for the keyboard. */}
-      <KeyboardAvoidingView style={s.screen} enabled={Platform.OS === "ios"} behavior="padding">
+      <KeyboardAvoidingView style={s.screen} enabled={ios} keyboardVerticalOffset={insets.top} behavior="padding">
         <Text accessibilityRole="header" style={s.title}>Search</Text>
         <View style={s.toolbar}>
           <View style={s.field}>
             <AppIcon name="search" color={C.textMuted} size={20} />
             <TextInput ref={input} value={draft} onChangeText={setDraft} accessibilityLabel="Search products and stores"
-              placeholder="Search products and stores" placeholderTextColor={C.textMuted} autoCapitalize="none"
+              placeholder={fontScale > 1.15 || width < 375 ? "Search" : "Products or stores"} placeholderTextColor={C.textMuted} autoCapitalize="none"
               autoCorrect={false} autoComplete="off" returnKeyType="search" onSubmitEditing={() => submit(draft)} style={s.input} />
             {draft ? <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setDraft("")} style={s.button}>
               <AppIcon name="close" color={C.textMuted} size={18} />

@@ -12,14 +12,21 @@ export const homeControlStyles = StyleSheet.create({
   searchCard: {
     flex: 1,
     minHeight: 44,
-    justifyContent: "center",
-    paddingVertical: 6,
+    flexDirection: "row",
+    alignItems: "center",
     borderRadius: 13,
     borderWidth: 1,
     borderColor: C.line,
     backgroundColor: C.white,
+  },
+  homeSearchPrompt: {
+    flex: 1,
+    minHeight: 44,
+    justifyContent: "center",
+    paddingVertical: 6,
     paddingHorizontal: 12,
   },
+  homeClearSearch: { width: 44, height: 44, alignItems: "center", justifyContent: "center" },
   dealSearchRow: {
     gap: 6,
   },

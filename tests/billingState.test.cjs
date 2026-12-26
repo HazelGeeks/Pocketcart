@@ -27,3 +27,27 @@ test('failed account plan verification is unknown rather than General',async()=>
  const h=billingHookHarness(service({verifyBillingAccess:async()=>{throw Error('offline')}}));
  const state=await h.render('user-a');assert.equal(state.planStatus,'unknown');h.unmount();
 });
+
+test('checking, failed, inactive and pending verification remain distinct',async()=>{
+ let finish;
+ const h=billingHookHarness(service({verifyBillingAccess:()=>new Promise(resolve=>finish=resolve)}));
+ assert.match((await h.render('a')).statusLabel,/Checking/);
+ finish(false);
+ assert.match((await h.render('a')).statusLabel,/No active/);
+ h.unmount();
+ const offline=billingHookHarness(service({loadBilling:async()=>{throw Error('offline')}}));
+ assert.match((await offline.render('a')).statusLabel,/Could not verify/);
+ offline.unmount();
+ const restored={entitlements:{active:{pocketcart_plus:{willRenew:true}}}};
+ for(const storeInfo of [info,restored]){
+  const pending=billingHookHarness(service({restoreBillingPurchases:async()=>restored,loadBilling:async()=>({info:storeInfo,packages:[]})}));
+  await (await pending.render('a')).restore();
+  const result=await pending.render('a');
+  assert.equal(result.storeActive,true);
+  assert.equal(result.isPlus,false);
+  assert.equal(result.planStatus,'unknown');
+  assert.match(result.statusLabel,/verification is pending/);
+  assert.doesNotMatch(result.message??'',/No active/);
+  pending.unmount();
+ }
+});

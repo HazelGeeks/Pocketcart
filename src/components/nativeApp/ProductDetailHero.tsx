@@ -10,6 +10,12 @@ import type { ProductPriceView } from "./productDetailData";
 
 type ProductDetailHeroProps = {
   alertEnabled: boolean;
+  alertStore: string;
+  trackedStore?: string;
+  pushEnabled: boolean;
+  onOpenAlertSettings: () => void;
+  priceUnavailable?: boolean;
+  priceCheckedAt?: number | null;
   onManageAlerts: () => void;
   product: MarketProduct;
   priceView: ProductPriceView;
@@ -21,7 +27,7 @@ type ProductDetailHeroProps = {
   onOpenStore: () => void;
 };
 
-export function ProductDetailHero({ product, priceView, ...actions }: ProductDetailHeroProps) {
+export function ProductDetailHero({ product, priceView, priceUnavailable, priceCheckedAt, ...actions }: ProductDetailHeroProps) {
   const {
     currentPrice,
     priceDelta,
@@ -32,7 +38,7 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
     storeLine,
     decisionText,
   } = priceView;
-  const displayName = product.english_name?.trim() || "Unnamed product";
+  const displayName = product.english_name?.trim() || product.korean_name?.trim() || "Unnamed product";
 
   return (
     <View style={st.productHeroCard}>
@@ -40,7 +46,7 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
         <Image
           source={{ uri: product.thumbnail_url }}
           style={st.productHeroImage}
-          resizeMode="cover"
+          resizeMode="contain"
         />
       ) : (
         <View style={st.productHeroPlaceholder}>
@@ -54,11 +60,11 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
       <View style={st.productHeroBody}>
         <View style={st.productHeroTitleRow}>
           <View style={st.productHeroTitleBlock}>
-            <Text style={st.productHeroName} numberOfLines={2}>
+            <Text style={st.productHeroName}>
               {displayName}
             </Text>
           </View>
-          {currentPrice !== null ? (
+          {!priceUnavailable && currentPrice !== null ? (
             <Text style={st.productHeroDecision}>
               {hasTrend
                 ? isDropping
@@ -71,12 +77,14 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
           ) : null}
         </View>
 
-        {currentPrice === null ? (
+        {priceUnavailable ? (
+          <Text style={st.productDecisionText}>Current price unavailable.</Text>
+        ) : currentPrice === null ? (
           <Text style={st.productDecisionText}>No active sale. You can still add this item to your cart or set a price alert.</Text>
         ) : (
           <>
-            <Text style={st.productHeroStore} numberOfLines={1}>
-              {storeLine}
+            <Text style={st.productHeroStore}>
+              {priceView.bestStoreName ?? storeLine}
             </Text>
 
             <View style={st.productHeroPriceRow}>
@@ -115,6 +123,11 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
           </>
         )}
 
+        {priceCheckedAt ? (
+          <Text style={st.itemMeta}>Last checked {new Date(priceCheckedAt).toLocaleString("en-CA", {
+            month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
+          })}</Text>
+        ) : null}
         <ProductDetailActions {...actions} />
       </View>
     </View>
@@ -122,7 +135,8 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
 }
 
 export function ProductDetailActions({
-  addSubmitting, alertEnabled, isInShoppingList, onAddToShoppingList, onAddToWatchlist,
+  addSubmitting, alertEnabled, alertStore, trackedStore, pushEnabled, onOpenAlertSettings,
+  isInShoppingList, onAddToShoppingList, onAddToWatchlist,
   onManageAlerts, canOpenStore, onOpenStore,
 }: Omit<ProductDetailHeroProps, "product" | "priceView">) {
   return (
@@ -159,9 +173,15 @@ export function ProductDetailActions({
           </Pressable>
         ) : null}
       </View>
+      <Text style={st.shoppingFootnote}>{alertEnabled ? "Tracking" : "Track sales at"} {trackedStore ?? alertStore}</Text>
       <Pressable accessibilityRole="button" disabled={addSubmitting} onPress={alertEnabled ? onManageAlerts : onAddToWatchlist} style={st.shoppingAddButton}>
         <Text style={st.shoppingRefreshText}>{addSubmitting ? "Enabling…" : alertEnabled ? "Alert enabled · Manage" : "Notify me when on sale"}</Text>
       </Pressable>
+      {alertEnabled && !pushEnabled ? (
+        <Pressable accessibilityRole="button" onPress={onOpenAlertSettings} style={st.shoppingAddButton}>
+          <Text style={st.shoppingRefreshText}>In-app alerts only · Open notification settings</Text>
+        </Pressable>
+      ) : null}
     </>
   );
 }

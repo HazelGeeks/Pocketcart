@@ -17,6 +17,7 @@ import type {
 type SetState<T> = React.Dispatch<React.SetStateAction<T>>;
 
 type Options = {
+  verification?: { email: string; route: NativeAccountRoute; fromFeed: boolean };
   loadWatchlist: (keepMessage?: boolean) => Promise<void>;
   onOpenMore: () => void;
   setAccountRoute: SetState<NativeAccountRoute>;
@@ -30,6 +31,9 @@ type Options = {
 
 export default function useNativeAccountLinks(options: Options) {
   const handledUrlsRef = React.useRef<Set<string>>(new Set());
+  // A user can skip the survey while the verification request is in flight.
+  const currentVerification = React.useRef(options.verification);
+  currentVerification.current = options.verification;
   const {
     loadWatchlist,
     onOpenMore,
@@ -47,22 +51,32 @@ export default function useNativeAccountLinks(options: Options) {
 
     handledUrlsRef.current.add(url);
     setMoreLoading(true);
-    const { data, error } = await completeAuthSessionFromUrl(url);
+    const { data, error } = await completeAuthSessionFromUrl(url).catch(() => ({
+      data: { handled: true, profile: null, type: null },
+      error: "Could not open the link. Check your connection and try again.",
+    }));
     setMoreLoading(false);
     if (!data.handled) return;
 
-    onOpenMore();
-    setAuthMode("signIn");
-    if (error) {
-      setAccountRoute("settings");
+    const pending = currentVerification.current;
+    const inSignup = pending?.route === "personalize" || pending?.route === "verify";
+    if (error && !data.profile) {
+      if (!inSignup) {
+        onOpenMore();
+        setAccountRoute("settings");
+      }
       setMoreMessage(error);
-      showToast("Unable to complete sign in.");
+      showToast(inSignup ? "Could not verify your email. Try a new link." : "Unable to complete sign in.");
       return;
     }
 
+    const callbackKind = classifyAuthCallbackType(data.type);
+    const sameSignup = pending && (data.type === "signup" || !data.type)
+      && pending.email && pending.email === data.profile?.email?.trim().toLowerCase();
+    if (!sameSignup || (!inSignup && !pending?.fromFeed)) onOpenMore();
+    setAuthMode("signIn");
     setProfile(data.profile);
     setPendingEmailVerification(false);
-    const callbackKind = classifyAuthCallbackType(data.type);
     if (callbackKind === "passwordRecovery") {
       setAccountRoute("resetPassword");
       setMoreMessage(null);
@@ -70,10 +84,11 @@ export default function useNativeAccountLinks(options: Options) {
       return;
     }
 
-    const verifiedEmail = callbackKind === "emailVerification";
-    setAccountRoute("settings");
+    const verifiedEmail = callbackKind === "emailVerification" || sameSignup;
+    setAccountRoute(sameSignup && inSignup ? "personalize" : "settings");
     setMoreMessage(
-      verifiedEmail ? "Email verified. You're signed in." : "Signed in successfully.",
+      error ? "Signed in. Profile sync is pending." :
+        verifiedEmail ? "Email verified. You're signed in." : "Signed in successfully.",
     );
     showToast(verifiedEmail ? "Email verified." : "Signed in.");
     await loadWatchlist(true);

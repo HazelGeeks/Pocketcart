@@ -13,7 +13,7 @@ export default function useBilling(userId: string | null) {
   const currentUser = React.useRef(userId); currentUser.current = userId;
   const generation = React.useRef(0);
   const operating = React.useRef(false);
-  const refresh = React.useCallback(async () => {
+  const refresh = React.useCallback(async (received?: CustomerInfo) => {
     if (currentUser.current !== userId) return;
     const request = ++generation.current;
     setMessage(null); setLoading(true);
@@ -29,6 +29,11 @@ export default function useBilling(userId: string | null) {
       }
       try { isPlus = await verifyBillingAccess(); } catch (error) { warning = billingError(error); }
       if (request !== generation.current || currentUser.current !== userId) return;
+      // The store's restore response may be newer than the following status lookup.
+      if (received?.entitlements.active[PLUS_ENTITLEMENT] && !result.info?.entitlements.active[PLUS_ENTITLEMENT]) {
+        result.info = received;
+      }
+      if (isPlus === false && (warning || result.info?.entitlements.active[PLUS_ENTITLEMENT])) isPlus = null;
       setSnapshot({ ...result, owner: userId, isPlus }); setMessage(warning);
       return warning ? null : isPlus;
     } catch (error) {
@@ -54,11 +59,12 @@ export default function useBilling(userId: string | null) {
     if (!userId || operating.current || loading) return;
     operating.current = true; setBusy(true); setMessage(null);
     try {
-      if (action === "purchase") await purchaseBillingPackage(userId, packageId ?? "");
-      else if (action === "restore") await restoreBillingPurchases(userId);
+      let received: CustomerInfo | undefined;
+      if (action === "purchase") received = await purchaseBillingPackage(userId, packageId ?? "");
+      else if (action === "restore") received = await restoreBillingPurchases(userId);
       else await manageBillingSubscription(userId);
       if (currentUser.current !== userId) return;
-      const active = await refresh();
+      const active = await refresh(received);
       if (currentUser.current === userId && active === false) setMessage(action === "restore"
         ? "No active Plus subscription was found for this account."
         : action === "purchase" ? "Purchase received. Please refresh your subscription status shortly." : null);
@@ -67,7 +73,14 @@ export default function useBilling(userId: string | null) {
   };
   const state = snapshot?.owner === userId ? snapshot : null;
   const entitlement = state?.info?.entitlements.active[PLUS_ENTITLEMENT];
+  const statusLabel = !userId ? "Sign in to check your subscription."
+    : loading || busy || (!state && !message) ? "Checking your subscription…"
+    : state?.isPlus ? "Your subscription is active."
+    : entitlement ? "Purchase found. Subscription verification is pending."
+    : state?.isPlus === false ? "No active subscription."
+    : "Could not verify your subscription. Refresh to try again.";
   return {
+    statusLabel,
     planStatus: state?.isPlus === true ? "plus" as const : state?.isPlus === false ? "general" as const : "unknown" as const,
     configured: billingConfigured, purchasesEnabled, isPlus: state?.isPlus ?? false,
     storeActive: Boolean(entitlement), expirationDate: entitlement?.expirationDate ?? null,

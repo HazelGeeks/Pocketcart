@@ -301,3 +301,19 @@ test("client and scheduled paths use one canonical ISO sale identity", () => {
   assert.equal(clientAlert.saleEndsAt, scheduledIdentity.saleEndsAt);
   assert.deepEqual(edgeIdentity, scheduledIdentity);
 });
+
+test("overlapping sessions follow the scheduled selection for explicit, favorite and all-store tracking", () => {
+  const rows = [
+    { store_id: "A", valid_from: "2026-07-23T07:00:00Z", price: 2 },
+    { store_id: "B", valid_from: "2026-07-24T07:00:00Z", price: 4 },
+    { store_id: "C", valid_from: "2026-07-24T07:00:00Z", price: 3 },
+  ].map(row => ({ ...row, product_id: "p", observed_at: row.valid_from, valid_to: null }));
+  for (const [store_id, favoriteStoreIds, expected] of [[null, [], "C"], [null, ["A","B"], "B"], ["A", ["C"], "A"]]) {
+    const [candidate] = buildSaleAlertCandidates({
+      watchlistItems: [{ id: "w", product_id: "p", store_id }],
+      products: [{ id: "p", english_name: "Produce" }],
+      preferredStorePrices: rows, favoriteStoreIds,
+    });
+    assert.equal(candidate.storeId, expected);
+  }
+});

@@ -60,6 +60,8 @@ export const settingsStyles = StyleSheet.create({
     backgroundColor: C.primaryGhost,
   },
   settingsCurrentLocationButtonText: {
+    flexShrink: 1,
+    textAlign: "center",
     color: C.primaryDeep,
     fontSize: 13,
     fontFamily: F.bold,

@@ -39,7 +39,7 @@ type Props = {
   receipts: Receipt[];
   startCamera: boolean;
   onClose: () => void;
-  onSaved: () => void;
+  onSaved: (receipt: Receipt) => void;
 };
 export function ReceiptEditor({
   userId,
@@ -128,8 +128,8 @@ export function ReceiptEditor({
     setBusy("save");
     setError(null);
     try {
-      await saveReceipt({ id, userId, values, photo, existing });
-      onSaved();
+      const saved = await saveReceipt({ id, userId, values, photo, existing });
+      onSaved(saved);
     } catch (e) {
       setError(receiptError(e));
     } finally {

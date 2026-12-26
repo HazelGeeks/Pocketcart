@@ -31,7 +31,7 @@ test('Cart stacks both summary and rows when large text needs more width', () =>
     '../../hooks/useScopedState': (_scope, value) => [value],
     '../../contexts/FamilyContext': { useFamily: () => ({}) },
     '../../screens/nativeAppStyles': { st: {} },
-    './ShoppingFreezerSheet': {}, './ShoppingListComposer': {},
+    './PersonalCartImport': {}, './ShoppingFreezerSheet': {}, './ShoppingListComposer': {},
     './CartSummary': { CartSummary }, './ShoppingListGroups': { ShoppingListGroups: 'Groups' },
   });
   const items = [{ name: 'Apples' }, { name: 'Bananas' }];

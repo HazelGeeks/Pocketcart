@@ -20,9 +20,15 @@ type Props = {
 };
 
 export function ShoppingListGroups(props: Props) {
-  const [showCompleted, setShowCompleted] = React.useState(false);
+  const [showCompleted, setShowCompleted] = React.useState(true);
   const pending = props.items.filter((item) => !item.completed);
   const completed = props.items.filter((item) => item.completed);
+  const previous = React.useRef(completed.map(item => item.productId));
+  React.useEffect(() => {
+    const ids = props.items.filter(item => item.completed).map(item => item.productId);
+    if (ids.some(id => !previous.current.includes(id))) setShowCompleted(true);
+    previous.current = ids;
+  }, [props.items]);
   const row = (item: ShoppingListItem) => <ShoppingBasketRow stacked={props.stacked} horizontalPad={props.horizontalPad} key={item.productId} item={item}
     plan={props.plan} loading={props.loading} onChangeQuantity={props.onChangeQuantity}
     onRemove={props.onRemove} onAddToFreezer={props.onAddToFreezer} onToggleCompleted={(id) => {

@@ -5,6 +5,7 @@ type NativeAppOnboardingProps = {
   visible: boolean;
   step: "location" | "alerts";
   locationPostalCode: string;
+  locationBlocked?: boolean;
   signedIn: boolean;
   requesting?: boolean;
   message?: string | null;
@@ -17,7 +18,7 @@ type NativeAppOnboardingProps = {
 };
 
 export function NativeAppOnboarding({
-  visible, step, locationPostalCode, signedIn, requesting = false, message, onChangePostalCode,
+  visible, step, locationPostalCode, locationBlocked, signedIn, requesting = false, message, onChangePostalCode,
   onShareLocation, onSetPostalLocation, onSkipLocation, onSignIn, onFinish,
 }: NativeAppOnboardingProps) {
   if (!visible) return null;
@@ -59,7 +60,9 @@ export function NativeAppOnboarding({
               <Pressable accessibilityRole="button" disabled={requesting}
                 onPress={() => { Keyboard.dismiss(); onShareLocation(); }}
                 style={[st.authBtn, st.authBtnSecondary, st.onboardingBtn]}>
-                <Text style={st.authBtnSecondaryText}>{requesting ? "Locating…" : "Use my current location"}</Text>
+                <Text style={st.authBtnSecondaryText}>
+                  {locationBlocked ? "Open Settings" : requesting ? "Locating…" : "Use my current location"}
+                </Text>
               </Pressable>
             ) : null}
           </View>

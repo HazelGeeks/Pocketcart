@@ -60,7 +60,7 @@ test("alert product ignores old tab requests and late unmounted responses", asyn
 });
 
 test("freezer reminders refresh on family changes and clean up prior listeners", async () => {
-  let family = { ready: true, family: { id: "family-a" } };
+  let family = { sessionReady: false, userId: null, ready: false, family: null };
   const refreshes = [];
   let removals = 0;
   const listener = () => ({ remove() { removals++; } });
@@ -72,20 +72,26 @@ test("freezer reminders refresh on family changes and clean up prior listeners",
       "react-native": { Platform: { OS: "ios" }, AppState: { addEventListener: listener } },
       "expo-notifications": { addNotificationResponseReceivedListener: listener,
         getLastNotificationResponseAsync: async () => null },
-      "../services/freezerNotifications": { setFreezerReminderUser: async () => {},
-        refreshFreezerReminders: async user => refreshes.push(user) },
+      "../services/freezerNotifications": { setFreezerReminderUser: async (user, ready) => refreshes.push([user, ready]),
+        refreshFreezerReminders: async () => {} },
     }).default;
-    return () => hook("alice", open);
+    return () => hook(family.userId, open);
   });
   await harness.render();
-  assert.deepEqual(refreshes, ["alice"]);
-  family = { ready: true, family: { id: "family-a" } };
+  assert.deepEqual(refreshes, [], "unresolved session must never trigger logout cleanup");
+  family = { sessionReady: true, userId: "alice", ready: true, family: { id: "family-a" } };
+  await harness.render();
+  assert.deepEqual(refreshes, [["alice", true]]);
+  family = { ...family, family: { id: "family-a" } };
   await harness.render();
   assert.equal(refreshes.length, 1);
-  family = { ready: true, family: { id: "family-b" } };
+  family = { ...family, family: { id: "family-b" } };
   await harness.render();
   assert.equal(refreshes.length, 2);
   assert.equal(removals, 2);
+  family = { sessionReady: true, userId: null, ready: false, family: null };
+  await harness.render();
+  assert.deepEqual(refreshes.at(-1), [null, false]);
   harness.unmount();
   assert.equal(removals, 4);
 });

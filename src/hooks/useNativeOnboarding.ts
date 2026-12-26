@@ -1,5 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React from "react";
+import { AppState } from "react-native";
+import { readLocationAccess, type LocationAccess } from "../services/nativePermissions";
 import {
   normalizeStoredOnboardingState,
   type NativeOnboardingState,
@@ -27,12 +29,37 @@ export default function useNativeOnboarding() {
   const [step, setStep] = React.useState<OnboardingStep>("location");
   const [postalCode, setPostalCode] = React.useState("");
   const [message, setMessage] = React.useState<string | null>(null);
+  const [locationAccess, updateAccess] = React.useState<LocationAccess>("unknown");
+  const accessRequest = React.useRef(0);
+  const setLocationAccess = React.useCallback((next: LocationAccess) => {
+    accessRequest.current++;
+    updateAccess(next);
+  }, []);
 
-  const persist = React.useCallback(async (nextState: NativeOnboardingState) => {
+  React.useEffect(() => {
+    const check = () => {
+      const request = ++accessRequest.current;
+      void readLocationAccess().then(access => {
+        if (request === accessRequest.current) updateAccess(access);
+      });
+    };
+    check();
+    const subscription = AppState.addEventListener("change", next => {
+      if (next === "active") check();
+      else if (next === "background") setLocationAccess("unknown");
+    });
+    return () => { subscription.remove(); accessRequest.current++; };
+  }, [setLocationAccess]);
+
+  const persist = React.useCallback(async (nextState: NativeOnboardingState, requireSave = false) => {
+    const write = AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(nextState))
+      .then(() => true).catch(() => false);
+    // Keep the "Remove" action available if a requested deletion fails.
+    if (requireSave && !await write) return false;
     setState(nextState);
     setPostalCode(nextState.postalCode ?? "");
     setMessage(null);
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)).catch(() => {});
+    return write;
   }, []);
 
   React.useEffect(() => {
@@ -79,6 +106,11 @@ export default function useNativeOnboarding() {
   }, []);
 
   return {
+    locationAccess,
+    setLocationAccess,
+    mapState: state.locationMode === "share" && locationAccess !== "granted"
+      ? { ...state, locationLatitude: null, locationLongitude: null }
+      : state,
     message,
     persist,
     postalCode,

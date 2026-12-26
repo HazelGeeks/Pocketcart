@@ -68,7 +68,10 @@ test('local persistence failures are visible instead of claiming the list was sa
   const storage = memoryStorage();
   storage.setItem = async () => { throw Error('Disk full'); };
   const harness = shoppingHookHarness(storage);
+  const first = await harness.render();
+  assert.equal(await first.addCustomItem('Milk'), false);
   const list = await harness.render();
+  assert.equal(list.items.length, 0);
   assert.match(list.syncMessage, /Couldn't save/);
   harness.unmount();
 });

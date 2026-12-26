@@ -44,20 +44,24 @@ function ReceiptsAccount({ userId }: { userId: string }) {
   const [anchor, setAnchor] = React.useState(receiptDate);
   const [query, setQuery] = React.useState("");
   const [detail, setDetail] = React.useState<Receipt | null>(null);
+  const [savedReceipt, setSavedReceipt] = React.useState<Receipt | null>(null);
   const [editor, setEditor] = React.useState<{ existing?: Receipt; camera: boolean } | null>(null);
   const filtered = receiptsForPeriod(receipts, period, anchor);
   const totals = receiptTotals(filtered);
   const search = query.trim().toLowerCase();
-  const rows = filtered.filter(
-    (r) =>
-      !search ||
-      `${r.store_name} ${r.items.map((i) => i.name).join(" ")}`.toLowerCase().includes(search),
-  );
+  const matches = (r: Receipt) => !search ||
+    `${r.store_name} ${r.items.map((i) => i.name).join(" ")}`.toLowerCase().includes(search);
+  const rows = filtered.filter(matches);
   const [visibleCount, setVisibleCount] = useScopedState(JSON.stringify([period, anchor, query]), 30);
 
-  const changed = () => {
+  const changed = (saved?: Receipt) => {
     setEditor(null);
     setDetail(null);
+    setSavedReceipt(saved ?? null);
+    if (saved) {
+      setAnchor(saved.purchased_on);
+      if (!matches(saved)) setQuery("");
+    }
     void refresh();
   };
   return (
@@ -171,6 +175,17 @@ function ReceiptsAccount({ userId }: { userId: string }) {
         secondary
         onPress={() => setEditor({ camera: false })}
       />
+      {savedReceipt ? (
+        <View style={rs.card}>
+          <Text accessibilityLiveRegion="polite" style={rs.text}>
+            Receipt saved · {savedReceipt.store_name} · {savedReceipt.purchased_on}
+          </Text>
+          <ReceiptButton label="View saved receipt" secondary onPress={() => {
+            setDetail(savedReceipt);
+            setSavedReceipt(null);
+          }} />
+        </View>
+      ) : null}
       <View style={rs.between}>
         <Text style={rs.title}>Receipt history</Text>
         <Text style={rs.muted}>{rows.length}</Text>

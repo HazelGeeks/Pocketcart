@@ -2,15 +2,30 @@ import * as Location from "expo-location";
 import { Platform } from "react-native";
 
 type PermissionStatus = "granted" | "denied" | "unsupported";
+export type LocationAccess = "granted" | "blocked" | "prompt" | "unknown";
 
 export type GeoPermissionResult = {
   granted: boolean;
   status: PermissionStatus;
   latitude?: number;
   longitude?: number;
+  locatedAt?: number;
+  blocked?: boolean;
   message?: string;
   source?: string;
 };
+
+// A passive check, including on return from Settings, must never trigger a prompt.
+export async function readLocationAccess(): Promise<LocationAccess> {
+  if (Platform.OS !== "ios" && Platform.OS !== "android") return "unknown";
+  try {
+    const permission = await Location.getForegroundPermissionsAsync();
+    if (permission.granted) return "granted";
+    return permission.canAskAgain === false ? "blocked" : "prompt";
+  } catch {
+    return "unknown";
+  }
+}
 
 const fallbackMessage = {
   locationUnsupported: "Location is not available in this build. Use postal code instead.",
@@ -104,23 +119,19 @@ async function requestNativeCurrentPosition(): Promise<GeoPermissionResult> {
         granted: false,
         status: permission.canAskAgain === false ? "unsupported" : "denied",
         source: "expo-location",
+        blocked: permission.canAskAgain === false,
         message:
           permission.canAskAgain === false
-            ? "Location permission permanently denied. Open app settings and allow location."
+            ? "Location access is off. Allow it in Settings or use a postal code."
             : fallbackMessage.locationDenied,
       };
     }
 
-    const lastKnownPosition = await Location.getLastKnownPositionAsync({
-      maxAge: 10 * 60 * 1000,
-      requiredAccuracy: 3000,
+    // An explicit refresh should obtain a new fix, not re-save cached coordinates.
+    const position = await Location.getCurrentPositionAsync({
+      accuracy: Location.Accuracy.Balanced,
+      mayShowUserSettingsDialog: true,
     });
-    const position =
-      lastKnownPosition ??
-      (await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
-        mayShowUserSettingsDialog: true,
-      }));
 
     return {
       granted: true,
@@ -128,6 +139,7 @@ async function requestNativeCurrentPosition(): Promise<GeoPermissionResult> {
       source: "expo-location",
       latitude: position.coords.latitude,
       longitude: position.coords.longitude,
+      locatedAt: position.timestamp,
       message: `Location found (${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)})`,
     };
   } catch (error) {

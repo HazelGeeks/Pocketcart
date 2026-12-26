@@ -22,7 +22,10 @@ function sortItems(items: MyFreezerItem[]): MyFreezerItem[] {
 
 export default function useMyFreezer(userId: string) {
   const family = useFamily();
-  const scope = `${userId}:${family.family?.id ?? "personal"}`;
+  const familyId = family.family?.id ?? null;
+  const scope = `${userId}:${familyId ?? "personal"}`;
+  const ready = family.ready && family.userId === userId;
+  const canRead = ready || (family.lastConfirmed && family.userId === userId && !familyId);
   const currentScope = React.useRef(scope); currentScope.current = scope;
   const requestId = React.useRef(0);
   const [loadedScope, setLoadedScope] = React.useState<string | null>(null);
@@ -33,28 +36,29 @@ export default function useMyFreezer(userId: string) {
   const [message, setMessage] = React.useState<string | null>(null);
 
   const load = React.useCallback(async (quiet = false) => {
-    if (!family.ready) return;
+    if (!ready) return;
     const request = ++requestId.current;
     if (!quiet) setLoading(true);
     try {
-      const result = await listMyFreezerItems(userId);
+      const result = await listMyFreezerItems(userId, familyId);
       if (currentScope.current !== scope || request !== requestId.current) return;
       if (!result.error) { setItems(sortItems(result.data)); setLoadedScope(scope); }
       if (!quiet || result.error) setMessage(result.error);
     } catch { if (currentScope.current === scope) setMessage("Could not refresh My Freezer."); }
     finally { if (currentScope.current === scope && request === requestId.current) setLoading(false); }
-  }, [userId, scope, family.ready]);
+  }, [userId, scope, ready, familyId]);
 
   React.useEffect(() => {
-    setItems([]); setMessage(null); setLoading(true);
+    if (!ready) return;
+    setMessage(null);
     void load();
     const timer = setInterval(() => { if (AppState.currentState === "active") void load(true); }, 10000);
     const resume = AppState.addEventListener("change", state => { if (state === "active") void load(true); });
     return () => { requestId.current++; clearInterval(timer); resume.remove(); };
-  }, [load]);
+  }, [load, ready]);
 
   const save = React.useCallback(async (draft: FreezerItemDraft, itemId?: string, expectedUpdatedAt?: string) => {
-    if (!family.ready) return false;
+    if (!ready) { setMessage("Reconnect before saving your food."); return false; }
     requestId.current++;
     setSaving(true);
     try {
@@ -76,10 +80,10 @@ export default function useMyFreezer(userId: string) {
       if (currentScope.current === scope) setMessage("Could not confirm this change. Refresh My Freezer before trying again.");
       return false;
     } finally { setSaving(false); }
-  }, [userId, scope, family.ready, family.family?.id]);
+  }, [userId, scope, ready, family.family?.id]);
 
   const remove = React.useCallback(async (itemId: string) => {
-    if (!family.ready) return false;
+    if (!ready) { setMessage("Reconnect before removing food."); return false; }
     requestId.current++;
     setDeletingId(itemId);
     try {
@@ -97,7 +101,8 @@ export default function useMyFreezer(userId: string) {
       if (currentScope.current === scope) setMessage("Could not confirm removal. Refresh My Freezer before trying again.");
       return false;
     } finally { setDeletingId(null); }
-  }, [userId, scope, family.ready]);
+  }, [userId, scope, ready]);
 
-  return { deletingId, items: family.ready && loadedScope === scope ? items : [], load: () => load(), loading, message, remove, save, saving, setMessage };
+  return { deletingId, items: canRead && loadedScope === scope ? items : [], load: () => load(),
+    loading: ready && loading, message, remove, save, saving, setMessage };
 }

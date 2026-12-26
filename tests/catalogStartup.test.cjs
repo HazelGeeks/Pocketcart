@@ -56,6 +56,7 @@ test("submitted suggestions preserve punctuation in both literal catalog RPC par
   const names = ["Peeled Garlic (5 lb)", "Milk 2%", "A/B, C", "Baker's Bread", "우유 (1 L)"];
   const { service } = harness();
   const { listHomeCatalogPage } = sourceModule("src/services/marketData/homePage.ts", {
+    "../../utils/catalogSearch": sourceModule("src/utils/catalogSearch.ts", {}),
     "../../utils/homeProductSort": {},
     "../supabaseClient": { hasSupabaseEnv: true, supabase: {
       async rpc(name, { p_search, p_input }) {

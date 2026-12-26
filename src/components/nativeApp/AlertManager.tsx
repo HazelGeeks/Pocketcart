@@ -9,7 +9,7 @@ import { CartProductThumbnail } from "./CartProductThumbnail";
 
 export function AlertManager({ items, removingId, onRemove, onOpenProduct }: {
   items: WatchlistItem[]; removingId: string | null;
-  onRemove: (id: string) => Promise<string | null>; onOpenProduct: (id: string) => void;
+  onRemove: (id: string) => Promise<string | null>; onOpenProduct: (id: string, isCurrent?: () => boolean, storeId?: string | null) => void;
 }) {
   const [open, setOpen] = React.useState(false);
   const [failure, setFailure] = React.useState<{ id: string; message: string } | null>(null);
@@ -42,9 +42,10 @@ export function AlertManager({ items, removingId, onRemove, onOpenProduct }: {
           <CartProductThumbnail uri={product?.thumbnail_url} name={name} category={product?.category ?? undefined} />
           <View style={{ flex: 1, gap: 4 }}>
             <Pressable accessibilityRole="button" disabled={!item.product_id || Boolean(removingId)} onPress={() => {
-              if (item.product_id) { setOpen(false); onOpenProduct(item.product_id); }
+              if (item.product_id) { setOpen(false); onOpenProduct(item.product_id, undefined, item.store_id); }
             }}>
               <Text style={st.shoppingProductName}>{name}</Text>
+              <Text style={st.shoppingFootnote}>{item.store_id ? item.store : "All stores"}</Text>
             </Pressable>
             {failure?.id === item.id ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{failure.message}</Text> : null}
           </View>

@@ -80,8 +80,8 @@ export default function useNativeStoreMap({
     mapRef.current?.animateToRegion(region, 220);
   }, [region]);
   React.useEffect(() => {
-    if (userLocation) setFocusMode("user");
-  }, [userLocation]);
+    if (userLocation && !selected && !query) setFocusMode("user");
+  }, [userLocation, selected, query]);
   React.useEffect(() => {
     if (!filteredStores.some((store) => store.id === focusedStoreId)) {
       setFocusedStoreId(filteredStores[0]?.id ?? "");

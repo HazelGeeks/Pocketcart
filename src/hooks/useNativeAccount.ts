@@ -19,6 +19,8 @@ import useProfilePreferences from "./useProfilePreferences";
 export type { NativeAccountRoute, NativeAuthMode } from "./nativeAccountTypes";
 
 type Options = {
+  sessionProfile?: UserProfile | null;
+  familyReady?: boolean;
   activeTab: NativeTabId;
   clearWatchlist: () => void;
   loadWatchlist: (keepMessage?: boolean) => Promise<void>;
@@ -27,7 +29,14 @@ type Options = {
 };
 
 export default function useNativeAccount(options: Options) {
-  const [profile, setProfile] = React.useState<UserProfile | null>(null);
+  const [remoteProfile, setProfile] = React.useState<UserProfile | null>(null);
+  const { sessionProfile } = options;
+  // A transient profile lookup failure does not mean the local session signed out.
+  const profile = sessionProfile === undefined || remoteProfile?.id === sessionProfile?.id
+    ? remoteProfile : sessionProfile;
+  const sessionId = sessionProfile?.id;
+  const profileRequest = React.useRef(0);
+  const retryProfile = React.useRef(false);
   const [accountRoute, setAccountRoute] = React.useState<NativeAccountRoute>("settings");
   const [moreLoading, setMoreLoading] = React.useState(false);
   const [moreMessage, setMoreMessage] = React.useState<string | null>(null);
@@ -46,6 +55,15 @@ export default function useNativeAccount(options: Options) {
   const [preferencesError, setPreferencesError] = React.useState<string | null>(null);
   const [preferencesSaving, setPreferencesSaving] = React.useState(false);
   const [pendingEmailVerification, setPendingEmailVerification] = React.useState(false);
+  // Unsaved answers live only for this visit, across the guest -> verified profile reload.
+  const draft = React.useRef<{ owner: string; answers: ProfilePreferences } | null>(null);
+  const verificationEmail = pendingEmailVerification ? signUpEmail.trim().toLowerCase() : "";
+  const surveyOwner = accountRoute === "personalize"
+    ? profile?.email?.trim().toLowerCase() || profile?.id || verificationEmail
+    : null;
+  React.useEffect(() => {
+    if (!surveyOwner || draft.current?.owner !== surveyOwner) draft.current = null;
+  }, [surveyOwner]);
 
   const billing = useBilling(profile?.id ?? null);
   const preferences = useProfilePreferences(
@@ -58,23 +76,33 @@ export default function useNativeAccount(options: Options) {
       setProfile(null);
       return;
     }
+    const request = ++profileRequest.current;
     setMoreLoading(true);
-    const { data, error } = await getCurrentUserProfile();
-    setProfile(data);
+    const { data, error } = await getCurrentUserProfile().catch(() => ({
+      data: null, error: "Couldn’t refresh your profile. Check your connection and try again.",
+    }));
+    if (request !== profileRequest.current) return;
+    retryProfile.current = Boolean(error);
+    if (data || !error) setProfile(data);
     setMoreLoading(false);
     if (error) setMoreMessage(error);
     else if (!keepMessage) setMoreMessage(null);
   }, []);
 
   React.useEffect(() => {
-    void loadProfile();
-  }, [loadProfile]);
+    if (sessionId || options.sessionProfile === undefined) void loadProfile();
+    else { setProfile(null); setMoreLoading(false); }
+    return () => { profileRequest.current++; };
+  }, [loadProfile, sessionId, options.sessionProfile === undefined]);
 
   React.useEffect(() => {
-    if (options.activeTab === "more") void loadProfile(true);
-  }, [loadProfile, options.activeTab]);
+    if (options.activeTab === "more" || (options.familyReady && retryProfile.current)) void loadProfile(true);
+  }, [loadProfile, options.activeTab, options.familyReady]);
 
   useNativeAccountLinks({
+    verification: verificationEmail ? {
+      email: verificationEmail, route: accountRoute, fromFeed: options.activeTab === "feed",
+    } : undefined,
     loadWatchlist: options.loadWatchlist,
     onOpenMore: options.onOpenMore,
     setAccountRoute,
@@ -106,6 +134,8 @@ export default function useNativeAccount(options: Options) {
   });
   const profileActions = useNativeProfileActions({
     onSignedOut() {
+      profileRequest.current++;
+      retryProfile.current = false;
       setProfile(null);
       setSignInEmail("");
       setSignInPassword("");
@@ -191,6 +221,10 @@ export default function useNativeAccount(options: Options) {
     profile,
     profilePreferences: preferences.preferences,
     profilePreferencesLoaded: preferences.loaded,
+    surveyDraft: surveyOwner && draft.current?.owner === surveyOwner ? draft.current.answers : null,
+    updateSurveyDraft(answers: ProfilePreferences) {
+      if (surveyOwner) draft.current = { owner: surveyOwner, answers };
+    },
     requestReset: authActions.requestReset,
     savePassword: profileActions.savePassword,
     savePersonalization,

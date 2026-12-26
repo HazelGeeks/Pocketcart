@@ -1,6 +1,8 @@
 import React from "react";
+import { AppState } from "react-native";
 import {
   configurePushNotificationHandler,
+  hasDevicePushPermission,
   disableDevicePushToken,
   registerPushTokenForCurrentUser,
 } from "../services/pushNotifications";
@@ -38,7 +40,24 @@ export default function useNativePushSettings({
     setVisible,
     state,
   } = onboarding;
-  const alertsEnabled = Boolean(profile && state.alertsEnabled && profile.id === state.alertsUserId);
+  const [deniedFor, setDeniedFor] = React.useState<string | null>(null);
+  const optedIn = Boolean(profile && state.alertsEnabled && profile.id === state.alertsUserId);
+  const alertsEnabled = optedIn && deniedFor !== profile?.id;
+
+  React.useEffect(() => {
+    if (!optedIn || !profile) return;
+    const id = profile.id;
+    let generation = 0;
+    const subscription = AppState.addEventListener("change", next => {
+      const request = ++generation;
+      if (next !== "active") return;
+      // Check Settings changes locally, without prompting or rewriting tokens.
+      void hasDevicePushPermission().then(granted => {
+        if (generation === request) setDeniedFor(granted ? null : id);
+      }).catch(() => {});
+    });
+    return () => { generation++; subscription.remove(); };
+  }, [optedIn, profile]);
 
   React.useEffect(() => {
     configurePushNotificationHandler();
@@ -62,12 +81,14 @@ export default function useNativePushSettings({
         if (!active) return;
         if (isPushRegistrationReady(registration)) {
           registeredProfile.current = profile.id;
+          setDeniedFor(null);
           if (!state.alertsUserId) void persist({ ...state, alertsUserId: profile.id });
           return;
         }
         // An auth or network failure says nothing about the OS permission.
         // Keep the owner until the server confirms unlinking this device.
         if (registration.permissionDenied) {
+          setDeniedFor(profile.id);
           const error = await disableDevicePushToken(profile.id).catch(() => UNLINK_ERROR);
           if (!active) return;
           if (error) {
@@ -120,6 +141,7 @@ export default function useNativePushSettings({
         return;
       }
       registeredProfile.current = profile.id;
+      setDeniedFor(null);
       await persist({
         ...state,
         alertsCompleted: true,
