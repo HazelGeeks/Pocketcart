@@ -77,7 +77,7 @@ export function MyFreezerItemForm({ message, storageUnits, draft, editing, savin
       {error?.field === "quantity" ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{error.error}</Text> : null}
 
       <LabeledField label="Best before · optional">
-        <BestBeforePicker value={draft.expiresOn} onChange={(value) => setField("expiresOn", value)} />
+        <BestBeforePicker disabled={saving} value={draft.expiresOn} onChange={(value) => setField("expiresOn", value)} />
       </LabeledField>
 
       <LabeledField label="Note · optional">

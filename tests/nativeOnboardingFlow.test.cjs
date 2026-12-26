@@ -31,8 +31,49 @@ test("push registration checks the session before any OS prompt and silent refre
   }
 });
 
+test("silent migration requires a matching enabled token and logout affects only this device", async () => {
+  let enabled = false;
+  const writes = [], changes = [];
+  const push = sourceModule("src/services/pushNotifications.ts", {
+    "react-native": { Platform: { OS: "ios" } },
+    "./supabaseClient": { hasSupabaseEnv: true, supabase: {
+      auth: {
+        getUser: async () => ({ data: { user: { id: "shopper" } } }),
+        getSession: async () => ({ data: { session: { user: { id: "shopper" }, access_token: "test" } } }),
+      },
+      from: () => ({
+        select() { return this; },
+        eq(key, value) { changes.push([key, value]); return this; },
+        maybeSingle: async () => ({ data: { enabled } }),
+        upsert: async row => { writes.push(row); return {}; },
+        update(row) { assert.equal(row.enabled, false); return this; },
+      }),
+    } },
+    "expo-notifications": {
+      setNotificationHandler: noop,
+      getPermissionsAsync: async () => ({ granted: true }),
+      getExpoPushTokenAsync: async () => ({ data: "device" }),
+    },
+  }, { process: { env: {} } });
+  const scope = [["user_id", "shopper"], ["token", "device"]];
+  assert.equal((await push.registerPushTokenForCurrentUser(false, "shopper", true)).registered, false);
+  assert.deepEqual(changes.splice(0), scope);
+  assert.equal(writes.length, 0);
+  enabled = true;
+  assert.equal((await push.registerPushTokenForCurrentUser(false, "shopper", true)).registered, true);
+  assert.deepEqual(changes.splice(0), scope);
+  assert.equal(writes.length, 1);
+  assert.equal((await push.registerPushTokenForCurrentUser(true, "other")).registered, false);
+  assert.ok(await push.disableDevicePushToken("other"));
+  assert.ok((await push.sendSaleAlertPushNotifications([{ id: "a" }], "other")).error);
+  assert.equal(writes.length, 1);
+  assert.equal(await push.disableDevicePushToken("shopper"), null);
+  assert.deepEqual(changes, scope);
+});
+
 function setup() {
   let requests = 0, linked = false, signIns = 0;
+  let disableError = null;
   const calls = [], writes = [];
   const harness = hookHarness(react => {
     const useOnboarding = sourceModule("src/hooks/useNativeOnboarding.ts", {
@@ -46,6 +87,7 @@ function setup() {
       react, "../utils/pushRegistrationState": sourceModule("src/utils/pushRegistrationState.ts", {}),
       "../services/pushNotifications": {
         configurePushNotificationHandler: noop,
+        disableDevicePushToken: async id => { calls.push(id); return disableError; },
         registerPushTokenForCurrentUser: async () => {
           requests++;
           return { granted: true, registered: linked, token: "test", message: linked ? null : "Not linked" };
@@ -71,8 +113,31 @@ function setup() {
       return { onboarding, ...permissions };
     };
   });
-  return { ...harness, calls, writes, requests: () => requests, signIns: () => signIns, link: () => { linked = true; } };
+  return { ...harness, calls, writes, requests: () => requests, signIns: () => signIns, link: () => { linked = true; },
+    failDisable: error => { disableError = error; } };
 }
+
+test("a second account never inherits alerts and a failed opt-out stays retryable", async () => {
+  const h = setup();
+  const owner = { id: "one" };
+  h.link();
+  await (await h.render(owner)).enableAlerts("settings");
+  assert.equal((await h.render(owner)).alertsEnabled, true);
+  assert.equal(h.writes.at(-1).alertsUserId, owner.id);
+  const other = await h.render({ id: "two" });
+  assert.equal(other.alertsEnabled, false);
+  await other.disconnectAlerts();
+  assert.deepEqual(h.calls, []);
+  assert.equal(h.requests(), 1);
+  h.failDisable("offline");
+  await (await h.render(owner)).disableAlerts();
+  assert.equal((await h.render(owner)).alertsEnabled, true);
+  h.failDisable(null);
+  await (await h.render(owner)).disableAlerts();
+  assert.equal((await h.render(owner)).alertsEnabled, false);
+  assert.deepEqual(h.calls, ["one", "one"]);
+  h.unmount();
+});
 
 test("empty postal codes and location denials keep the sheet and entered code without changing the saved location", async () => {
   const h = setup();

@@ -16,7 +16,7 @@ import {
   normalizeShoppingListItems,
   removeShoppingListProduct,
   toggleShoppingListItem,
-  restoreShoppingListItems, recordCartRemoval, type CartUndo, CART_PRODUCT_LIMIT,
+  restoreShoppingListItems, recordCartRemoval, cartUndoState, dismissCartRemoval, type CartUndo, CART_PRODUCT_LIMIT,
   type ShoppingListItem,
 } from "../utils/shoppingListState";
 import { markShoppingItemStored } from "../utils/shoppingFreezer";
@@ -57,6 +57,7 @@ export default function usePersonalShoppingList(profileId: string | null) {
   const mutateItems = React.useCallback((mutation: (
     current: ShoppingListItem[],
   ) => ShoppingListItem[]) => {
+    if (activeKeyRef.current !== key) return;
     if (loadedKey !== key || syncReadyKey !== key) {
       pendingMutationsRef.current.push(mutation);
     }
@@ -67,6 +68,8 @@ export default function usePersonalShoppingList(profileId: string | null) {
 
   React.useEffect(() => {
     let active = true;
+    pendingMutationsRef.current = [];
+    setUndo(null);
     setLoadedKey(null);
     setSyncReadyKey(null);
     setRemoteReadyKey(null);
@@ -108,6 +111,7 @@ export default function usePersonalShoppingList(profileId: string | null) {
               LEGACY_STORAGE_KEY,
               nextItems,
             ).catch(() => undefined);
+            if (!active) return;
             const queuedDuringMigration = pendingMutationsRef.current;
             pendingMutationsRef.current = [];
             if (queuedDuringMigration.length === 0) {
@@ -222,35 +226,39 @@ export default function usePersonalShoppingList(profileId: string | null) {
   }, [mutateItems]);
 
   const removeProduct = React.useCallback((productId: string) => {
+    if (activeKeyRef.current !== key) return;
     const removed = itemsRef.current.filter(item => item.productId === productId);
     setUndo(previous => recordCartRemoval(previous, key, removed));
     mutateItems((current) => removeShoppingListProduct(current, productId));
   }, [key, mutateItems]);
 
   const clear = React.useCallback(() => {
+    if (activeKeyRef.current !== key) return;
     const removed = [...itemsRef.current];
     setUndo(previous => recordCartRemoval(previous, key, removed));
     mutateItems(() => []);
   }, [key, mutateItems]);
 
+  const { batch, undoCount, undoBlocked } = cartUndoState(undo, key, items);
+  const dismissUndo = React.useCallback(() => {
+    setUndo(previous => dismissCartRemoval(previous, key, batch));
+  }, [key, batch]);
   const undoRemove = React.useCallback(() => {
-    if (undo?.scope !== key || !undo.batches.length) return;
-    const [removed, ...batches] = undo.batches;
-    if (restoreShoppingListItems(itemsRef.current, removed).length > CART_PRODUCT_LIMIT) {
-      setLocalMessage(CART_LIMIT_MESSAGE);
-      return;
-    }
-    mutateItems((current) => restoreShoppingListItems(current, removed));
-    setUndo({ scope: key, batches });
-  }, [key, mutateItems, undo]);
+    if (!batch || restoreShoppingListItems(itemsRef.current, batch).length > CART_PRODUCT_LIMIT) return;
+    mutateItems(current => restoreShoppingListItems(current, batch));
+    dismissUndo();
+  }, [batch, dismissUndo, mutateItems]);
 
   return {
     markStored,
     addCustomItem,
     toggleCompleted,
     undoRemove,
-    dismissUndo: () => setUndo(null),
-    undoCount: undo?.scope === key ? undo.batches[0]?.length ?? 0 : 0,
+    dismissUndo,
+    undoCount,
+    undoBlocked,
+    undoBusy: false,
+    undoFailed: false,
     addProduct,
     changeQuantity,
     clear,

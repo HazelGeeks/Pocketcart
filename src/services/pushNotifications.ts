@@ -25,6 +25,7 @@ const EAS_PROJECT_ID =
   "b2c314b8-b5ac-443c-b848-819da5ef3d32";
 
 let notificationHandlerConfigured = false;
+let deviceToken: string | null = null;
 
 function hasNotificationPermission(
   permission: Notifications.NotificationPermissionsStatus,
@@ -71,7 +72,11 @@ async function currentUserId(): Promise<{ userId: string | null; error: string |
   return { userId: user.id, error: null };
 }
 
-export async function registerPushTokenForCurrentUser(requestPermission = true): Promise<PushRegistrationResult> {
+export async function registerPushTokenForCurrentUser(
+  requestPermission = true,
+  expectedUserId?: string,
+  verifyExisting = false,
+): Promise<PushRegistrationResult> {
   if (Platform.OS === "web") {
     return {
       granted: false,
@@ -82,7 +87,7 @@ export async function registerPushTokenForCurrentUser(requestPermission = true):
   }
 
   const { userId, error: userError } = await currentUserId();
-  if (!userId) {
+  if (!userId || (expectedUserId && userId !== expectedUserId)) {
     return { granted: false, registered: false, token: null, message: userError ?? "Sign in to link push alerts to this device." };
   }
   configurePushNotificationHandler();
@@ -113,6 +118,7 @@ export async function registerPushTokenForCurrentUser(requestPermission = true):
   let token = "";
   try {
     token = (await Notifications.getExpoPushTokenAsync({ projectId: EAS_PROJECT_ID })).data;
+    deviceToken = token;
   } catch (error) {
     return {
       granted: true,
@@ -124,6 +130,16 @@ export async function registerPushTokenForCurrentUser(requestPermission = true):
 
   if (!supabase) {
     return { granted: true, registered: false, token, message: "Push registration requires a configured account service." };
+  }
+  // Older installs stored the opt-in without an account. Never transfer it to
+  // a new account just because the phone already has notification permission.
+  if (verifyExisting) {
+    const { data, error } = await supabase.from("user_push_tokens").select("enabled")
+      .eq("user_id", userId).eq("token", token).maybeSingle();
+    if (!data?.enabled || error) {
+      return { granted: true, registered: false, token,
+        message: error ? "Could not check price notifications." : "Turn on price notifications in Account." };
+    }
   }
   const { error } = await supabase
     .from("user_push_tokens")
@@ -158,16 +174,18 @@ export async function registerPushTokenForCurrentUser(requestPermission = true):
   };
 }
 
-export async function disablePushTokensForCurrentUser(): Promise<string | null> {
+export async function disableDevicePushToken(expectedUserId: string): Promise<string | null> {
   const { userId, error: userError } = await currentUserId();
-  if (!userId || !supabase) {
+  if (!userId || userId !== expectedUserId || !supabase) {
     return userError ?? "Sign in to update push alerts.";
   }
 
+  const token = deviceToken ?? (await Notifications.getExpoPushTokenAsync({ projectId: EAS_PROJECT_ID })).data;
   const { error } = await supabase
     .from("user_push_tokens")
     .update({ enabled: false, last_seen_at: new Date().toISOString() })
-    .eq("user_id", userId);
+    .eq("user_id", userId)
+    .eq("token", token);
   return error?.message ?? null;
 }
 
@@ -188,6 +206,7 @@ function deliverySummary(
 
 export async function sendSaleAlertPushNotifications(
   alerts: SaleAlert[],
+  expectedUserId: string,
 ): Promise<PushDeliverySummary> {
   if (!hasSupabaseEnv || !supabase) {
     return deliverySummary({}, "Supabase is not configured.");
@@ -197,7 +216,7 @@ export async function sendSaleAlertPushNotifications(
   if (alertIds.length === 0) return deliverySummary({});
 
   const session = (await supabase.auth.getSession()).data.session;
-  if (!session?.access_token) {
+  if (!session?.access_token || session.user.id !== expectedUserId) {
     return deliverySummary({}, "Sign in to send push alerts.");
   }
 

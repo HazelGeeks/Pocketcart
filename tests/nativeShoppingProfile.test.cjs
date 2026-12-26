@@ -20,7 +20,7 @@ test("saved answers cannot be read or uploaded through a different active sessio
   assert.ok((await service.saveProfilePreferences(answers, user.id)).error);
 });
 
-function accountHarness({ disk = new Map(), profile = null, failLocal = false, offline = false, remote = null } = {}) {
+function accountHarness({ disk = new Map(), profile = null, failLocal = false, failCleanup = false, offline = false, remote = null } = {}) {
   const writes = [], toasts = [];
   const service = {
     EMPTY_PROFILE_PREFERENCES: empty,
@@ -38,7 +38,10 @@ function accountHarness({ disk = new Map(), profile = null, failLocal = false, o
       if (failLocal) throw Error("full");
       disk.set(key, value);
     },
-    removeItem: async key => disk.delete(key),
+    removeItem: async key => {
+      if (failCleanup) throw Error("storage unavailable");
+      return disk.delete(key);
+    },
   };
   const userApi = {
     getCurrentUserProfile: async () => ({ data: profile }),
@@ -151,6 +154,52 @@ test("failure to save anywhere keeps the survey open and reports an error by the
   assert.equal(h.toasts.length, before);
   assert.equal(failed.preferencesSaving, false);
   h.unmount();
+});
+
+test("a full disk cannot replay an older synced answer over a later online save", async () => {
+  const key = "pocketcart.profile-preferences.v1.user.one";
+  const disk = new Map([[key, JSON.stringify({ ...answers, pendingSync: true })]]);
+  const h = accountHarness({ profile: user, disk, failLocal: true });
+  const editor = await h.render();
+  assert.equal(disk.has(key), false);
+  const newer = { ...answers, favoriteStores: ["Costco"] };
+  await editor.savePersonalization(newer);
+  assert.deepEqual(h.writes.map(write => write.value.favoriteStores[0]), ["Walmart", "Costco"]);
+  assert.equal((await h.render()).preferencesPending, false);
+  h.unmount();
+  const again = accountHarness({ profile: user, disk, remote: newer });
+  assert.deepEqual((await again.render()).profilePreferences.favoriteStores, ["Costco"]);
+  assert.equal(again.writes.length, 0);
+  again.unmount();
+});
+
+test("when an old pending entry cannot be replaced or cleared the new answers stay editable", async () => {
+  const key = "pocketcart.profile-preferences.v1.user.one";
+  const disk = new Map([[key, JSON.stringify({ ...answers, pendingSync: true })]]);
+  const h = accountHarness({ profile: user, disk, failLocal: true, failCleanup: true });
+  (await h.render()).setAccountRoute("editPreferences");
+  await (await h.render()).savePersonalization({ ...answers, favoriteStores: ["Costco"] });
+  const failed = await h.render();
+  assert.equal(failed.accountRoute, "editPreferences");
+  assert.match(failed.preferencesError, /try again/);
+  assert.equal(h.writes.length, 1);
+  assert.equal(JSON.parse(disk.get(key)).pendingSync, true);
+  h.unmount();
+});
+
+test("a failed cache read cannot overwrite unsent edits with a previously completed server row", async () => {
+  const key = "pocketcart.profile-preferences.v1.user.one";
+  const disk = new Map([[key, JSON.stringify({ ...answers, pendingSync: true })]]);
+  disk.get = () => { throw Error("storage unavailable"); };
+  const remote = { ...answers, favoriteStores: ["Costco"] };
+  const h = accountHarness({ profile: user, disk, remote });
+  assert.deepEqual((await h.render()).profilePreferences.favoriteStores, ["Costco"]);
+  h.unmount();
+  delete disk.get;
+  const again = accountHarness({ profile: user, disk, remote });
+  assert.deepEqual([...(await again.render()).profilePreferences.favoriteStores], ["Walmart"]);
+  assert.equal(again.writes.length, 1);
+  again.unmount();
 });
 
 test("new social accounts open the same optional first-time survey as immediate email signup", async () => {

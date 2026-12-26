@@ -56,7 +56,10 @@ test("food forms focus the invalid field, keep other inputs and place a server f
   nodes = await h.render(props);
   press();
   assert.equal(submitted, 1);
+  nodes = await h.render({ ...props, saving: true });
+  assert.equal(nodes.find(n => n.type === "Date").disabled, true);
   nodes = await h.render({ ...props, message: "Offline" });
+  assert.equal(nodes.find(n => n.type === "Date").disabled, false);
   assert.equal(nodes.find(n => n.accessibilityLabel === "Food note").value, "Top shelf");
   assert.equal(nodes[nodes.findIndex(n => n.type === "Pressable") - 1].children[0], "Offline");
   h.unmount();
@@ -124,6 +127,22 @@ test("a failed alert removal offers retry in the open manager and clears the fai
   nodes = await h.render(props);
   assert.equal(attempts, 2);
   assert.equal(nodes.some(n => n.accessibilityRole === "alert"), false);
+  h.unmount();
+});
+
+test("logout tries to unlink this device first and warns if notifications could still arrive", async () => {
+  const calls = [], noop = () => {};
+  const h = hookHarness(react => sourceModule("src/hooks/useNativeProfileActions.ts", {
+    react, "../services/userProfile": { signOutUser: async () => { calls.push("logout"); return {}; } },
+    "../services/nativeSocialAuth": {},
+  }).default);
+  const actions = await h.render({
+    setMoreLoading: noop, setProfile: noop, clearWatchlist: noop, setDeleteConfirming: noop,
+    setPendingEmailVerification: noop, setAccountRoute: noop, setMoreMessage: noop, showToast: msg => calls.push(msg),
+  });
+  await actions.signOut(async () => { calls.push("disconnect"); throw Error("offline"); });
+  assert.deepEqual(calls.slice(0, 2), ["disconnect", "logout"]);
+  assert.match(calls[2], /Signed out.*may still arrive/);
   h.unmount();
 });
 

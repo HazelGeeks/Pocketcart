@@ -66,9 +66,10 @@ export default function useNativeProfileActions(options: Options) {
     options.showToast("Password updated.");
   }, [options]);
 
-  const signOut = React.useCallback(async () => {
+  const signOut = React.useCallback(async (disconnectAlerts?: () => Promise<string | null>) => {
     options.setMoreLoading(true);
     setActionError(null);
+    const alertError = await disconnectAlerts?.().catch(() => "Could not unlink price notifications.");
     const { error } = await signOutUser().catch(() => ({ error: "Couldn’t log out. Please try again." }));
     options.setMoreLoading(false);
     if (error) {
@@ -80,8 +81,9 @@ export default function useNativeProfileActions(options: Options) {
     options.setDeleteConfirming(false);
     options.setPendingEmailVerification(false);
     options.setAccountRoute("settings");
-    options.setMoreMessage("Signed out.");
-    options.showToast("Signed out.");
+    const message = alertError ? "Signed out. Price notifications may still arrive on this device. Check system settings." : "Signed out.";
+    options.setMoreMessage(message);
+    options.showToast(message);
   }, [options]);
 
   const deleteAccount = React.useCallback(async () => {

@@ -140,7 +140,7 @@ function PreferencesSection({
       <View style={st.settingsToggleRow}>
         <View style={st.settingsRowCopy}>
           <Text style={st.settingsRowTitle}>Price notifications</Text>
-          <Text style={st.settingsHelp}>{profile ? "Receive alerts when watched products go on sale." : "Sign in to set up alerts for watched products."}</Text>
+          <Text style={st.settingsHelp}>{profile ? "Receive sale alerts on this device while signed in." : "Sign in to set up alerts for watched products."}</Text>
         </View>
         <Switch
           accessibilityLabel="Price notifications"

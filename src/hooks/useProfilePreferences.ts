@@ -15,7 +15,8 @@ function pendingStorageKey(email: string) {
 }
 
 async function readSaved(key: string) {
-  const raw = await AsyncStorage.getItem(key).catch(() => null);
+  const raw = await AsyncStorage.getItem(key).catch(() => undefined);
+  if (raw === undefined) return undefined;
   if (!raw) return null;
   try {
     const stored = JSON.parse(raw);
@@ -33,6 +34,15 @@ async function cache(key: string, preferences: ProfilePreferences, pendingSync: 
     .then(() => true, () => false);
 }
 
+async function markSynced(key: string, preferences: ProfilePreferences) {
+  if (await cache(key, preferences, false)) return;
+  // Storage may be full. Evict only the submission the server just accepted.
+  const local = await readSaved(key);
+  if (local?.pendingSync && JSON.stringify(local.preferences) === JSON.stringify(preferences)) {
+    await AsyncStorage.removeItem(key).catch(() => undefined);
+  }
+}
+
 type SavedState = { key: string; preferences: ProfilePreferences; pendingSync: boolean };
 type SaveResult = "synced" | "pending" | "failed";
 
@@ -46,10 +56,15 @@ export default function useProfilePreferences(profileId: string | null, ownerEma
     if (!key || !next.completed) return null;
     const preferences = normalizeProfilePreferences(next);
     const persisted = await cache(key, preferences, true);
+    if (!persisted) {
+      // A server-only save is unsafe if an older entry could replay over it at startup.
+      const local = await readSaved(key);
+      if (local === undefined || local?.pendingSync) return null;
+    }
     const synced = profileId && await saveProfilePreferences(preferences, profileId)
       .then(({ error }) => !error, () => false);
     if (!synced && !persisted) return null;
-    if (synced) await cache(key, preferences, false);
+    if (synced) await markSynced(key, preferences);
     if (profileId && emailKey) await AsyncStorage.removeItem(emailKey).catch(() => undefined);
     return { key, preferences, pendingSync: !synced };
   }, [emailKey, key, profileId]);
@@ -82,17 +97,20 @@ export default function useProfilePreferences(profileId: string | null, ownerEma
           if (!active) return;
           if (synced) {
             pendingSync = false;
-            await cache(key, preferences, false);
+            await markSynced(key, preferences);
           }
         } else {
-          const pending = !local && emailKey ? await readSaved(emailKey) : null;
+          const pending = local === null && emailKey ? await readSaved(emailKey) : null;
           if (!active) return;
           const remote = await getProfilePreferences(profileId).catch(() => null);
           if (!active) return;
           if (remote?.data?.completed) {
             preferences = remote.data;
-            await cache(key, preferences, false);
-            if (emailKey) await AsyncStorage.removeItem(emailKey).catch(() => undefined);
+            // A failed read is not proof that no unsynced edit exists.
+            if (local !== undefined) {
+              await cache(key, preferences, false);
+              if (emailKey) await AsyncStorage.removeItem(emailKey).catch(() => undefined);
+            }
           } else if (pending?.pendingSync) {
             // Only migrate an explicitly saved, same-email survey into an empty account.
             const result = remote && !remote.error ? await submit(pending.preferences) : null;

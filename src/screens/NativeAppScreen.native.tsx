@@ -52,7 +52,7 @@ function NativeAppContent() {
   const homeWasNearEndRef = React.useRef(false);
   const alerts = useNativeSaleAlerts({
     activeTab: tabs.activeTab,
-    alertsEnabled: onboarding.state.alertsEnabled,
+    alertsUserId: onboarding.state.alertsEnabled ? onboarding.state.alertsUserId : undefined,
     showToast: tabs.showToast,
   });
   const account = useNativeAccount({
@@ -107,6 +107,8 @@ function NativeAppContent() {
     productById: catalog.productById,
   });
   const showUndo = shell.activeTab === "shopping" && shopping.undoCount > 0;
+  const [undoHeight, setUndoHeight] = React.useState(52);
+  const undoDisabled = shopping.undoBusy || shopping.undoBlocked;
   const showFlyerDeals = React.useCallback((ids: string[], name: string) => {
     catalog.setQuery("");
     catalog.setCategory("All");
@@ -229,7 +231,7 @@ function NativeAppContent() {
               paddingBottom:
                 shell.activeTab === "more" && account.displayRoute !== "settings"
                   ? 24 + Math.max(insets.bottom, 10)
-                  : (showUndo ? 176 : 112) + Math.max(insets.bottom, 10),
+                  : (showUndo ? 124 + undoHeight : 112) + Math.max(insets.bottom, 10),
             },
           ]}
           showsVerticalScrollIndicator={false}
@@ -301,14 +303,20 @@ function NativeAppContent() {
         onFinish={enabled => void permissions.finishAlertsStep(enabled)}
       />
       {showUndo ? (
-        <View style={[st.shoppingUndoBar, { left: pad, right: pad, bottom: 94 + Math.max(insets.bottom, 10) }]}>
+        <View onLayout={event => setUndoHeight(event.nativeEvent.layout.height)}
+          style={[st.shoppingUndoBar, { left: pad, right: pad, bottom: 94 + Math.max(insets.bottom, 10) }]}>
           <Text accessibilityLiveRegion="polite" style={[st.shoppingBodyText, st.shoppingItemCopy]}>
-            {shopping.undoCount} {shopping.undoCount === 1 ? "item" : "items"} removed
+            {shopping.undoBusy ? "Saving…"
+              : shopping.undoBlocked ? "Make room in your Cart to undo."
+              : shopping.undoFailed ? "Couldn't undo. Try again."
+              : `${shopping.undoCount} ${shopping.undoCount === 1 ? "item" : "items"} removed`}
           </Text>
-          <Pressable accessibilityRole="button" accessibilityLabel="Undo removal" onPress={shopping.undoRemove} style={st.shoppingAddButton}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Undo removal" disabled={undoDisabled} onPress={shopping.undoRemove}
+            style={[st.shoppingAddButton, undoDisabled && st.shoppingControlDisabled]}>
             <Text style={st.shoppingRefreshText}>Undo</Text>
           </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss undo" onPress={shopping.dismissUndo} style={st.headerIconButton}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss most recent removal" disabled={shopping.undoBusy}
+            onPress={shopping.dismissUndo} style={[st.headerIconButton, shopping.undoBusy && st.shoppingControlDisabled]}>
             <Text style={st.shoppingBodyText}>✕</Text>
           </Pressable>
         </View>
@@ -324,7 +332,7 @@ function NativeAppContent() {
               bottom:
                 shell.activeTab === "more" && account.displayRoute !== "settings"
                   ? 18 + Math.max(insets.bottom, 10)
-                  : (showUndo ? 154 : 94) + Math.max(insets.bottom, 10),
+                  : (showUndo ? 102 + undoHeight : 94) + Math.max(insets.bottom, 10),
             },
           ]}
         >

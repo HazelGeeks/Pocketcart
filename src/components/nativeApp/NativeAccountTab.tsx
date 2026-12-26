@@ -48,7 +48,7 @@ export function NativeAccountTab({
         loading={account.moreLoading}
         message={account.moreMessage}
         locationLabel={permissions.locationSettingsLabel}
-        alertsEnabled={onboarding.state.alertsEnabled}
+        alertsEnabled={permissions.alertsEnabled}
         settingsPostalCode={onboarding.postalCode}
         onChangeSettingsPostalCode={onboarding.setPostalCode}
         onShareLocation={() => {
@@ -82,7 +82,7 @@ export function NativeAccountTab({
           account.setMoreMessage(null);
           account.setAccountRoute("editProfile");
         }}
-        onSignOut={account.signOut}
+        onSignOut={() => void account.signOut(permissions.disconnectAlerts)}
         onStartDeleteAccount={() => { account.clearActionError(); account.setDeleteConfirming(true); }}
         onCancelDeleteAccount={() => { account.clearActionError(); account.setDeleteConfirming(false); }}
         onConfirmDeleteAccount={() => {

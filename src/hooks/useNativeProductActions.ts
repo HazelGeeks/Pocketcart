@@ -68,6 +68,10 @@ export default function useNativeProductActions({
 
   const addProductToShoppingList = React.useCallback(
     (product: MarketProduct) => {
+      if (shopping.listLoading) {
+        shell.showToast(shopping.syncMessage ?? "Loading your Cart. Try again in a moment.");
+        return;
+      }
       if (!canAddCartProduct(shopping.items, product.id)) { shell.showToast(CART_LIMIT_MESSAGE); return; }
       const alreadyAdded = shopping.productIds.has(product.id);
       shopping.addProduct(product);
