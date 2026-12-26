@@ -1,3 +1,5 @@
+import type { ProfilePreferences } from "../../services/profilePreferences";
+import { prioritizeCategories } from "../../utils/profilePreferenceNormalization";
 import type useNativeCatalog from "../../hooks/useNativeCatalog";
 import type useNativeShoppingPlan from "../../hooks/useNativeShoppingPlan";
 import type { MarketProduct } from "../../services/marketData";
@@ -5,6 +7,7 @@ import { HomeCatalogPanel } from "./HomeCatalogPanel";
 import { ProductDetailPanel } from "./ProductDetailPanel";
 
 type Props = {
+  preferences?: ProfilePreferences;
   onOpenMap: () => void;
   alertEnabled: boolean;
   onManageAlerts: () => void;
@@ -18,6 +21,7 @@ type Props = {
 };
 
 export function NativeHomeTab({
+  preferences,
   onOpenMap,
   alertEnabled,
   onManageAlerts,
@@ -44,7 +48,8 @@ export function NativeHomeTab({
         }}
         query={catalog.query}
         category={catalog.category}
-        categories={catalog.categories}
+        categories={prioritizeCategories(catalog.categories, preferences?.interestedCategories)}
+        preferredBrands={preferences?.favoriteStores}
         message={catalog.message}
         actionMessage={catalog.actionMessage}
         loading={catalog.loading}
@@ -64,8 +69,8 @@ export function NativeHomeTab({
         onChangeOnSaleOnly={catalog.setOnSaleOnly}
         onChangeSort={catalog.setSortMode}
         onSelectProduct={(productId) => {
-          catalog.setSelectedProductId(productId);
-          catalog.setRoute("detail");
+          const product = catalog.filteredProducts.find(item => item.id === productId);
+          if (product) catalog.openProduct(product);
         }}
         onAddToShoppingList={onAddShoppingProductFromHome}
       />

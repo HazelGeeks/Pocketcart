@@ -21,18 +21,7 @@ type ProductDetailHeroProps = {
   onOpenStore: () => void;
 };
 
-export function ProductDetailHero({
-  alertEnabled,
-  onManageAlerts,
-  product,
-  priceView,
-  addSubmitting,
-  isInShoppingList,
-  canOpenStore,
-  onAddToShoppingList,
-  onAddToWatchlist,
-  onOpenStore,
-}: ProductDetailHeroProps) {
+export function ProductDetailHero({ product, priceView, ...actions }: ProductDetailHeroProps) {
   const {
     currentPrice,
     priceDelta,
@@ -118,44 +107,53 @@ export function ProductDetailHero({
 
         <Text style={st.productDecisionText}>{decisionText}</Text>
 
-        <View style={st.productHeroActions}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={onAddToShoppingList}
-            style={[
-              st.shoppingDetailAddBtn,
-              { backgroundColor: C.primaryDeep },
-              st.productHeroPrimaryAction,
-
-            ]}
-          >
-            <Text
-              style={[
-                st.shoppingDetailAddText,
-                { color: C.white },
-              ]}
-            >
-              {isInShoppingList ? "Add another" : "Add to cart"}
-            </Text>
-          </Pressable>
-          {canOpenStore ? (
-            <Pressable
-              accessibilityRole="button"
-              onPress={onOpenStore}
-              style={[
-                st.watchlistSecondaryBtn,
-                st.productHeroSecondaryAction,
-              ]}
-            >
-              <Text style={st.watchlistSecondaryText}>View store map</Text>
-            </Pressable>
-          ) : null}
-        </View>
-
-        <Pressable accessibilityRole="button" disabled={addSubmitting} onPress={alertEnabled ? onManageAlerts : onAddToWatchlist} style={st.shoppingAddButton}>
-          <Text style={st.shoppingRefreshText}>{addSubmitting ? "Enabling…" : alertEnabled ? "Alert enabled · Manage" : "Notify me when on sale"}</Text>
-        </Pressable>
+        <ProductDetailActions {...actions} />
       </View>
     </View>
+  );
+}
+
+export function ProductDetailActions({
+  addSubmitting, alertEnabled, isInShoppingList, onAddToShoppingList, onAddToWatchlist,
+  onManageAlerts, canOpenStore, onOpenStore,
+}: Omit<ProductDetailHeroProps, "product" | "priceView">) {
+  return (
+    <>
+      <View style={st.productHeroActions}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={onAddToShoppingList}
+          style={[
+            st.shoppingDetailAddBtn,
+            { backgroundColor: C.primaryDeep },
+            st.productHeroPrimaryAction,
+          ]}
+        >
+          <Text
+            style={[
+              st.shoppingDetailAddText,
+              { color: C.white },
+            ]}
+          >
+            {isInShoppingList ? "Add another" : "Add to cart"}
+          </Text>
+        </Pressable>
+        {canOpenStore ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={onOpenStore}
+            style={[
+              st.watchlistSecondaryBtn,
+              st.productHeroSecondaryAction,
+            ]}
+          >
+            <Text style={st.watchlistSecondaryText}>View store map</Text>
+          </Pressable>
+        ) : null}
+      </View>
+      <Pressable accessibilityRole="button" disabled={addSubmitting} onPress={alertEnabled ? onManageAlerts : onAddToWatchlist} style={st.shoppingAddButton}>
+        <Text style={st.shoppingRefreshText}>{addSubmitting ? "Enabling…" : alertEnabled ? "Alert enabled · Manage" : "Notify me when on sale"}</Text>
+      </Pressable>
+    </>
   );
 }

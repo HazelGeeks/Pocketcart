@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import type { PriceChart } from "../../screens/nativeAppData";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct, MarketStorePrice } from "../../services/marketData";
-import { ProductDetailHero } from "./ProductDetailHero";
+import { ProductDetailActions, ProductDetailHero } from "./ProductDetailHero";
 import { ProductPriceTrendSection } from "./ProductPriceTrendSection";
 import { ProductStoreComparison } from "./ProductStoreComparison";
 import { buildStorePriceGroups, getProductPriceView } from "./productDetailData";
@@ -97,18 +97,13 @@ function ProductDetailContent({
     onOpenStoreOnMap?.(priceView.bestStoreId, priceView.bestStoreName ?? undefined);
   };
 
+  const actions = {
+    alertEnabled, onManageAlerts, addSubmitting, isInShoppingList, canOpenStore,
+    onAddToShoppingList, onAddToWatchlist, onOpenStore: openStore,
+  };
   return (
     <View style={st.productDetailStack}>
-      <ProductDetailHero alertEnabled={alertEnabled} onManageAlerts={onManageAlerts}
-        product={product}
-        priceView={priceView}
-        addSubmitting={addSubmitting}
-        isInShoppingList={isInShoppingList}
-        canOpenStore={canOpenStore}
-        onAddToShoppingList={onAddToShoppingList}
-        onAddToWatchlist={onAddToWatchlist}
-        onOpenStore={openStore}
-      />
+      <ProductDetailHero product={product} priceView={priceView} {...actions} />
 
       {actionMessage ? <Text style={st.itemMeta}>{actionMessage}</Text> : null}
       {historyMessage ? <Text style={st.itemMeta}>{historyMessage}</Text> : null}
@@ -119,6 +114,7 @@ function ProductDetailContent({
       />
 
       <ProductStoreComparison rows={storePriceGroups} loading={storePricesLoading} />
+      {storePriceGroups.length > 0 ? <ProductDetailActions {...actions} canOpenStore={false} /> : null}
     </View>
   );
 }

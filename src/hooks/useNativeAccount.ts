@@ -43,13 +43,14 @@ export default function useNativeAccount(options: Options) {
   const [signUpPassword, setSignUpPassword] = React.useState("");
   const [deleteConfirming, setDeleteConfirming] = React.useState(false);
   const [deletingAccount, setDeletingAccount] = React.useState(false);
+  const [preferencesError, setPreferencesError] = React.useState<string | null>(null);
   const [preferencesSaving, setPreferencesSaving] = React.useState(false);
   const [pendingEmailVerification, setPendingEmailVerification] = React.useState(false);
 
   const billing = useBilling(profile?.id ?? null);
   const preferences = useProfilePreferences(
     profile?.id ?? null,
-    profile?.email ?? (pendingEmailVerification ? signUpEmail : null),
+    profile?.email ?? (pendingEmailVerification && accountRoute === "personalize" ? signUpEmail : null),
   );
 
   const loadProfile = React.useCallback(async (keepMessage = false) => {
@@ -116,23 +117,30 @@ export default function useNativeAccount(options: Options) {
   });
 
   const savePersonalization = React.useCallback(async (next: ProfilePreferences) => {
+    if (preferencesSaving) return;
+    setPreferencesError(null);
     setPreferencesSaving(true);
-    const error = await preferences.save(next);
+    const result = await preferences.save(next);
     setPreferencesSaving(false);
+    if (result === "failed") {
+      setPreferencesError("Couldn't save your answers. Check your connection or device storage and try again.");
+      return;
+    }
     setAccountRoute("settings");
-    setMoreMessage(
-      pendingEmailVerification
-        ? "Preferences saved. Check your email to verify your account."
-        : error
-          ? "Preferences were saved on this device. Account sync will retry later."
-          : "Shopping profile updated.",
-    );
-    options.showToast("Shopping profile updated.");
-  }, [options, pendingEmailVerification, preferences]);
+    const message = result === "synced"
+      ? "Shopping profile updated."
+      : pendingEmailVerification
+        ? "Saved on this device. Verify your email to sync."
+        : "Saved on this device. Retry sync in Account.";
+    setMoreMessage(result === "synced" || pendingEmailVerification ? message : null);
+    options.showToast(message);
+  }, [options.showToast, pendingEmailVerification, preferences, preferencesSaving]);
 
   const skipPersonalization = React.useCallback(() => {
-    void savePersonalization({ ...preferences.preferences, completed: true });
-  }, [preferences.preferences, savePersonalization]);
+    if (preferencesSaving) return;
+    setPreferencesError(null);
+    setAccountRoute("settings");
+  }, [preferencesSaving]);
 
   const openAuth = React.useCallback((mode: NativeAuthMode) => {
     setAuthReturnRoute(accountRoute === "auth" ? authReturnRoute : accountRoute);
@@ -143,6 +151,7 @@ export default function useNativeAccount(options: Options) {
   const openSignIn = React.useCallback(() => openAuth("signIn"), [openAuth]);
   const openSignUp = React.useCallback(() => openAuth("signUp"), [openAuth]);
   const closeSubpage = React.useCallback(() => {
+    if (accountRoute === "personalize" || accountRoute === "editPreferences") return skipPersonalization();
     if (accountRoute === "auth") {
       if (moreLoading || socialAuthLoading) return;
       setAccountRoute(authReturnRoute);
@@ -150,7 +159,7 @@ export default function useNativeAccount(options: Options) {
       setSignInPassword("");
       setSignUpPassword("");
     } else setAccountRoute("settings");
-  }, [accountRoute, authReturnRoute, moreLoading, socialAuthLoading]);
+  }, [accountRoute, authReturnRoute, moreLoading, skipPersonalization, socialAuthLoading]);
 
   return {
     billing,
@@ -167,6 +176,9 @@ export default function useNativeAccount(options: Options) {
     openSignUp,
     pendingEmailVerification,
     preferencesSaving,
+    preferencesError,
+    preferencesPending: preferences.pendingSync,
+    retryPreferences: preferences.retry,
     profile,
     profilePreferences: preferences.preferences,
     profilePreferencesLoaded: preferences.loaded,
@@ -194,7 +206,8 @@ export default function useNativeAccount(options: Options) {
     signUpPassword,
     socialAuthLoading,
     skipPersonalization,
-    updatePersonalizationDraft: preferences.saveDraft,
+    accountActionError: profileActions.actionError,
+    clearActionError: profileActions.clearActionError,
     updateProfile: profileActions.updateProfile,
   };
 }

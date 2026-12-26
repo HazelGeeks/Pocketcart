@@ -10,7 +10,7 @@ export const shoppingListStyles = StyleSheet.create({
   shoppingSearchInput: { flex: 1, minWidth: 0, minHeight: 48, color: C.text, fontSize: 16, fontFamily: F.regular, paddingVertical: 12 },
   shoppingSearchResults: { borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 12, gap: 8 },
   shoppingSearchResult: { minHeight: 52, flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.line },
-  shoppingUndoBar: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, borderRadius: 12, backgroundColor: C.primaryGhost },
+  shoppingUndoBar: { position: "absolute", zIndex: 21, minHeight: 52, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, borderRadius: 12, backgroundColor: C.primaryGhost },
   shoppingPurchasedName: { textDecorationLine: "line-through", color: C.textMuted },
   shoppingPurchasedRow: { minHeight: 72 },
   shoppingPage: {

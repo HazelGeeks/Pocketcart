@@ -13,13 +13,13 @@ import { isSignInRequiredMessage } from "../utils/serviceErrors";
 
 type UseNativeSaleAlertsOptions = {
   activeTab: NativeTabId;
-  alertsEnabled: boolean;
+  alertsUserId?: string;
   showToast: (message: string) => void;
 };
 
 export default function useNativeSaleAlerts({
   activeTab,
-  alertsEnabled,
+  alertsUserId,
   showToast,
 }: UseNativeSaleAlertsOptions) {
   const [saleAlerts, setSaleAlerts] = React.useState<SaleAlert[]>([]);
@@ -34,8 +34,8 @@ export default function useNativeSaleAlerts({
   const notifyCreatedSaleAlerts = React.useCallback(
     (createdAlerts: SaleAlert[]) => {
       if (createdAlerts.length === 0) return;
-      if (alertsEnabled) {
-        void sendSaleAlertPushNotifications(createdAlerts);
+      if (alertsUserId) {
+        void sendSaleAlertPushNotifications(createdAlerts, alertsUserId);
         const notification = (globalThis as { Notification?: typeof Notification }).Notification;
         if (Platform.OS === "web" && notification && notification.permission === "granted") {
           createdAlerts.slice(0, 3).forEach((alert) => {
@@ -51,7 +51,7 @@ export default function useNativeSaleAlerts({
         createdAlerts.length === 1 ? "New sale alert." : `${createdAlerts.length} new sale alerts.`,
       );
     },
-    [alertsEnabled, showToast],
+    [alertsUserId, showToast],
   );
 
   const loadSaleAlerts = React.useCallback(
@@ -136,12 +136,18 @@ export default function useNativeSaleAlerts({
   }, []);
 
   const removeMonitoredProduct = async (id: string) => {
-    if (removingId) return;
+    if (removingId) return null;
     setRemovingId(id);
     try {
       const { error } = await removeWatchlistItem(id);
-      if (error) { setAlertsMessage(error); return; }
-      await loadWatchlist(); showToast("Product alert removed.");
+      if (error) return error;
+      setMonitoredItems(items => items.filter(item => item.id !== id));
+      setActiveIds(ids => ids.filter(value => value !== id));
+      showToast("Product alert removed.");
+      void loadWatchlist();
+      return null;
+    } catch {
+      return "Couldn’t remove this alert. Please try again.";
     } finally { setRemovingId(null); }
   };
 

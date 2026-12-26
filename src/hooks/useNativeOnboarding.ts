@@ -26,12 +26,10 @@ export default function useNativeOnboarding() {
   const [visible, setVisible] = React.useState(false);
   const [step, setStep] = React.useState<OnboardingStep>("location");
   const [postalCode, setPostalCode] = React.useState("");
-  const [alertsEnabled, setAlertsEnabled] = React.useState(false);
   const [message, setMessage] = React.useState<string | null>(null);
 
   const persist = React.useCallback(async (nextState: NativeOnboardingState) => {
     setState(nextState);
-    setAlertsEnabled(nextState.alertsEnabled);
     setPostalCode(nextState.postalCode ?? "");
     setMessage(null);
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(nextState)).catch(() => {});
@@ -56,7 +54,6 @@ export default function useNativeOnboarding() {
         );
         setState(normalized);
         setPostalCode(normalized.postalCode ?? "");
-        setAlertsEnabled(normalized.alertsEnabled);
 
         if (!normalized.locationCompleted) {
           setVisible(true);
@@ -82,11 +79,9 @@ export default function useNativeOnboarding() {
   }, []);
 
   return {
-    alertsEnabled,
     message,
     persist,
     postalCode,
-    setAlertsEnabled,
     setMessage,
     setPostalCode,
     setStep,

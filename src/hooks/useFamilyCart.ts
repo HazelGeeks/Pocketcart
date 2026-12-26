@@ -1,4 +1,4 @@
-import { CART_PRODUCT_LIMIT, CART_LIMIT_MESSAGE } from "../utils/shoppingListState";
+import { CART_PRODUCT_LIMIT, CART_LIMIT_MESSAGE, type CartUndo, recordCartRemoval, cartUndoState, dismissCartRemoval } from "../utils/shoppingListState";
 import React from "react";
 import { AppState } from "react-native";
 import { randomUUID } from "expo-crypto";
@@ -12,7 +12,8 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
   const scope = familyId && userId ? `${userId}/${familyId}` : null;
   const [snapshot, setSnapshot] = React.useState<{ scope: string | null; items: ShoppingListItem[]; loaded: boolean }>({ scope: null, items: [], loaded: false });
   const [syncMessage, setSyncMessage] = React.useState<string | null>(null);
-  const [undo, setUndo] = React.useState<{ scope: string; items: ShoppingListItem[] } | null>(null);
+  const [undo, setUndo] = React.useState<CartUndo | null>(null);
+  const [failedUndo, setFailedUndo] = React.useState<ShoppingListItem[] | null>(null);
   const [saving, setSaving] = React.useState(false);
   const current = React.useRef(scope);
   current.current = scope;
@@ -32,13 +33,13 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
     }
   }, [scope]);
   React.useEffect(() => {
-    setSyncMessage(null); setUndo(null);
+    setSyncMessage(null); setUndo(null); setFailedUndo(null);
     void reload();
     const timer = setInterval(() => { if (AppState.currentState === "active") void reload(); }, 5000);
     const resume = AppState.addEventListener("change", next => { if (next === "active") void reload(); });
     return () => { version.current++; clearInterval(timer); resume.remove(); };
   }, [reload]);
-  const mutate = React.useCallback((fn: (items: ShoppingListItem[]) => ShoppingListItem[], captureUndo = false) => {
+  const mutate = React.useCallback((fn: (items: ShoppingListItem[]) => ShoppingListItem[], captureUndo = false, restored?: ShoppingListItem[]) => {
     if (!scope) return;
     pending.current++; version.current++; setSaving(true);
     chain.current = chain.current.then(async () => {
@@ -52,14 +53,23 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
       }, () => current.current === scope);
       if (current.current === scope) {
         setSnapshot({ scope, items, loaded: true }); setSyncMessage(null);
-        if (captureUndo) setUndo({ scope, items: removed });
+        if (captureUndo) setUndo(previous => recordCartRemoval(previous, scope, removed));
+        if (restored) {
+          setUndo(previous => dismissCartRemoval(previous, scope, restored));
+          setFailedUndo(null);
+        }
       }
     }).catch(error => {
-      if (current.current === scope) setSyncMessage(`${error instanceof Error ? error.message : "Could not confirm your change."} Refresh the Cart before trying again.`);
+      if (current.current === scope) {
+        if (restored) setFailedUndo(restored);
+        setSyncMessage(`${error instanceof Error ? error.message : "Could not confirm your change."} Refresh the Cart before trying again.`);
+      }
     }).finally(() => { pending.current--; if (!pending.current) { setSaving(false); void reload(); } });
   }, [scope, reload]);
+  const items = snapshot.scope === scope ? snapshot.items : [];
+  const { batch, undoCount, undoBlocked } = cartUndoState(undo, scope, items);
   return {
-    items: snapshot.scope === scope ? snapshot.items : [],
+    items,
     loaded: snapshot.scope === scope && snapshot.loaded,
     syncMessage: saving ? "Saving to your family Cart…" : syncMessage,
     reload,
@@ -73,7 +83,13 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
     markStored: (id: string, freezerId: string) => mutate(items => markShoppingItemStored(items, id, freezerId)),
     removeProduct: (id: string) => mutate(items => removeShoppingListProduct(items, id), true),
     clear: () => mutate(() => [], true),
-    undoCount: undo?.scope === scope ? undo.items.length : 0,
-    undoRemove: () => { if (undo?.scope === scope) { mutate(items => restoreShoppingListItems(items, undo.items)); setUndo(null); } },
+    dismissUndo: () => setUndo(previous => dismissCartRemoval(previous, scope, batch)),
+    undoCount,
+    undoBlocked,
+    undoBusy: saving,
+    undoFailed: failedUndo === batch,
+    undoRemove: () => {
+      if (batch && !undoBlocked && !pending.current) mutate(currentItems => restoreShoppingListItems(currentItems, batch), false, batch);
+    },
   };
 }

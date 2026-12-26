@@ -48,7 +48,7 @@ export function NativeAccountTab({
         loading={account.moreLoading}
         message={account.moreMessage}
         locationLabel={permissions.locationSettingsLabel}
-        alertsEnabled={onboarding.state.alertsEnabled}
+        alertsEnabled={permissions.alertsEnabled}
         settingsPostalCode={onboarding.postalCode}
         onChangeSettingsPostalCode={onboarding.setPostalCode}
         onShareLocation={() => {
@@ -71,7 +71,10 @@ export function NativeAccountTab({
         deletingAccount={account.deletingAccount}
         onOpenSignIn={account.openSignIn}
         onOpenSignUp={account.openSignUp}
-        onEditPreferences={() => account.setAccountRoute("personalize")}
+        onEditPreferences={() => account.setAccountRoute("editPreferences")}
+        preferencesPending={account.preferencesPending}
+        onRetryPreferences={account.retryPreferences}
+        accountActionError={account.accountActionError}
         onOpenMap={onOpenMap}
         onOpenScan={onOpenScan}
         onOpenReceipts={onOpenReceipts}
@@ -79,9 +82,9 @@ export function NativeAccountTab({
           account.setMoreMessage(null);
           account.setAccountRoute("editProfile");
         }}
-        onSignOut={account.signOut}
-        onStartDeleteAccount={() => account.setDeleteConfirming(true)}
-        onCancelDeleteAccount={() => account.setDeleteConfirming(false)}
+        onSignOut={() => void account.signOut(permissions.disconnectAlerts)}
+        onStartDeleteAccount={() => { account.clearActionError(); account.setDeleteConfirming(true); }}
+        onCancelDeleteAccount={() => { account.clearActionError(); account.setDeleteConfirming(false); }}
         onConfirmDeleteAccount={() => {
           void account.deleteAccount();
         }}
@@ -103,7 +106,7 @@ export function NativeAccountTab({
     );
   }
 
-  if (route === "personalize") {
+  if (route === "personalize" || route === "editPreferences") {
     if (!account.profilePreferencesLoaded) {
       return (
         <View style={st.authCard}>
@@ -112,15 +115,15 @@ export function NativeAccountTab({
       );
     }
     return (
-      <PersonalizationPanel editing={!account.pendingEmailVerification}
+      <PersonalizationPanel editing={route === "editPreferences"}
+        error={account.preferencesError}
         initialPreferences={account.profilePreferences}
         storeOptions={storeOptions}
         saving={account.preferencesSaving}
         onSave={(next) => {
           void account.savePersonalization(next);
         }}
-        onDraftChange={account.updatePersonalizationDraft}
-        onSkip={account.pendingEmailVerification ? account.skipPersonalization : () => account.setAccountRoute("settings")}
+        onSkip={account.skipPersonalization}
       />
     );
   }

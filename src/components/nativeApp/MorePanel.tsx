@@ -29,6 +29,9 @@ type MorePanelProps = {
   onDisableAlerts: () => void;
   onOpenAppSettings: () => void;
   preferences: ProfilePreferences;
+  preferencesPending: boolean;
+  onRetryPreferences: () => void;
+  accountActionError: { action: "delete" | "logout"; message: string } | null;
   deleteConfirming: boolean;
   deletingAccount: boolean;
   onOpenSignIn: () => void;
@@ -70,6 +73,9 @@ export function MorePanel(props: MorePanelProps) {
       <PreferencesSection {...props} />
       <SupportSection />
       <AccountSection {...props} />
+      {props.profile && props.accountActionError?.action === "logout" ? (
+        <Text accessibilityRole="alert" style={st.shoppingWarningText}>{props.accountActionError.message}</Text>
+      ) : null}
       {props.profile ? (
         <Pressable
           accessibilityRole="button"
@@ -96,12 +102,16 @@ function MyAccountSection(props: MorePanelProps) {
       ) : null}
       <SettingsLinkRow label="Shopping profile" value={props.preferences.completed ? "Your interests and favorite stores" : "Personalize your deals"} icon="filter" onPress={props.onEditPreferences} />
       <View style={st.settingsDivider} />
+      {props.preferencesPending ? (
+        <SettingsLinkRow label="Retry sync" value="Saved on this device only" onPress={props.onRetryPreferences} />
+      ) : null}
       <SettingsLinkRow label="Pocketcart Plus" value="Subscription & purchases" icon="sparkles" onPress={props.onOpenSubscription} />
     </SettingsSection>
   );
 }
 
 function PreferencesSection({
+  profile,
   message,
   locationLabel,
   alertsEnabled,
@@ -130,7 +140,7 @@ function PreferencesSection({
       <View style={st.settingsToggleRow}>
         <View style={st.settingsRowCopy}>
           <Text style={st.settingsRowTitle}>Price notifications</Text>
-          <Text style={st.settingsHelp}>Receive alerts when watched products go on sale.</Text>
+          <Text style={st.settingsHelp}>{profile ? "Receive sale alerts on this device while signed in." : "Sign in to set up alerts for watched products."}</Text>
         </View>
         <Switch
           accessibilityLabel="Price notifications"
@@ -169,6 +179,8 @@ function SupportSection() {
 }
 
 function AccountSection({
+  accountActionError,
+  loading,
   profile,
   deleteConfirming,
   deletingAccount,
@@ -186,12 +198,15 @@ function AccountSection({
           <Text style={st.settingsHelp}>
             This permanently deletes your profile, shopping preferences, receipts and receipt photos, My Freezer inventory, and saved price alert subscriptions. Shared family items remain with the family if other members are still present.
           </Text>
+          {accountActionError?.action === "delete" ? (
+            <Text accessibilityRole="alert" style={st.shoppingWarningText}>{accountActionError.message}</Text>
+          ) : null}
           <View style={st.settingsButtonRow}>
             <Pressable
               accessibilityRole="button"
               onPress={onCancelDeleteAccount}
               style={[st.settingsButton, st.settingsButtonSecondary]}
-              disabled={deletingAccount}
+              disabled={deletingAccount || loading}
             >
               <Text style={st.settingsButtonSecondaryText}>Cancel</Text>
             </Pressable>
@@ -199,7 +214,7 @@ function AccountSection({
               accessibilityRole="button"
               onPress={onConfirmDeleteAccount}
               style={[st.settingsButton, st.settingsButtonDanger]}
-              disabled={deletingAccount}
+              disabled={deletingAccount || loading}
             >
               <Text style={st.settingsButtonPrimaryText}>
                 {deletingAccount ? "Deleting…" : "Delete Account"}
@@ -208,7 +223,7 @@ function AccountSection({
           </View>
         </View>
       ) : (
-        <SettingsLinkRow label="Delete Account" destructive onPress={onStartDeleteAccount} />
+        <SettingsLinkRow label="Delete Account" disabled={loading} destructive onPress={onStartDeleteAccount} />
       )}
     </SettingsSection>
   );

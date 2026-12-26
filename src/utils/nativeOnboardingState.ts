@@ -8,6 +8,7 @@ export type NativeOnboardingState = {
   locationLongitude: number | null;
   alertsCompleted: boolean;
   alertsEnabled: boolean;
+  alertsUserId?: string;
 };
 
 const LOCATION_MODES = new Set<OnboardingLocationMode>(["share", "postal", "skip"]);
@@ -28,5 +29,7 @@ export function normalizeStoredOnboardingState(
       : null,
     alertsCompleted: Boolean(stored.alertsCompleted),
     alertsEnabled: Boolean(stored.alertsEnabled),
+    ...(stored.alertsEnabled && typeof stored.alertsUserId === "string" && stored.alertsUserId
+      ? { alertsUserId: stored.alertsUserId } : {}),
   };
 }

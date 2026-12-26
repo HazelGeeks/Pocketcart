@@ -1,5 +1,6 @@
 import React from "react";
 import { Linking } from "react-native";
+import { isGoogleBrowserCallback } from "../services/nativeSocialAuth";
 import {
   completeAuthSessionFromUrl,
   type UserProfile,
@@ -94,6 +95,10 @@ export default function useNativeAccountLinks(options: Options) {
       if (isMounted) void handleUrl(url);
     });
     const subscription = Linking.addEventListener("url", ({ url }) => {
+      if (isGoogleBrowserCallback(url)) {
+        handledUrlsRef.current.add(url);
+        return;
+      }
       void handleUrl(url);
     });
     return () => {

@@ -12,8 +12,28 @@ import {
   type UserProfile,
 } from "./userProfile";
 import { isNewlyCreatedUser } from "../utils/socialAuth";
+import { classifyAuthCallbackType, parseAuthCallbackUrl } from "../utils/authCallback";
 
 const authRedirectUrl = process.env.EXPO_PUBLIC_AUTH_REDIRECT_URL?.trim() ?? "";
+let googleBrowserOpen = false;
+
+// Expo's Android auth browser and the app's Linking listener see the same URL.
+// Email verification and recovery still belong to the app's account link handler.
+export function isGoogleBrowserCallback(url: string): boolean {
+  return googleBrowserOpen && url.startsWith(authRedirectUrl) &&
+    classifyAuthCallbackType(parseAuthCallbackUrl(url).type) === "signIn";
+}
+
+async function openGoogleBrowser(url: string) {
+  if (googleBrowserOpen) return null;
+  googleBrowserOpen = true;
+  try {
+    const result = await WebBrowser.openAuthSessionAsync(url, authRedirectUrl);
+    return result.type === "success" && isGoogleBrowserCallback(result.url) ? result.url : null;
+  } finally {
+    googleBrowserOpen = false;
+  }
+}
 
 export type SocialAuthResult = {
   cancelled: boolean;
@@ -135,15 +155,15 @@ export async function signInWithGoogle(): Promise<ServiceResult<SocialAuthResult
       return unavailableResult(error?.message ?? "Unable to start Google sign in.");
     }
 
-    const browserResult = await WebBrowser.openAuthSessionAsync(data.url, authRedirectUrl);
-    if (browserResult.type !== "success") {
+    const callbackUrl = await openGoogleBrowser(data.url);
+    if (!callbackUrl) {
       return {
         data: { cancelled: true, isNewUser: false, profile: null },
         error: null,
       };
     }
 
-    const callbackResult = await completeAuthSessionFromUrl(browserResult.url);
+    const callbackResult = await completeAuthSessionFromUrl(callbackUrl);
     if (!callbackResult.data.profile) {
       return unavailableResult(
         callbackResult.error ?? "Google sign in did not return a user profile.",

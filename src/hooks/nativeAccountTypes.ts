@@ -4,6 +4,7 @@ export type NativeAccountRoute =
   | "auth"
   | "verify"
   | "personalize"
+  | "editPreferences"
   | "freezer"
   | "subscription"
   | "editProfile"

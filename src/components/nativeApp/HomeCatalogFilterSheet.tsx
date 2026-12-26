@@ -9,6 +9,7 @@ import { AppSheet } from "./AppSheet";
 import { type HomeSortMode, SORT_OPTIONS } from "./homeCatalogUtils";
 
 type Props = {
+  preferredBrands?: string[];
   storeFilter: CatalogStoreFilter;
   onSaleOnly: boolean;
   sortMode: HomeSortMode;
@@ -16,7 +17,7 @@ type Props = {
   onApply: (onSaleOnly: boolean, sortMode: HomeSortMode, stores: CatalogStoreFilter) => void;
 };
 
-export function HomeCatalogFilterSheet({ storeFilter, onSaleOnly, sortMode, onClose, onApply }: Props) {
+export function HomeCatalogFilterSheet({ preferredBrands, storeFilter, onSaleOnly, sortMode, onClose, onApply }: Props) {
   const [draftStores, setDraftStores] = React.useState(storeFilter);
   const [draftOnSaleOnly, setDraftOnSaleOnly] = React.useState(onSaleOnly);
   const [draftSortMode, setDraftSortMode] = React.useState(sortMode);
@@ -46,7 +47,7 @@ export function HomeCatalogFilterSheet({ storeFilter, onSaleOnly, sortMode, onCl
           );
         })}
       </View>
-      <HomeStoreFilterChecklist value={draftStores} onChange={setDraftStores} />
+      <HomeStoreFilterChecklist preferredBrands={preferredBrands} value={draftStores} onChange={setDraftStores} />
       <Pressable accessibilityRole="button" onPress={() => onApply(draftOnSaleOnly, draftSortMode, draftStores)} style={st.shoppingEmptyAction}>
         <Text style={st.shoppingEmptyActionText}>Apply filters</Text>
       </Pressable>

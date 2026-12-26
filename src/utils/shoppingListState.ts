@@ -130,3 +130,25 @@ export function restoreShoppingListItems(items: ShoppingListItem[], removed: Sho
   // Restore only deleted entries; preserve quantity changes and new additions made since deletion.
   return [...items, ...removed.filter((item) => !items.some((current) => current.productId === item.productId))];
 }
+
+export type CartUndo = { scope: string; batches: ShoppingListItem[][] };
+
+export function recordCartRemoval(previous: CartUndo | null, scope: string, removed: ShoppingListItem[]) {
+  if (!removed.length) return previous;
+  const batches = previous?.scope === scope ? previous.batches : [];
+  return { scope, batches: [removed, ...batches].slice(0, CART_PRODUCT_LIMIT) };
+}
+
+export function cartUndoState(undo: CartUndo | null, scope: string | null, items: ShoppingListItem[]) {
+  const batch = undo?.scope === scope ? undo.batches[0] : undefined;
+  return {
+    batch,
+    undoCount: batch?.length ?? 0,
+    undoBlocked: Boolean(batch && restoreShoppingListItems(items, batch).length > CART_PRODUCT_LIMIT),
+  };
+}
+
+export function dismissCartRemoval(previous: CartUndo | null, scope: string | null, batch?: ShoppingListItem[]) {
+  if (!batch || previous?.scope !== scope || previous.batches[0] !== batch) return previous;
+  return previous.batches.length > 1 ? { scope: previous.scope, batches: previous.batches.slice(1) } : null;
+}

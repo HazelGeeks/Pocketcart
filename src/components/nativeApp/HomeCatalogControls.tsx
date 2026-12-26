@@ -11,6 +11,7 @@ import { HomeCatalogFilterSheet } from "./HomeCatalogFilterSheet";
 import type { HomeSortMode } from "./homeCatalogUtils";
 
 type Props = {
+  preferredBrands?: string[];
   onOpenMap: () => void;
   storeFilterIds: string[] | null;
   storeFilterReady: boolean;
@@ -34,6 +35,7 @@ type Props = {
 };
 
 export function HomeCatalogControls({
+  preferredBrands,
   onOpenMap,
   profileId, products, findSuggestionNames, favoriteStoreIds, onSelectRetailer, storeFilterIds, storeFilterReady, onApplyStoreFilter,
   query,
@@ -92,7 +94,7 @@ export function HomeCatalogControls({
           </Pressable>
         </View>
         {filterOpen ? (
-          <HomeCatalogFilterSheet key={profileId ?? "guest"}
+          <HomeCatalogFilterSheet preferredBrands={preferredBrands} key={profileId ?? "guest"}
             storeFilter={storeFilterIds ? { ids: storeFilterIds, name: storeFilterName ?? "Selected stores" } : null} onSaleOnly={onSaleOnly} sortMode={sortMode}
             onClose={() => setFilterOpen(false)}
             onApply={(nextOnSaleOnly, nextSortMode, nextStores) => {

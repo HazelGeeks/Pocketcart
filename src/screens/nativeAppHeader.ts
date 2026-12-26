@@ -34,6 +34,7 @@ export function getNativeHeaderContent(options: HeaderOptions) {
     settings: { title: "Account" },
     guestSettings: { title: "Settings" },
     verify: { title: "Verify Email" },
+    editPreferences: { title: "Shopping Profile" },
     personalize: { title: "Shopping Profile" },
     freezer: { title: "My Freezer" },
     subscription: { title: "Pocketcart Plus" },

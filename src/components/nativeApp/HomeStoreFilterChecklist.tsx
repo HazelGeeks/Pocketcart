@@ -7,8 +7,8 @@ import { st } from "../../screens/nativeAppStyles";
 import { marketingPalette as C } from "../../shared/design/palette";
 import { AppIcon } from "../icons/AppIcon";
 
-type Props = { value: CatalogStoreFilter; onChange: (value: CatalogStoreFilter) => void };
-export function HomeStoreFilterChecklist({ value, onChange }: Props) {
+type Props = { preferredBrands?: string[]; value: CatalogStoreFilter; onChange: (value: CatalogStoreFilter) => void };
+export function HomeStoreFilterChecklist({ preferredBrands = [], value, onChange }: Props) {
   const [retailers, setRetailers] = React.useState<CatalogRetailer[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState(false);
@@ -25,6 +25,8 @@ export function HomeStoreFilterChecklist({ value, onChange }: Props) {
     loadStores();
     return () => { generation.current++; };
   }, [loadStores]);
+  const preferred = new Set(preferredBrands.map(name => name.trim().toLowerCase()));
+  const rank = (store: CatalogRetailer) => Number(preferred.has(store.name.toLowerCase()));
   const row = (label: string, checked: boolean, onPress: () => void, mixed = false) => (
     <Pressable key={label} accessibilityRole="checkbox" accessibilityLabel={label}
       accessibilityState={{ checked: mixed ? "mixed" : checked }} onPress={onPress} style={st.homeSortOption}>
@@ -42,7 +44,7 @@ export function HomeStoreFilterChecklist({ value, onChange }: Props) {
       <Pressable accessibilityRole="button" onPress={loadStores} style={st.homeSortOption}>
         <Text style={st.homeSortOptionText}>Couldn't load stores. Tap to retry.</Text>
       </Pressable> : retailers.length === 0 ? <Text style={st.itemMeta}>No stores available yet.</Text> :
-      retailers.map((retailer) => {
+      [...retailers].sort((a, b) => rank(b) - rank(a)).map((retailer) => {
         const selected = value?.ids ?? [];
         const checked = retailer.ids.every((id) => selected.includes(id));
         const mixed = !checked && retailer.ids.some((id) => selected.includes(id));

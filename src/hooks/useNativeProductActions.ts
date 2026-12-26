@@ -27,25 +27,29 @@ export default function useNativeProductActions({
 }: Options) {
   const addProductToWatchlist = React.useCallback(
     async (product: MarketProduct) => {
+      if (!account.profile) {
+        catalog.setActionMessage(null);
+        account.openSignIn();
+        return;
+      }
       catalog.setAddSubmitting(true);
       const { error } = await addWatchlistItem({
         productId: product.id,
         storeId: product.best_store_id,
         name: productDisplayName(product),
         store: product.best_store_name ?? "Unknown store",
-      });
+      }).catch(() => ({ error: "Couldn’t enable the alert. Please try again." }));
       catalog.setAddSubmitting(false);
 
       if (error) {
         if (isSignInRequiredMessage(error)) {
           catalog.setActionMessage(null);
-          shell.openMore();
           account.openSignIn();
-          catalog.setRoute("catalog");
           shell.showToast("Sign in to enable sale alerts.");
           return;
         }
         catalog.setActionMessage(error);
+        shell.showToast(error);
         return;
       }
 
@@ -64,6 +68,10 @@ export default function useNativeProductActions({
 
   const addProductToShoppingList = React.useCallback(
     (product: MarketProduct) => {
+      if (shopping.listLoading) {
+        shell.showToast(shopping.syncMessage ?? "Loading your Cart. Try again in a moment.");
+        return;
+      }
       if (!canAddCartProduct(shopping.items, product.id)) { shell.showToast(CART_LIMIT_MESSAGE); return; }
       const alreadyAdded = shopping.productIds.has(product.id);
       shopping.addProduct(product);

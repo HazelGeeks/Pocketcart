@@ -1,6 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { shoppingHookHarness } = require('./helpers/shoppingHookHarness.cjs');
+const { hookHarness } = require('./helpers/hookHarness.cjs');
+const { sourceModule } = require('./helpers/sourceModule.cjs');
 const { normalizeShoppingListItems, addShoppingListProduct, toggleShoppingListItem, restoreShoppingListItems } = require('../.tmp-tests/utils/shoppingListState.js');
 const { buildShoppingRecommendation } = require('../.tmp-tests/utils/shoppingOptimizer.js');
 const milk = { productId: 'milk', name: 'Milk', unit: '1 L', quantity: 2, category: 'Dairy' };
@@ -110,4 +112,137 @@ test('Cart accepts ten products, preserves quantity changes and rejects an eleve
   assert.equal(updated[0].quantity, 2);
   // Reading an older list must never silently delete data above the new limit.
   assert.equal(normalizeShoppingListItems([...items, { ...items[0], productId: 'legacy' }]).length, 11);
+});
+
+test('consecutive removals undo in reverse order without losing other edits', async () => {
+  const h = shoppingHookHarness(memoryStorage());
+  let list = await h.render();
+  list.addCustomItem('Tea');
+  list.addCustomItem('Rice');
+  list.addCustomItem('Milk');
+  list = await h.render();
+  const id = name => list.items.find(item => item.name === name).productId;
+  list.removeProduct(id('Milk'));
+  list.removeProduct(id('Rice'));
+  list = await h.render();
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 2);
+  assert.ok(id('Rice'));
+  assert.equal(list.undoCount, 1);
+  list.changeQuantity(id('Tea'), 1);
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 3);
+  assert.equal(list.items.find(item => item.name === 'Tea').quantity, 2);
+  assert.equal(list.undoCount, 0);
+  list.clear();
+  list = await h.render();
+  assert.equal(list.undoCount, 3);
+  list.dismissUndo();
+  list = await h.render();
+  assert.equal(list.undoCount, 0);
+  h.unmount();
+});
+
+test('switching accounts clears guest undo history and does not replay queued edits for another owner', async () => {
+  const h = shoppingHookHarness(memoryStorage(), {
+    read: id => id === 'a' ? new Promise(() => {}) : Promise.resolve({ data: [], error: null }),
+  });
+  let list = await h.render();
+  list.addCustomItem('Guest item');
+  list = await h.render();
+  list.clear();
+  assert.equal((await h.render()).undoCount, 1);
+  const loading = await h.render('a');
+  loading.addCustomItem('Private');
+  assert.equal((await h.render('a')).loaded, false);
+  list = await h.render();
+  assert.equal(list.undoCount, 0);
+  assert.equal(list.items.length, 0);
+  loading.addCustomItem('Expired callback');
+  assert.equal((await h.render()).items.length, 0);
+  h.unmount();
+});
+
+test('making space and dismissing just the latest deletion restores the previous item in a full Cart', async () => {
+  const h = shoppingHookHarness(memoryStorage());
+  let list = await h.render();
+  for (let i = 0; i < 10; i++) list.addCustomItem('Item ' + i);
+  list = await h.render();
+  list.removeProduct(list.items[0].productId);
+  list.addCustomItem('Replacement');
+  list = await h.render();
+  assert.equal(list.undoBlocked, true);
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 10);
+  list.removeProduct(list.items.find(item => item.name === 'Replacement').productId);
+  list = await h.render();
+  list.dismissUndo();
+  list = await h.render();
+  assert.equal(list.undoBlocked, false);
+  assert.equal(list.undoCount, 1);
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 10);
+  assert.ok(list.items.some(item => item.name === 'Item 0'));
+  assert.equal(list.undoCount, 0);
+  h.unmount();
+});
+
+test('family undo reports in-flight and failed saves and can retry the same removal', async () => {
+  let items = [milk], fail;
+  const h = hookHarness(react => {
+    const useFamilyCart = sourceModule('src/hooks/useFamilyCart.ts', {
+      react,
+      'react-native': { AppState: { addEventListener: () => ({ remove() {} }) } },
+      'expo-crypto': {},
+      '../utils/shoppingListState': require('../.tmp-tests/utils/shoppingListState.js'),
+      '../utils/shoppingFreezer': require('../.tmp-tests/utils/shoppingFreezer.js'),
+      '../utils/familyCartSync': require('../.tmp-tests/utils/familyCartSync.js'),
+      '../utils/productNames': {},
+      '../services/family': {
+        readFamilyCart: async () => ({ items, revision: 1 }),
+        writeFamilyCart: async (_, __, next) => {
+          if (next.length && !fail) return new Promise((_, reject) => { fail = reject; });
+          items = next;
+          return true;
+        },
+      },
+    }, { setInterval() {}, clearInterval() {} }).default;
+    return () => useFamilyCart('family', 'user');
+  });
+  (await h.render()).removeProduct('milk');
+  (await h.render()).undoRemove();
+  assert.equal((await h.render()).undoBusy, true);
+  fail(Error('offline'));
+  const failed = await h.render();
+  assert.equal(failed.undoBusy, false);
+  assert.equal(failed.undoFailed, true);
+  assert.equal(failed.undoCount, 1);
+  failed.undoRemove();
+  const retried = await h.render();
+  assert.equal(retried.items.length, 1);
+  assert.equal(retried.undoCount, 0);
+  assert.equal(retried.undoFailed, false);
+  h.unmount();
+});
+
+test('Home and product detail do not claim an addition while family membership is loading', async () => {
+  const toasts = [];
+  const h = hookHarness(react => sourceModule('src/hooks/useNativeProductActions.ts', {
+    react, '../utils/shoppingListState': require('../.tmp-tests/utils/shoppingListState.js'),
+    '../services/watchlist': {}, '../utils/serviceErrors': {}, '../utils/productNames': {},
+  }).default);
+  const product = { id: 'milk' };
+  const actions = await h.render({
+    catalog: { filteredProducts: [product] },
+    shell: { showToast: text => toasts.push(text) },
+    shopping: { listLoading: true, syncMessage: 'Loading your Cart…', addProduct: () => assert.fail('Cart not ready') },
+  });
+  actions.addProductToShoppingList(product);
+  actions.addShoppingProductFromHome('milk');
+  assert.deepEqual(toasts, ['Loading your Cart…', 'Loading your Cart…']);
+  h.unmount();
 });

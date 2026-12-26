@@ -8,7 +8,8 @@ import { productDisplayName } from "../../utils/productNames";
 import { st } from "../../screens/nativeAppStyles";
 import { CartProductThumbnail } from "./CartProductThumbnail";
 
-export function FreezerFoodNameField({ draft, saving, onChange }: {
+export function FreezerFoodNameField({ inputRef, draft, saving, onChange }: {
+  inputRef?: React.Ref<TextInput>;
   draft: FreezerItemDraft; saving: boolean; onChange: (draft: FreezerItemDraft) => void;
 }) {
   const [searchOpen, setSearchOpen] = React.useState(false);
@@ -34,7 +35,7 @@ export function FreezerFoodNameField({ draft, saving, onChange }: {
   };
   return <View style={st.freezerField}>
     <Text style={st.freezerFieldLabel}>Food name</Text>
-    <TextInput accessibilityLabel="Food name" value={draft.name} editable={!saving}
+    <TextInput ref={inputRef} accessibilityLabel="Food name" value={draft.name} editable={!saving}
       onFocus={() => setSearchOpen(true)}
       onChangeText={name => { setSearchOpen(true); onChange({ ...draft, name, productId: null }); }}
       placeholder="Search products or type your own food" placeholderTextColor="#7A8B80"

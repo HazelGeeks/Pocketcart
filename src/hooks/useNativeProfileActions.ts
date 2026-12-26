@@ -23,6 +23,8 @@ type Options = {
 };
 
 export default function useNativeProfileActions(options: Options) {
+  const [actionError, setActionError] = React.useState<{ action: "delete" | "logout"; message: string } | null>(null);
+  const clearActionError = React.useCallback(() => setActionError(null), []);
   const updateProfile = React.useCallback(async (nameValue: string, emailValue: string) => {
     const name = nameValue.trim();
     const email = emailValue.trim();
@@ -64,12 +66,14 @@ export default function useNativeProfileActions(options: Options) {
     options.showToast("Password updated.");
   }, [options]);
 
-  const signOut = React.useCallback(async () => {
+  const signOut = React.useCallback(async (disconnectAlerts?: () => Promise<string | null>) => {
     options.setMoreLoading(true);
-    const { error } = await signOutUser();
+    setActionError(null);
+    const alertError = await disconnectAlerts?.().catch(() => "Could not unlink price notifications.");
+    const { error } = await signOutUser().catch(() => ({ error: "Couldn’t log out. Please try again." }));
     options.setMoreLoading(false);
     if (error) {
-      options.setMoreMessage(error);
+      setActionError({ action: "logout", message: error });
       return;
     }
     options.setProfile(null);
@@ -77,16 +81,19 @@ export default function useNativeProfileActions(options: Options) {
     options.setDeleteConfirming(false);
     options.setPendingEmailVerification(false);
     options.setAccountRoute("settings");
-    options.setMoreMessage("Signed out.");
-    options.showToast("Signed out.");
+    const message = alertError ? "Signed out. Price notifications may still arrive on this device. Check system settings." : "Signed out.";
+    options.setMoreMessage(message);
+    options.showToast(message);
   }, [options]);
 
   const deleteAccount = React.useCallback(async () => {
     options.setDeletingAccount(true);
-    const { error, notice } = await deleteNativeUserAccount();
+    setActionError(null);
+    const { error, notice } = await deleteNativeUserAccount()
+      .catch(() => ({ error: "Couldn’t delete the account. Please try again.", notice: null }));
     options.setDeletingAccount(false);
     if (error) {
-      options.setMoreMessage(error);
+      setActionError({ action: "delete", message: error });
       return;
     }
     options.setDeleteConfirming(false);
@@ -97,5 +104,5 @@ export default function useNativeProfileActions(options: Options) {
     options.showToast("Account deleted.");
   }, [options]);
 
-  return { deleteAccount, savePassword, signOut, updateProfile };
+  return { actionError, clearActionError, deleteAccount, savePassword, signOut, updateProfile };
 }

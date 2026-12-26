@@ -201,13 +201,13 @@ export default function useNativeCatalog({
 
   const openProduct = React.useCallback(
     (product: MarketProduct) => {
-      pendingProductOpenRef.current = true;
+      pendingProductOpenRef.current = activeTab !== "home";
       setLinkedProduct(product);
       setSelectedProductId(product.id);
       setRoute("detail");
       onOpenHome();
     },
-    [onOpenHome],
+    [activeTab, onOpenHome],
   );
 
   return {

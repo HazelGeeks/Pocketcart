@@ -21,8 +21,6 @@ type ShoppingListPanelProps = {
   listLoading: boolean;
   message: string | null;
   recommendation: ShoppingRecommendation;
-  undoCount: number;
-  onUndo: () => void;
   onAddProduct: (product: MarketProduct) => void;
   onAddCustom: (name: string) => void;
   onToggleCompleted: (id: string) => void;
@@ -67,12 +65,6 @@ export function ShoppingListPanel(props: ShoppingListPanelProps) {
       <CartSummary itemCount={items.length} familyName={props.familyName} pendingCount={pending.length} total={plan?.total ?? null}
         unpricedCount={recommendation.unpricedProductIds.length} loading={loading} listLoading={listLoading} />
       {props.message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{props.message}</Text> : null}
-      {props.undoCount > 0 ? <View style={st.shoppingUndoBar}>
-        <Text accessibilityLiveRegion="polite" style={[st.shoppingBodyText, st.shoppingItemCopy]}>{props.undoCount} {props.undoCount === 1 ? "item" : "items"} removed</Text>
-        <Pressable accessibilityRole="button" accessibilityLabel="Undo removal" onPress={props.onUndo} style={st.shoppingAddButton}>
-          <Text style={st.shoppingRefreshText}>Undo</Text>
-        </Pressable>
-      </View> : null}
       <ShoppingListComposer disabled={listLoading} onAddProduct={props.onAddProduct} onAddCustom={props.onAddCustom} />
       {listLoading ? null : items.length === 0 ? (
         <View style={st.shoppingEmptyCard}>
