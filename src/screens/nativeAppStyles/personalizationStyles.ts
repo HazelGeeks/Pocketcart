@@ -67,6 +67,7 @@ export const personalizationStyles = StyleSheet.create({
     gap: 8,
   },
   surveyChip: {
+    maxWidth: "100%",
     minHeight: 44,
     borderRadius: 22,
     borderWidth: 1,
@@ -75,12 +76,14 @@ export const personalizationStyles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: 14,
+    paddingVertical: 5,
   },
   surveyChipSelected: {
     borderColor: C.primaryDeep,
     backgroundColor: C.primaryGhost,
   },
   surveyChipText: {
+    textAlign: "center",
     color: C.textSoft,
     fontSize: 13,
     fontFamily: F.semibold,
@@ -101,6 +104,7 @@ export const personalizationStyles = StyleSheet.create({
     borderWidth: 1,
     borderColor: C.line,
     paddingHorizontal: 13,
+    paddingVertical: 6,
   },
   surveyRadioRowSelected: {
     borderColor: C.primaryDeep,
@@ -125,6 +129,7 @@ export const personalizationStyles = StyleSheet.create({
     backgroundColor: C.primaryDeep,
   },
   surveyRadioLabel: {
+    flex: 1,
     color: C.text,
     fontSize: 14,
     fontFamily: F.semibold,

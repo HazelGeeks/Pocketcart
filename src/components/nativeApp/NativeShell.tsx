@@ -73,7 +73,7 @@ export function NativeContextHeader({
               </Svg>
             </Pressable>
           ) : null}
-          <Text accessibilityRole="header" style={st.contextHeaderTitle} numberOfLines={1}>
+          <Text accessibilityRole="header" style={st.contextHeaderTitle} numberOfLines={2} adjustsFontSizeToFit>
             {title}
           </Text>
         </View>
@@ -147,7 +147,7 @@ export function NativeBottomTabs({
             >
               <View style={st.tabBtnContent}>
                 <TabIcon tabId={tab.id} active={active} />
-                <Text numberOfLines={1} style={[st.tabLabel, active && st.tabLabelActive]}>
+                <Text numberOfLines={1} adjustsFontSizeToFit style={[st.tabLabel, active && st.tabLabelActive]}>
                   {tab.label}
                 </Text>
                 {tab.id === "alerts" && unreadAlertCount > 0 ? (
