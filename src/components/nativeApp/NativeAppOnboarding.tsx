@@ -1,118 +1,74 @@
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { st } from "../../screens/nativeAppStyles";
-
-type Step = "location" | "alerts";
 
 type NativeAppOnboardingProps = {
   visible: boolean;
-  step: Step;
+  step: "location" | "alerts";
   locationPostalCode: string;
-  alertsEnabled: boolean;
+  signedIn: boolean;
   requesting?: boolean;
   message?: string | null;
   onChangePostalCode: (value: string) => void;
   onShareLocation: () => void;
   onSetPostalLocation: () => void;
   onSkipLocation: () => void;
-  onSetAlerts: (enabled: boolean) => void;
-  onFinish: () => void;
+  onSignIn: () => void;
+  onFinish: (enabled: boolean) => void;
 };
 
 export function NativeAppOnboarding({
-  visible,
-  step,
-  locationPostalCode,
-  alertsEnabled,
-  requesting = false,
-  message,
-  onChangePostalCode,
-  onShareLocation,
-  onSetPostalLocation,
-  onSkipLocation,
-  onSetAlerts,
-  onFinish,
+  visible, step, locationPostalCode, signedIn, requesting = false, message, onChangePostalCode,
+  onShareLocation, onSetPostalLocation, onSkipLocation, onSignIn, onFinish,
 }: NativeAppOnboardingProps) {
   if (!visible) return null;
-
   const location = step === "location";
+  const submitPostal = () => {
+    Keyboard.dismiss();
+    if (!requesting) onSetPostalLocation();
+  };
   return (
-    <View style={st.onboardingBackdrop}>
-      <View style={st.onboardingCard}>
-        <Text style={st.sectionSub}>
-          {location ? "Step 1 / 2 · Location" : "Step 2 / 2 · Price alerts"}
-        </Text>
-        <Text style={st.onboardingTitle}>
-          {location ? "Find deals near you" : "Get price alerts"}
-        </Text>
-        <Text style={st.onboardingMeta}>
-          {location
-            ? "Continue to choose location access, or enter your postal code to find nearby stores."
-            : "Choose whether to receive price alerts. With alerts on, Continue opens your notification settings prompt."}
-        </Text>
-        {location && (
-          <TextInput
-            accessibilityLabel="Postal code"
-            value={locationPostalCode}
-            onChangeText={onChangePostalCode}
-            placeholder="Postal code"
-            placeholderTextColor={st.onboardingMeta.color}
-            autoCapitalize="characters"
-            autoCorrect={false}
-            style={st.formInput}
-          />
-        )}
-        {message ? (
-          <Text accessibilityRole="alert" style={st.itemMeta}>
-            {message}
+    <KeyboardAvoidingView accessibilityViewIsModal style={st.onboardingBackdrop}
+      behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <ScrollView keyboardShouldPersistTaps="handled" style={{ width: "100%" }}
+        contentContainerStyle={{ flexGrow: 1, justifyContent: "center", alignItems: "center", padding: 16 }}>
+        <View style={st.onboardingCard}>
+          <Text style={st.sectionSub}>{location ? "Step 1 / 2 · Location" : "Step 2 / 2 · Price alerts"}</Text>
+          <Text style={st.onboardingTitle}>{location ? "Find deals near you" : "Get price alerts"}</Text>
+          <Text style={st.onboardingMeta}>
+            {location
+              ? "Enter your postal code or allow location access to find nearby stores."
+              : signedIn
+                ? "Get notified when watched products go on sale. Enabling alerts may ask for notification permission."
+                : "Sign in to link alerts to your account. You can choose whether to allow notifications after signing in."}
           </Text>
-        ) : null}
-        <View style={st.onboardingActions}>
-          {!location && (
-            <Pressable
-              accessibilityRole="switch"
-              accessibilityLabel="Price alerts"
-              accessibilityState={{ checked: alertsEnabled, disabled: requesting }}
-              disabled={requesting}
-              onPress={() => onSetAlerts(!alertsEnabled)}
-              style={[st.authBtn, st.authBtnSecondary, st.onboardingBtn]}
-            >
-              <Text style={st.authBtnSecondaryText}>
-                {alertsEnabled ? "Alerts on" : "Alerts off"}
+          {location ? (
+            <TextInput accessibilityLabel="Postal code" value={locationPostalCode} editable={!requesting}
+              onChangeText={onChangePostalCode} placeholder="Postal code" placeholderTextColor={st.onboardingMeta.color}
+              autoCapitalize="characters" autoCorrect={false} returnKeyType="done" onSubmitEditing={submitPostal} style={st.formInput} />
+          ) : null}
+          {message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{message}</Text> : null}
+          <View style={st.onboardingActions}>
+            <Pressable accessibilityRole="button" disabled={requesting}
+              onPress={location ? submitPostal : signedIn ? () => onFinish(true) : onSignIn}
+              style={[st.authBtn, st.authBtnPrimary, st.onboardingBtn]}>
+              <Text style={st.authBtnPrimaryText}>
+                {location ? "Use my postal code" : requesting ? "Enabling…" : signedIn ? "Enable price alerts" : "Sign in to set up alerts"}
               </Text>
             </Pressable>
-          )}
-          <Pressable
-            accessibilityRole="button"
-            disabled={requesting}
-            onPress={location ? onShareLocation : onFinish}
-            style={[st.authBtn, st.authBtnPrimary, st.onboardingBtn]}
-          >
-            <Text style={st.authBtnPrimaryText}>
-              {requesting ? (location ? "Locating…" : "Saving…") : "Continue"}
-            </Text>
+            {location ? (
+              <Pressable accessibilityRole="button" disabled={requesting}
+                onPress={() => { Keyboard.dismiss(); onShareLocation(); }}
+                style={[st.authBtn, st.authBtnSecondary, st.onboardingBtn]}>
+                <Text style={st.authBtnSecondaryText}>{requesting ? "Locating…" : "Use my current location"}</Text>
+              </Pressable>
+            ) : null}
+          </View>
+          <Pressable accessibilityRole="button" disabled={requesting}
+            onPress={() => { Keyboard.dismiss(); if (location) onSkipLocation(); else onFinish(false); }} style={st.onboardingSkip}>
+            <Text style={st.onboardingSkipText}>Skip for now</Text>
           </Pressable>
-          {location && (
-            <Pressable
-              accessibilityRole="button"
-              disabled={requesting}
-              onPress={onSetPostalLocation}
-              style={[st.authBtn, st.authBtnSecondary, st.onboardingBtn]}
-            >
-              <Text style={st.authBtnSecondaryText}>Use my postal code</Text>
-            </Pressable>
-          )}
         </View>
-        {location && (
-          <Pressable
-            accessibilityRole="button"
-            disabled={requesting}
-            onPress={onSkipLocation}
-            style={st.onboardingSkip}
-          >
-            <Text style={st.onboardingSkipText}>Skip</Text>
-          </Pressable>
-        )}
-      </View>
-    </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }

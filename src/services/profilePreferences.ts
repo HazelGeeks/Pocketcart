@@ -36,12 +36,12 @@ type ServiceResult<T> = {
   error: string | null;
 };
 
-export async function getProfilePreferences(): Promise<ServiceResult<ProfilePreferences | null>> {
-  if (!hasSupabaseEnv || !supabase) return { data: null, error: null };
+export async function getProfilePreferences(profileId: string): Promise<ServiceResult<ProfilePreferences | null>> {
+  if (!hasSupabaseEnv || !supabase) return { data: null, error: "Account unavailable." };
 
   const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) {
-    return { data: null, error: userError?.message ?? null };
+  if (userError || userData.user?.id !== profileId) {
+    return { data: null, error: userError?.message ?? "Sign in to sync preferences." };
   }
 
   const { data, error } = await supabase
@@ -58,12 +58,13 @@ export async function getProfilePreferences(): Promise<ServiceResult<ProfilePref
 
 export async function saveProfilePreferences(
   preferences: ProfilePreferences,
+  profileId: string,
 ): Promise<ServiceResult<ProfilePreferences>> {
-  if (!hasSupabaseEnv || !supabase) return { data: preferences, error: null };
+  if (!hasSupabaseEnv || !supabase) return { data: preferences, error: "Account unavailable." };
 
   const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) {
-    return { data: preferences, error: userError?.message ?? null };
+  if (userError || userData.user?.id !== profileId) {
+    return { data: preferences, error: userError?.message ?? "Sign in to sync preferences." };
   }
 
   const { error } = await supabase.from("profile_preferences").upsert({

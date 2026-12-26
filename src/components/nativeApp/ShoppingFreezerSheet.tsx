@@ -2,8 +2,8 @@ import React from "react";
 import useFreezerStorage from "../../hooks/useFreezerStorage";
 import { useFamily } from "../../contexts/FamilyContext";
 import { randomUUID } from "expo-crypto";
-import { KeyboardAvoidingView, Modal, Platform, ScrollView, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Text } from "react-native";
+import { AppSheet } from "./AppSheet";
 import type { ShoppingListItem } from "../../hooks/useShoppingList";
 import { saveMyFreezerItem } from "../../services/myFreezer";
 import { refreshFreezerReminders } from "../../services/freezerNotifications";
@@ -36,19 +36,13 @@ export function ShoppingFreezerSheet({ item, userId, onClose, onSaved }: Props) 
     } catch { if (alive.current) setMessage("Food could not be saved. Please try again."); }
     finally { submitting.current = false; if (alive.current) setSaving(false); }
   };
-  return <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={() => { if (!submitting.current) onClose(); }}>
-    <SafeAreaView style={{ flex: 1, backgroundColor: "white" }}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 20, gap: 12 }}>
-          <Text style={st.shoppingSectionTitle}>Add to My Freezer</Text>
-          <Text style={st.shoppingFootnote}>Check storage and best-before date. Your purchased item stays in Cart.</Text>
-          {message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{message}</Text> : null}
-          {storage.error ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{storage.error}</Text> : null}
-          {storage.loading ? <Text style={st.shoppingFootnote}>Loading storage locations…</Text> : null}
-          <MyFreezerItemForm storageUnits={storage.units} draft={draft} editing={false} saving={saving || storage.loading} onChange={setDraft}
-            onCancel={() => { if (!submitting.current) onClose(); }} onSubmit={() => void save()} />
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
-  </Modal>;
+  return (
+    <AppSheet title="Add to My Freezer" visible busy={saving} revealFooter={Boolean(message)} onClose={() => { if (!submitting.current) onClose(); }}>
+      <Text style={st.shoppingFootnote}>Check storage and best-before date. Your purchased item stays in Cart.</Text>
+      {storage.error ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{storage.error}</Text> : null}
+      {storage.loading ? <Text style={st.shoppingFootnote}>Loading storage locations…</Text> : null}
+      <MyFreezerItemForm storageUnits={storage.units} draft={draft} editing={false} saving={saving || storage.loading}
+        message={message} onChange={value => { setMessage(null); setDraft(value); }} onSubmit={() => void save()} />
+    </AppSheet>
+  );
 }

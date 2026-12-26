@@ -17,9 +17,10 @@ const INTEREST_OPTIONS = [
   "Household",
 ];
 
-const FREQUENCY_OPTIONS = Object.entries(SHOPPING_FREQUENCY_LABELS) as Array<
-  [ShoppingFrequency, string]
->;
+const FREQUENCY_OPTIONS: [ShoppingFrequency | null, string][] = [
+  ...Object.entries(SHOPPING_FREQUENCY_LABELS) as [ShoppingFrequency, string][],
+  [null, "Prefer not to answer"],
+];
 
 type PersonalizationPanelProps = {
   editing?: boolean;
@@ -27,7 +28,7 @@ type PersonalizationPanelProps = {
   storeOptions: string[];
   saving: boolean;
   onSave: (preferences: ProfilePreferences) => void;
-  onDraftChange: (preferences: ProfilePreferences) => void;
+  error: string | null;
   onSkip: () => void;
 };
 
@@ -37,62 +38,32 @@ export function PersonalizationPanel({
   storeOptions,
   saving,
   onSave,
-  onDraftChange,
+  error,
   onSkip,
 }: PersonalizationPanelProps) {
   const [interests, setInterests] = React.useState(initialPreferences.interestedCategories);
   const [frequency, setFrequency] = React.useState<ShoppingFrequency | null>(initialPreferences.shoppingFrequency);
   const [favoriteStores, setFavoriteStores] = React.useState(initialPreferences.favoriteStores);
 
-  React.useEffect(() => {
-    if (editing) return;
-    onDraftChange({
-      interestedCategories: interests,
-      shoppingFrequency: frequency,
-      favoriteStores,
-      completed: initialPreferences.completed,
-    });
-  }, [editing, favoriteStores, frequency, initialPreferences.completed, interests, onDraftChange]);
-
   const toggleValue = (value: string, values: string[], setValues: (next: string[]) => void) => {
     setValues(values.includes(value) ? values.filter((item) => item !== value) : [...values, value]);
   };
 
-  const actions = (
-    <View style={[st.personalizationActions, editing && { flexDirection: "row", alignItems: "center" }]}>
-        <Pressable
-          accessibilityRole="button"
-          onPress={() => onSave({
-            interestedCategories: interests,
-            shoppingFrequency: frequency,
-            favoriteStores,
-            completed: true,
-          })}
-          style={[st.settingsButton, st.settingsButtonPrimary, editing && { flex: 1 }]}
-          disabled={saving}
-        >
-          <Text style={st.settingsButtonPrimaryText}>{saving ? "Saving..." : "Save Preferences"}</Text>
-        </Pressable>
-        <Pressable accessibilityRole="button" onPress={onSkip} style={st.personalizationSkipButton} disabled={saving}>
-          <Text style={st.authTextButtonLabel}>{editing ? "Cancel" : "Skip for now"}</Text>
-        </Pressable>
-      </View>
-  );
   return (
     <View style={st.personalizationPage}>
-      {editing ? actions : null}
       {!editing ? <View style={st.authIntro}>
         <Text style={st.authTitle}>Make PocketCart more useful</Text>
         <Text style={st.authDescription}>
-          Three quick questions help us prioritize relevant deals. Every question is optional.
+          Choose what to see first in your filters. Every question is optional.
         </Text>
       </View> : null}
 
-      <SurveyQuestion compact={editing} number="1" title="What do you usually shop for?" description="Choose as many as you like.">
+      <SurveyQuestion compact={editing} number="1" title="What do you usually shop for?" description="Matching categories appear first on Home.">
         <View style={st.surveyChipWrap}>
           {INTEREST_OPTIONS.map((option) => (
             <ChoiceChip
               key={option}
+              disabled={saving}
               label={option}
               selected={interests.includes(option)}
               onPress={() => toggleValue(option, interests, setInterests)}
@@ -101,11 +72,12 @@ export function PersonalizationPanel({
         </View>
       </SurveyQuestion>
 
-      <SurveyQuestion compact={editing} number="2" title="How often do you buy groceries?">
+      <SurveyQuestion compact={editing} number="2" title="How often do you buy groceries?" description="Optional. This helps us understand shopping habits.">
         <View style={st.surveyOptionStack}>
           {FREQUENCY_OPTIONS.map(([value, label]) => (
             <Pressable
-              key={value}
+              key={value ?? "none"}
+              disabled={saving}
               accessibilityRole="radio"
               accessibilityState={{ checked: frequency === value }}
               onPress={() => setFrequency(value)}
@@ -120,11 +92,12 @@ export function PersonalizationPanel({
         </View>
       </SurveyQuestion>
 
-      <SurveyQuestion compact={editing} number="3" title="Which stores do you visit most?" description="Select any stores you regularly use.">
+      <SurveyQuestion compact={editing} number="3" title="Which stores do you visit most?" description="These brands appear first in store filters. Favorite branches and alerts stay separate.">
         <View style={st.surveyChipWrap}>
-          {storeOptions.map((option) => (
+          {[...new Set([...storeOptions, ...favoriteStores])].map((option) => (
             <ChoiceChip
               key={option}
+              disabled={saving}
               label={option}
               selected={favoriteStores.includes(option)}
               onPress={() => toggleValue(option, favoriteStores, setFavoriteStores)}
@@ -133,7 +106,25 @@ export function PersonalizationPanel({
         </View>
       </SurveyQuestion>
 
-      {!editing ? actions : null}
+      <View style={st.personalizationActions}>
+        {error ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{error}</Text> : null}
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => onSave({
+            interestedCategories: interests,
+            shoppingFrequency: frequency,
+            favoriteStores,
+            completed: true,
+          })}
+          style={[st.settingsButton, st.settingsButtonPrimary]}
+          disabled={saving}
+        >
+          <Text style={st.settingsButtonPrimaryText}>{saving ? "Saving..." : "Save Preferences"}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={onSkip} style={st.personalizationSkipButton} disabled={saving}>
+          <Text style={st.authTextButtonLabel}>{editing ? "Cancel" : "Skip for now"}</Text>
+        </Pressable>
+      </View>
     </View>
   );
 }
@@ -165,9 +156,10 @@ function SurveyQuestion({
   );
 }
 
-function ChoiceChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+function ChoiceChip({ label, selected, disabled, onPress }: { label: string; disabled: boolean; selected: boolean; onPress: () => void }) {
   return (
     <Pressable
+      disabled={disabled}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
       onPress={onPress}

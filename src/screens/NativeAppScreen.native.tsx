@@ -7,6 +7,7 @@ import {
   Animated,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Pressable,
   ScrollView,
   Text,
   View,
@@ -46,27 +47,31 @@ export default function NativeAppScreen() { return <FamilyProvider><NativeAppCon
 function NativeAppContent() {
   const { pad, w } = useLayout();
   const insets = useSafeAreaInsets();
-  const shell = useNativeShellState();
+  const tabs = useNativeShellState();
   const onboarding = useNativeOnboarding();
   const homeWasNearEndRef = React.useRef(false);
   const alerts = useNativeSaleAlerts({
-    activeTab: shell.activeTab,
+    activeTab: tabs.activeTab,
     alertsEnabled: onboarding.state.alertsEnabled,
-    showToast: shell.showToast,
+    showToast: tabs.showToast,
   });
   const account = useNativeAccount({
-    activeTab: shell.activeTab,
+    activeTab: tabs.activeTab,
     clearWatchlist: alerts.clearWatchlist,
     loadWatchlist: alerts.loadWatchlist,
-    onOpenMore: shell.openMore,
-    showToast: shell.showToast,
+    onOpenMore: tabs.openMore,
+    showToast: tabs.showToast,
   });
+  // Sign-in overlays the current tab. Only the full-page signup steps temporarily
+  // render Account, leaving the underlying product, tab and scroll position intact.
+  const signup = account.displayRoute === "verify" || account.displayRoute === "personalize";
+  const shell = signup ? { ...tabs, activeTab: "more" as const } : tabs;
   const guestAccount = shell.activeTab === "more" && !account.profile && account.displayRoute === "settings";
   useFamilyNavigation(account, shell.openMore, onboarding.setVisible);
   const favoriteStores = useFavoriteStores(account.profile?.id ?? null, shell.showToast);
   const catalog = useNativeCatalog({
     profileId: account.profile?.id ?? null,
-    activeTab: shell.activeTab,
+    activeTab: tabs.activeTab,
     favoriteStoreIds: favoriteStores.storeIds,
     horizontalPad: pad,
     onOpenHome: shell.openHome,
@@ -77,6 +82,7 @@ function NativeAppContent() {
     onboarding.setVisible(false);
   }, [onboarding.setVisible]);
   const map = useNativeStoreMap({
+    showSurvey: account.displayRoute === "personalize" || account.displayRoute === "editPreferences",
     activeTab: shell.activeTab,
     favoriteStoreIds: favoriteStores.storeIds,
     onboardingState: onboarding.state,
@@ -87,7 +93,7 @@ function NativeAppContent() {
     focusMapOnUser: map.focusUserLocation,
     onboarding,
     profile: account.profile,
-    setHomeActionMessage: catalog.setActionMessage,
+    openSignIn: account.openSignIn,
     setMapMessage: map.setMessage,
     setMapQuery: map.setQuery,
     setMoreLoading: account.setMoreLoading,
@@ -100,6 +106,7 @@ function NativeAppContent() {
     profileId: account.profile?.id ?? null,
     productById: catalog.productById,
   });
+  const showUndo = shell.activeTab === "shopping" && shopping.undoCount > 0;
   const showFlyerDeals = React.useCallback((ids: string[], name: string) => {
     catalog.setQuery("");
     catalog.setCategory("All");
@@ -222,7 +229,7 @@ function NativeAppContent() {
               paddingBottom:
                 shell.activeTab === "more" && account.displayRoute !== "settings"
                   ? 24 + Math.max(insets.bottom, 10)
-                  : 112 + Math.max(insets.bottom, 10),
+                  : (showUndo ? 176 : 112) + Math.max(insets.bottom, 10),
             },
           ]}
           showsVerticalScrollIndicator={false}
@@ -231,6 +238,7 @@ function NativeAppContent() {
         >
           {shell.activeTab === "home" ? (
             <NativeHomeTab
+              preferences={account.profile ? account.profilePreferences : undefined}
               alertEnabled={Boolean(catalog.selectedProduct && alerts.monitoredItems.some(item => item.product_id === catalog.selectedProduct?.id && alerts.activeIds.includes(item.id)))}
               onManageAlerts={openAlerts}
               catalog={catalog}
@@ -244,15 +252,15 @@ function NativeAppContent() {
             />
           ) : null}
           <NativeListTabs horizontalPad={pad} onOpenProduct={openAlertProduct} onOpenFlyerStore={openFlyerStore}
-            onSignIn={() => { account.openSignIn(); shell.setActiveTab("more"); }}
+            onSignIn={account.openSignIn}
             activeTab={shell.activeTab}
             alerts={alerts}
             onBrowseDeals={shell.openHome}
             shopping={shopping}
           />
-          {shell.activeTab === "freezer" ? <NativeFreezerTab cartItems={shopping.items} userId={account.profile?.id ?? null} onSignIn={() => { account.openSignIn(); shell.openMore(); }} /> : null}
+          {shell.activeTab === "freezer" ? <NativeFreezerTab cartItems={shopping.items} userId={account.profile?.id ?? null} onSignIn={account.openSignIn} /> : null}
           {FOOD_SCAN_ENABLED && shell.activeTab === "scan" ? <FoodScanPanel onOpenProduct={catalog.openProduct} /> : null}
-          {shell.activeTab === "receipts" ? <NativeReceiptsTab key={account.profile?.id ?? "guest"} userId={account.profile?.id ?? null} onSignIn={() => { account.openSignIn(); shell.openMore(); }} /> : null}
+          {shell.activeTab === "receipts" ? <NativeReceiptsTab key={account.profile?.id ?? "guest"} userId={account.profile?.id ?? null} onSignIn={account.openSignIn} /> : null}
           {shell.activeTab === "more" ? (
             <NativeAccountTab
               account={account}
@@ -277,23 +285,34 @@ function NativeAppContent() {
           onSelectTab={navigation.selectTab}
         />
       ) : null}
-      {(shell.activeTab === "more" || shell.activeTab === "feed") && account.accountRoute === "auth" ? <NativeAuthSheet account={account} /> : null}
+      {account.accountRoute === "auth" ? <NativeAuthSheet account={account} /> : null}
       <NativeAppOnboarding
-        visible={onboarding.visible}
+        visible={onboarding.visible && !signup && account.accountRoute !== "auth" && account.accountRoute !== "resetPassword"}
         step={onboarding.step}
         locationPostalCode={onboarding.postalCode}
-        alertsEnabled={onboarding.alertsEnabled}
+        signedIn={Boolean(account.profile)}
+        onSignIn={account.openSignIn}
         requesting={permissions.requesting}
         message={onboarding.message}
-        onChangePostalCode={onboarding.setPostalCode}
+        onChangePostalCode={value => { onboarding.setMessage(null); onboarding.setPostalCode(value); }}
         onShareLocation={() => void permissions.shareLocation("onboarding")}
         onSetPostalLocation={() => void permissions.usePostalLocation("onboarding")}
         onSkipLocation={permissions.skipLocation}
-        onSetAlerts={onboarding.setAlertsEnabled}
-        onFinish={() => {
-          void permissions.finishAlertsStep();
-        }}
+        onFinish={enabled => void permissions.finishAlertsStep(enabled)}
       />
+      {showUndo ? (
+        <View style={[st.shoppingUndoBar, { left: pad, right: pad, bottom: 94 + Math.max(insets.bottom, 10) }]}>
+          <Text accessibilityLiveRegion="polite" style={[st.shoppingBodyText, st.shoppingItemCopy]}>
+            {shopping.undoCount} {shopping.undoCount === 1 ? "item" : "items"} removed
+          </Text>
+          <Pressable accessibilityRole="button" accessibilityLabel="Undo removal" onPress={shopping.undoRemove} style={st.shoppingAddButton}>
+            <Text style={st.shoppingRefreshText}>Undo</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel="Dismiss undo" onPress={shopping.dismissUndo} style={st.headerIconButton}>
+            <Text style={st.shoppingBodyText}>✕</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {shell.toastMessage ? (
         <View
           pointerEvents="none"
@@ -305,7 +324,7 @@ function NativeAppContent() {
               bottom:
                 shell.activeTab === "more" && account.displayRoute !== "settings"
                   ? 18 + Math.max(insets.bottom, 10)
-                  : 94 + Math.max(insets.bottom, 10),
+                  : (showUndo ? 154 : 94) + Math.max(insets.bottom, 10),
             },
           ]}
         >

@@ -1,4 +1,4 @@
-import { CART_PRODUCT_LIMIT, CART_LIMIT_MESSAGE } from "../utils/shoppingListState";
+import { CART_PRODUCT_LIMIT, CART_LIMIT_MESSAGE, type CartUndo, recordCartRemoval } from "../utils/shoppingListState";
 import React from "react";
 import { AppState } from "react-native";
 import { randomUUID } from "expo-crypto";
@@ -12,7 +12,7 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
   const scope = familyId && userId ? `${userId}/${familyId}` : null;
   const [snapshot, setSnapshot] = React.useState<{ scope: string | null; items: ShoppingListItem[]; loaded: boolean }>({ scope: null, items: [], loaded: false });
   const [syncMessage, setSyncMessage] = React.useState<string | null>(null);
-  const [undo, setUndo] = React.useState<{ scope: string; items: ShoppingListItem[] } | null>(null);
+  const [undo, setUndo] = React.useState<CartUndo | null>(null);
   const [saving, setSaving] = React.useState(false);
   const current = React.useRef(scope);
   current.current = scope;
@@ -38,7 +38,7 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
     const resume = AppState.addEventListener("change", next => { if (next === "active") void reload(); });
     return () => { version.current++; clearInterval(timer); resume.remove(); };
   }, [reload]);
-  const mutate = React.useCallback((fn: (items: ShoppingListItem[]) => ShoppingListItem[], captureUndo = false) => {
+  const mutate = React.useCallback((fn: (items: ShoppingListItem[]) => ShoppingListItem[], captureUndo = false, restored?: ShoppingListItem[]) => {
     if (!scope) return;
     pending.current++; version.current++; setSaving(true);
     chain.current = chain.current.then(async () => {
@@ -52,7 +52,10 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
       }, () => current.current === scope);
       if (current.current === scope) {
         setSnapshot({ scope, items, loaded: true }); setSyncMessage(null);
-        if (captureUndo) setUndo({ scope, items: removed });
+        if (captureUndo) setUndo(previous => recordCartRemoval(previous, scope, removed));
+        if (restored) setUndo(previous => previous?.scope === scope
+          ? { scope, batches: previous.batches.filter(batch => batch !== restored) }
+          : previous);
       }
     }).catch(error => {
       if (current.current === scope) setSyncMessage(`${error instanceof Error ? error.message : "Could not confirm your change."} Refresh the Cart before trying again.`);
@@ -73,7 +76,11 @@ export default function useFamilyCart(familyId: string | null, userId: string | 
     markStored: (id: string, freezerId: string) => mutate(items => markShoppingItemStored(items, id, freezerId)),
     removeProduct: (id: string) => mutate(items => removeShoppingListProduct(items, id), true),
     clear: () => mutate(() => [], true),
-    undoCount: undo?.scope === scope ? undo.items.length : 0,
-    undoRemove: () => { if (undo?.scope === scope) { mutate(items => restoreShoppingListItems(items, undo.items)); setUndo(null); } },
+    dismissUndo: () => setUndo(null),
+    undoCount: undo?.scope === scope ? undo.batches[0]?.length ?? 0 : 0,
+    undoRemove: () => {
+      const removed = undo?.scope === scope ? undo.batches[0] : null;
+      if (removed && !saving) mutate(items => restoreShoppingListItems(items, removed), false, removed);
+    },
   };
 }

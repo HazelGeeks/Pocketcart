@@ -12,6 +12,7 @@ import useMapLocationSearch from "./useMapLocationSearch";
 
 type UseNativeStoreMapOptions = {
   activeTab: NativeTabId;
+  showSurvey?: boolean;
   favoriteStoreIds: string[];
   onboardingState: NativeOnboardingState;
   onHideOnboarding: () => void;
@@ -19,7 +20,7 @@ type UseNativeStoreMapOptions = {
 };
 
 export default function useNativeStoreMap({
-  activeTab, favoriteStoreIds, onboardingState, onHideOnboarding, showToast,
+  activeTab, showSurvey, favoriteStoreIds, onboardingState, onHideOnboarding, showToast,
 }: UseNativeStoreMapOptions) {
   const mapRef = React.useRef<MapView | null>(null);
   const [query, updateQuery] = React.useState("");
@@ -39,9 +40,9 @@ export default function useNativeStoreMap({
       ? { latitude: locationLatitude, longitude: locationLongitude } : null;
   }, [locationMode, locationLatitude, locationLongitude]);
   const origin = selected ?? userLocation;
-  // Fetch the catalogue once per map visit, not on every keystroke.
+  // Map and survey share the retailer catalogue.
   React.useEffect(() => {
-    if (activeTab !== "map") return;
+    if (activeTab !== "map" && !showSurvey) return;
     let current = true;
     setLoading(true);
     void listStores().then(({ data, error }) => {
@@ -52,7 +53,7 @@ export default function useNativeStoreMap({
       if (current) setMessage("Stores could not be loaded. Leave and reopen Map to retry.");
     }).finally(() => { if (current) setLoading(false); });
     return () => { current = false; };
-  }, [activeTab]);
+  }, [activeTab, showSurvey]);
 
   const filteredStores = React.useMemo(() => stores
     .filter((store) => (selected || matchesStoreFilter(store, query)) &&
@@ -169,7 +170,7 @@ export default function useNativeStoreMap({
     mapRef.current?.animateToRegion({ latitude, longitude, latitudeDelta: 0.04, longitudeDelta: 0.04 }, 260);
   }, [setQuery]);
   const personalizationStoreOptions = React.useMemo(() => {
-    const names = [...new Set(stores.map((store) => (store.brand ?? store.name).trim()).filter(Boolean))].slice(0, 10);
+    const names = [...new Set(stores.map((store) => (store.brand?.trim() || store.name.split(" - ")[0].trim())).filter(Boolean))].slice(0, 10);
     return names.length ? names : ["Costco", "Walmart", "No Frills", "Save-On-Foods", "T&T", "H Mart"];
   }, [stores]);
 

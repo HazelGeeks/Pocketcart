@@ -48,10 +48,10 @@ function validDateOnly(value: string): boolean {
 
 export function validateFreezerItemDraft(
   draft: FreezerItemDraft,
-): { ok: true; value: ValidFreezerItemInput } | { ok: false; error: string } {
+): { ok: true; value: ValidFreezerItemInput } | { ok: false; error: string; field?: "name" | "quantity" } {
   const name = draft.name.trim();
-  if (!name) return { ok: false, error: "Food name is required." };
-  if (name.length > 100) return { ok: false, error: "Food name must be 100 characters or fewer." };
+  if (!name) return { ok: false, field: "name", error: "Food name is required." };
+  if (name.length > 100) return { ok: false, field: "name", error: "Food name must be 100 characters or fewer." };
 
   if (!["fridge", "freezer"].includes(draft.storageArea)) return { ok: false, error: "Choose a refrigerator or freezer." };
   if (draft.storageUnitId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(draft.storageUnitId)) {
@@ -63,8 +63,8 @@ export function validateFreezerItemDraft(
   }
 
   const quantity = Number(draft.quantity.trim());
-  if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 9999) {
-    return { ok: false, error: "Quantity must be greater than 0 and no more than 9,999." };
+  if (!Number.isFinite(quantity) || quantity < 0.01 || quantity > 9999) {
+    return { ok: false, field: "quantity", error: "Quantity must be 0.01 to 9,999." };
   }
 
   const unit = draft.unit.trim();

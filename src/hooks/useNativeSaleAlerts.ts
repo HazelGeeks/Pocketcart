@@ -136,12 +136,18 @@ export default function useNativeSaleAlerts({
   }, []);
 
   const removeMonitoredProduct = async (id: string) => {
-    if (removingId) return;
+    if (removingId) return null;
     setRemovingId(id);
     try {
       const { error } = await removeWatchlistItem(id);
-      if (error) { setAlertsMessage(error); return; }
-      await loadWatchlist(); showToast("Product alert removed.");
+      if (error) return error;
+      setMonitoredItems(items => items.filter(item => item.id !== id));
+      setActiveIds(ids => ids.filter(value => value !== id));
+      showToast("Product alert removed.");
+      void loadWatchlist();
+      return null;
+    } catch {
+      return "Couldn’t remove this alert. Please try again.";
     } finally { setRemovingId(null); }
   };
 

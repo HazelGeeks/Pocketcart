@@ -71,7 +71,7 @@ async function currentUserId(): Promise<{ userId: string | null; error: string |
   return { userId: user.id, error: null };
 }
 
-export async function registerPushTokenForCurrentUser(): Promise<PushRegistrationResult> {
+export async function registerPushTokenForCurrentUser(requestPermission = true): Promise<PushRegistrationResult> {
   if (Platform.OS === "web") {
     return {
       granted: false,
@@ -81,10 +81,14 @@ export async function registerPushTokenForCurrentUser(): Promise<PushRegistratio
     };
   }
 
+  const { userId, error: userError } = await currentUserId();
+  if (!userId) {
+    return { granted: false, registered: false, token: null, message: userError ?? "Sign in to link push alerts to this device." };
+  }
   configurePushNotificationHandler();
 
   const existingPermission = await Notifications.getPermissionsAsync();
-  const finalPermission = hasNotificationPermission(existingPermission)
+  const finalPermission = !requestPermission || hasNotificationPermission(existingPermission)
     ? existingPermission
     : await Notifications.requestPermissionsAsync();
 
@@ -115,16 +119,6 @@ export async function registerPushTokenForCurrentUser(): Promise<PushRegistratio
       registered: false,
       token: null,
       message: error instanceof Error ? error.message : "Unable to create Expo push token.",
-    };
-  }
-
-  const { userId, error: userError } = await currentUserId();
-  if (!userId) {
-    return {
-      granted: true,
-      registered: false,
-      token,
-      message: userError ?? "Sign in to link push alerts to this device.",
     };
   }
 

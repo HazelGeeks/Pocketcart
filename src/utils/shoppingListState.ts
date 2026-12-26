@@ -130,3 +130,11 @@ export function restoreShoppingListItems(items: ShoppingListItem[], removed: Sho
   // Restore only deleted entries; preserve quantity changes and new additions made since deletion.
   return [...items, ...removed.filter((item) => !items.some((current) => current.productId === item.productId))];
 }
+
+export type CartUndo = { scope: string; batches: ShoppingListItem[][] };
+
+export function recordCartRemoval(previous: CartUndo | null, scope: string, removed: ShoppingListItem[]) {
+  if (!removed.length) return previous;
+  const batches = previous?.scope === scope ? previous.batches : [];
+  return { scope, batches: [removed, ...batches].slice(0, CART_PRODUCT_LIMIT) };
+}

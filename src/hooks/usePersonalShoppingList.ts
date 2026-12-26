@@ -16,7 +16,7 @@ import {
   normalizeShoppingListItems,
   removeShoppingListProduct,
   toggleShoppingListItem,
-  restoreShoppingListItems,
+  restoreShoppingListItems, recordCartRemoval, type CartUndo, CART_PRODUCT_LIMIT,
   type ShoppingListItem,
 } from "../utils/shoppingListState";
 import { markShoppingItemStored } from "../utils/shoppingFreezer";
@@ -45,7 +45,7 @@ export default function usePersonalShoppingList(profileId: string | null) {
   const pendingMutationsRef = React.useRef<Array<(
     current: ShoppingListItem[],
   ) => ShoppingListItem[]>>([]);
-  const [undo, setUndo] = React.useState<{ key: string; items: ShoppingListItem[] } | null>(null);
+  const [undo, setUndo] = React.useState<CartUndo | null>(null);
   const key = storageKey(profileId);
   const guestKey = storageKey(null);
   activeKeyRef.current = key;
@@ -222,19 +222,26 @@ export default function usePersonalShoppingList(profileId: string | null) {
   }, [mutateItems]);
 
   const removeProduct = React.useCallback((productId: string) => {
-    setUndo({ key, items: itemsRef.current.filter((item) => item.productId === productId) });
+    const removed = itemsRef.current.filter(item => item.productId === productId);
+    setUndo(previous => recordCartRemoval(previous, key, removed));
     mutateItems((current) => removeShoppingListProduct(current, productId));
   }, [key, mutateItems]);
 
   const clear = React.useCallback(() => {
-    setUndo({ key, items: [...itemsRef.current] });
+    const removed = [...itemsRef.current];
+    setUndo(previous => recordCartRemoval(previous, key, removed));
     mutateItems(() => []);
   }, [key, mutateItems]);
 
   const undoRemove = React.useCallback(() => {
-    if (!undo || undo.key !== key) return;
-    mutateItems((current) => restoreShoppingListItems(current, undo.items));
-    setUndo(null);
+    if (undo?.scope !== key || !undo.batches.length) return;
+    const [removed, ...batches] = undo.batches;
+    if (restoreShoppingListItems(itemsRef.current, removed).length > CART_PRODUCT_LIMIT) {
+      setLocalMessage(CART_LIMIT_MESSAGE);
+      return;
+    }
+    mutateItems((current) => restoreShoppingListItems(current, removed));
+    setUndo({ scope: key, batches });
   }, [key, mutateItems, undo]);
 
   return {
@@ -242,7 +249,8 @@ export default function usePersonalShoppingList(profileId: string | null) {
     addCustomItem,
     toggleCompleted,
     undoRemove,
-    undoCount: undo?.key === key ? undo.items.length : 0,
+    dismissUndo: () => setUndo(null),
+    undoCount: undo?.scope === key ? undo.batches[0]?.length ?? 0 : 0,
     addProduct,
     changeQuantity,
     clear,

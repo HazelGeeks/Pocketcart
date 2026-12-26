@@ -73,7 +73,8 @@ export function SettingsLocationCard({
             <TextInput
               accessibilityLabel="Postal code"
               value={settingsPostalCode}
-              onChangeText={onChangeSettingsPostalCode}
+              editable={!loading}
+              onChangeText={value => { setAttempted(false); onChangeSettingsPostalCode(value); }}
               placeholder="Enter postal code"
               placeholderTextColor={C.textMuted}
               autoCapitalize="characters"

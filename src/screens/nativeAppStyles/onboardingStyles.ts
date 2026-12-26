@@ -7,9 +7,7 @@ export const onboardingStyles = StyleSheet.create({
     position: "absolute",
     inset: 0,
     backgroundColor: "rgba(11, 15, 4, 0.44)",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: 16,
+    zIndex: 50,
   },
   onboardingCard: {
     width: "100%",
@@ -33,8 +31,8 @@ export const onboardingStyles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: F.regular,
   },
-  onboardingActions: { flexDirection: "row", gap: 8, marginTop: 4 },
-  onboardingBtn: { flex: 1, minHeight: 44, paddingVertical: 8 },
+  onboardingActions: { gap: 8, marginTop: 4 },
+  onboardingBtn: { minHeight: 44, paddingVertical: 8 },
   onboardingSkip: {
     alignSelf: "center",
     minHeight: 44,

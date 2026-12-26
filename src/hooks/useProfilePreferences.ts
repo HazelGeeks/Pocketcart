@@ -14,89 +14,105 @@ function pendingStorageKey(email: string) {
   return `${STORAGE_KEY}.pending.${encodeURIComponent(email.trim().toLowerCase())}`;
 }
 
-function storageKey(profileId: string | null, ownerEmail: string | null) {
-  if (profileId) return `${STORAGE_KEY}.user.${profileId}`;
-  if (ownerEmail) return pendingStorageKey(ownerEmail);
-  return `${STORAGE_KEY}.guest`;
+async function readSaved(key: string) {
+  const raw = await AsyncStorage.getItem(key).catch(() => null);
+  if (!raw) return null;
+  try {
+    const stored = JSON.parse(raw);
+    const preferences = normalizeProfilePreferences(stored);
+    // Never auto-upload a legacy draft or skip without the explicit submission marker.
+    if (!preferences.completed) return null;
+    return { preferences, pendingSync: stored.pendingSync === true };
+  } catch {
+    return null;
+  }
 }
 
-export default function useProfilePreferences(
-  profileId: string | null,
-  ownerEmail: string | null,
-) {
-  const [preferences, setPreferences] = React.useState<ProfilePreferences>(EMPTY_PROFILE_PREFERENCES);
-  const [loadedKey, setLoadedKey] = React.useState<string | null>(null);
-  const preferencesRef = React.useRef(preferences);
-  const key = storageKey(profileId, ownerEmail);
-  const fallbackKey = profileId && ownerEmail ? pendingStorageKey(ownerEmail) : null;
+async function cache(key: string, preferences: ProfilePreferences, pendingSync: boolean) {
+  return AsyncStorage.setItem(key, JSON.stringify({ ...preferences, pendingSync }))
+    .then(() => true, () => false);
+}
 
-  React.useEffect(() => {
-    preferencesRef.current = preferences;
-  }, [preferences]);
+type SavedState = { key: string; preferences: ProfilePreferences; pendingSync: boolean };
+type SaveResult = "synced" | "pending" | "failed";
 
+export default function useProfilePreferences(profileId: string | null, ownerEmail: string | null) {
+  const [saved, setSaved] = React.useState<SavedState | null>(null);
+  const emailKey = ownerEmail ? pendingStorageKey(ownerEmail) : null;
+  const key = profileId ? `${STORAGE_KEY}.user.${profileId}` : emailKey;
+  const [attempt, setAttempt] = React.useState(0);
+
+  const submit = React.useCallback(async (next: ProfilePreferences): Promise<SavedState | null> => {
+    if (!key || !next.completed) return null;
+    const preferences = normalizeProfilePreferences(next);
+    const persisted = await cache(key, preferences, true);
+    const synced = profileId && await saveProfilePreferences(preferences, profileId)
+      .then(({ error }) => !error, () => false);
+    if (!synced && !persisted) return null;
+    if (synced) await cache(key, preferences, false);
+    if (profileId && emailKey) await AsyncStorage.removeItem(emailKey).catch(() => undefined);
+    return { key, preferences, pendingSync: !synced };
+  }, [emailKey, key, profileId]);
+
+  const owner = React.useRef(key);
+  owner.current = key;
+  const save = React.useCallback(async (next: ProfilePreferences): Promise<SaveResult> => {
+    const result = await submit(next);
+    if (!result) return "failed";
+    if (result.key === owner.current) setSaved(result);
+    return result.pendingSync ? "pending" : "synced";
+  }, [submit]);
+
+  // Finish reconciliation before mounting the editor so a late read cannot reset answers.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: retry explicitly reloads pending changes
   React.useEffect(() => {
     let active = true;
-    setLoadedKey(null);
-    void AsyncStorage.getItem(key)
-      .then((raw) => {
-        if (!active) return null;
-        if (raw) return raw;
-        return fallbackKey ? AsyncStorage.getItem(fallbackKey) : null;
-      })
-      .then((raw) => {
-        if (!active) return;
-        setPreferences(raw
-          ? normalizeProfilePreferences(JSON.parse(raw) as Partial<ProfilePreferences>)
-          : EMPTY_PROFILE_PREFERENCES);
-      })
-      .catch(() => {
-        if (active) setPreferences(EMPTY_PROFILE_PREFERENCES);
-      })
-      .finally(() => {
-        if (active) setLoadedKey(key);
-      });
-    return () => {
-      active = false;
-    };
-  }, [fallbackKey, key]);
-
-  React.useEffect(() => {
-    if (loadedKey !== key || !profileId) return;
-    let active = true;
-    void getProfilePreferences().then(({ data }) => {
+    setSaved(null);
+    if (!key) return;
+    const load = async () => {
+      const local = await readSaved(key);
       if (!active) return;
-      if (data?.completed) {
-        setPreferences(data);
-        void AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => undefined);
-        return;
-      }
-      if (preferencesRef.current.completed) {
-        void saveProfilePreferences(preferencesRef.current).then(({ error }) => {
-          if (!error && fallbackKey) {
-            void AsyncStorage.removeItem(fallbackKey).catch(() => undefined);
+      let preferences = local?.preferences ?? EMPTY_PROFILE_PREFERENCES;
+      let pendingSync = local?.pendingSync ?? false;
+      if (profileId) {
+        if (pendingSync) {
+          // A newer local submission takes precedence over an older completed server row.
+          const synced = await saveProfilePreferences(preferences, profileId)
+            .then(({ error }) => !error, () => false);
+          if (!active) return;
+          if (synced) {
+            pendingSync = false;
+            await cache(key, preferences, false);
           }
-        });
+        } else {
+          const pending = !local && emailKey ? await readSaved(emailKey) : null;
+          if (!active) return;
+          const remote = await getProfilePreferences(profileId).catch(() => null);
+          if (!active) return;
+          if (remote?.data?.completed) {
+            preferences = remote.data;
+            await cache(key, preferences, false);
+            if (emailKey) await AsyncStorage.removeItem(emailKey).catch(() => undefined);
+          } else if (pending?.pendingSync) {
+            // Only migrate an explicitly saved, same-email survey into an empty account.
+            const result = remote && !remote.error ? await submit(pending.preferences) : null;
+            preferences = pending.preferences;
+            pendingSync = result?.pendingSync ?? true;
+          }
+        }
       }
-    });
-    return () => {
-      active = false;
+      if (active) setSaved({ key, preferences, pendingSync });
     };
-  }, [fallbackKey, key, loadedKey, profileId]);
+    void load();
+    return () => { active = false; };
+  }, [attempt, emailKey, key, profileId, submit]);
 
-  const save = React.useCallback(async (next: ProfilePreferences) => {
-    const normalized = normalizeProfilePreferences(next);
-    setPreferences(normalized);
-    await AsyncStorage.setItem(key, JSON.stringify(normalized)).catch(() => undefined);
-    if (!profileId) return null;
-    const { error } = await saveProfilePreferences(normalized);
-    return error;
-  }, [key, profileId]);
-
-  const saveDraft = React.useCallback((next: ProfilePreferences) => {
-    const normalized = normalizeProfilePreferences(next);
-    setPreferences(normalized);
-    void AsyncStorage.setItem(key, JSON.stringify(normalized)).catch(() => undefined);
-  }, [key]);
-
-  return { loaded: loadedKey === key, preferences, save, saveDraft };
+  const current = saved?.key === key ? saved : null;
+  return {
+    loaded: !key || Boolean(current),
+    preferences: current?.preferences ?? EMPTY_PROFILE_PREFERENCES,
+    pendingSync: current?.pendingSync ?? false,
+    retry: () => setAttempt((n) => n + 1),
+    save,
+  };
 }

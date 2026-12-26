@@ -42,3 +42,20 @@ export function profilePreferencesFromRow(row: ProfilePreferenceRow): ProfilePre
     completed: typeof row.completed_at === "string" && row.completed_at.length > 0,
   });
 }
+
+const categoryMatches: Record<string, RegExp> = {
+  Produce: /produce|fruit|vegetable/i,
+  "Meat & Seafood": /meat|seafood|poultry|fish/i,
+  "Dairy & Eggs": /dairy|eggs?|milk|cheese/i,
+  Bakery: /bakery|bread/i,
+  Snacks: /snack/i,
+  Beverages: /beverage|drinks?/i,
+  Household: /household|houseware/i,
+};
+
+export function prioritizeCategories(categories: string[], interests: string[] = []) {
+  if (!interests.length) return categories;
+  const matches = (category: string) => interests.some(interest =>
+    category === interest || categoryMatches[interest]?.test?.(category));
+  return [...categories.filter(matches), ...categories.filter(category => !matches(category))];
+}

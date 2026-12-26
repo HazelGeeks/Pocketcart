@@ -13,7 +13,7 @@ type UseNativePermissionsOptions = {
   focusMapOnUser: (latitude: number, longitude: number) => void;
   onboarding: OnboardingController;
   profile: UserProfile | null;
-  setHomeActionMessage: (message: string | null) => void;
+  openSignIn: () => void;
   setMapMessage: (message: string | null) => void;
   setMapQuery: (query: string) => void;
   setMoreLoading: (loading: boolean) => void;
@@ -25,7 +25,7 @@ export default function useNativePermissions({
   focusMapOnUser,
   onboarding,
   profile,
-  setHomeActionMessage,
+  openSignIn,
   setMapMessage,
   setMapQuery,
   setMoreLoading,
@@ -34,7 +34,6 @@ export default function useNativePermissions({
 }: UseNativePermissionsOptions) {
   const [requesting, setRequesting] = React.useState(false);
   const {
-    alertsEnabled,
     persist,
     postalCode,
     setMessage,
@@ -45,6 +44,7 @@ export default function useNativePermissions({
 
   const locationSettingsLabel = getLocationSettingsLabel(state);
   const pushSettings = useNativePushSettings({
+    openSignIn,
     onboarding,
     profile,
     setMoreLoading,
@@ -60,50 +60,33 @@ export default function useNativePermissions({
 
     try {
       const permission = await requestLocationPermissionAndPosition();
-      if (!permission.granted) {
-        const message = permission.message ?? "Location access not available.";
+      if (!permission.granted || permission.latitude === undefined || permission.longitude === undefined) {
+        const message = permission.message ?? "Location unavailable. Enter your postal code or try again.";
         if (source === "map") setMapMessage(message);
-        else setHomeActionMessage(message);
-      } else {
-        setHomeActionMessage(null);
-        if (source === "map") setMapMessage(null);
+        else if (source === "settings") setMoreMessage(message);
+        else setMessage(message);
+        return;
       }
-
       const nextState: NativeOnboardingState = {
         ...state,
         locationCompleted: true,
         locationMode: "share",
-        postalCode: permission.granted ? null : state.postalCode,
-        locationLatitude: permission.latitude ?? null,
-        locationLongitude: permission.longitude ?? null,
+        postalCode: null,
+        locationLatitude: permission.latitude,
+        locationLongitude: permission.longitude,
         alertsCompleted: source === "onboarding" ? false : state.alertsCompleted,
-        alertsEnabled: state.alertsEnabled,
       };
-      setMessage(permission.message ?? null);
-      if (source === "settings") setMoreMessage(permission.message ?? null);
-      if (permission.granted) {
-        setMapQuery("");
-        if (
-          source === "map" &&
-          permission.latitude !== undefined &&
-          permission.longitude !== undefined
-        ) {
-          focusMapOnUser(permission.latitude, permission.longitude);
-        }
+      setMapQuery("");
+      if (source === "map") {
+        setMapMessage(null);
+        focusMapOnUser(permission.latitude, permission.longitude);
       }
-
+      if (source === "settings") setMoreMessage("Using your current location.");
       await persist(nextState);
       if (source === "onboarding") setStep("alerts");
-      showToast(
-        permission.granted
-          ? source === "map"
-            ? "Map centered on your location."
-            : "Using live location mode."
-          : "Location not granted. Continue with alerts.",
-      );
+      showToast(source === "map" ? "Map centered on your location." : "Using your current location.");
     } catch {
       const message = "Location permission could not be checked.";
-      setHomeActionMessage(message);
       if (source === "settings") setMoreMessage(message);
       else if (source === "map") setMapMessage(message);
       else setMessage(message);
@@ -115,7 +98,6 @@ export default function useNativePermissions({
   }, [
     focusMapOnUser,
     persist,
-    setHomeActionMessage,
     setMapMessage,
     setMapQuery,
     setMessage,
@@ -131,9 +113,9 @@ export default function useNativePermissions({
   ) => {
     const normalized = postalCode.trim();
     if (!normalized) {
-      const message = "Please enter postal code.";
-      setHomeActionMessage(message);
+      const message = "Enter your postal code.";
       if (source === "settings") setMoreMessage(message);
+      else setMessage(message);
       return;
     }
 
@@ -156,7 +138,6 @@ export default function useNativePermissions({
   }, [
     persist,
     postalCode,
-    setHomeActionMessage,
     setMapQuery,
     setMessage,
     setMoreMessage,
@@ -181,7 +162,7 @@ export default function useNativePermissions({
     showToast("Location setup skipped. You can set it later.");
   }, [persist, setMessage, setStep, showToast, state]);
 
-  const finishAlertsStep = React.useCallback(async () => {
+  const finishAlertsStep = React.useCallback(async (alertsEnabled: boolean) => {
     if (alertsEnabled) {
       setRequesting(true);
       try {
@@ -199,7 +180,7 @@ export default function useNativePermissions({
     });
     setVisible(false);
     showToast("Alerts disabled.");
-  }, [alertsEnabled, persist, pushSettings, setVisible, showToast, state]);
+  }, [persist, pushSettings, setVisible, showToast, state]);
 
   return {
     finishAlertsStep,

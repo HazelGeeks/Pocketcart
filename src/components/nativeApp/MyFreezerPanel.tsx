@@ -19,7 +19,6 @@ import {
   emptyFreezerItemDraft,
   type FreezerItemDraft,
   getFreezerExpiryState,
-  validateFreezerItemDraft,
 } from "../../utils/freezerItem";
 import { AppIcon } from "../icons/AppIcon";
 import { MyFreezerItemForm } from "./MyFreezerItemForm";
@@ -63,11 +62,7 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
     setFormOpen(false);
   };
   const submit = async () => {
-    const validated = validateFreezerItemDraft(draft);
-    if (!validated.ok) {
-      freezer.setMessage(validated.error);
-      return;
-    }
+    freezer.setMessage(null);
     const saved = await freezer.save(draft, editingItem?.id, editingItem?.updated_at);
     if (saved) {
       if (category !== "all") setCategory(draft.storageArea);
@@ -119,16 +114,15 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
         </View>
       ) : null}
 
-      <AppSheet title={editingItem ? "Edit food" : "Add food"} visible={formOpen} busy={freezer.saving} onClose={closeForm}>
-        {freezer.message ? <Text accessibilityRole="alert" style={st.freezerMessageText}>{freezer.message}</Text> : null}
-        <MyFreezerItemForm storageUnits={storage.units} hideHeader
+      <AppSheet title={editingItem ? "Edit food" : "Add food"} visible={formOpen} busy={freezer.saving}
+        revealFooter={Boolean(freezer.message)} onClose={closeForm}>
+        {formOpen ? <MyFreezerItemForm storageUnits={storage.units} message={freezer.message}
           draft={draft}
           editing={Boolean(editingItem)}
           saving={freezer.saving}
-          onCancel={closeForm}
-          onChange={setDraft}
+          onChange={value => { freezer.setMessage(null); setDraft(value); }}
           onSubmit={() => void submit()}
-        />
+        /> : null}
       </AppSheet>
 
       {freezer.loading || storage.loading ? (

@@ -27,8 +27,6 @@ export function NativeListTabs({ horizontalPad, onOpenProduct, onOpenFlyerStore,
         onAddProduct={shopping.addProduct}
         onAddCustom={shopping.addCustomItem}
         onToggleCompleted={shopping.toggleCompleted}
-        onUndo={shopping.undoRemove}
-        undoCount={shopping.undoCount}
         loading={shopping.pricesLoading}
         listLoading={shopping.listLoading}
         message={shopping.syncMessage ?? shopping.message}

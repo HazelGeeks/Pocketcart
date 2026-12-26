@@ -111,3 +111,34 @@ test('Cart accepts ten products, preserves quantity changes and rejects an eleve
   // Reading an older list must never silently delete data above the new limit.
   assert.equal(normalizeShoppingListItems([...items, { ...items[0], productId: 'legacy' }]).length, 11);
 });
+
+test('consecutive removals undo in reverse order without losing other edits', async () => {
+  const h = shoppingHookHarness(memoryStorage());
+  let list = await h.render();
+  list.addCustomItem('Tea');
+  list.addCustomItem('Rice');
+  list.addCustomItem('Milk');
+  list = await h.render();
+  const id = name => list.items.find(item => item.name === name).productId;
+  list.removeProduct(id('Milk'));
+  list.removeProduct(id('Rice'));
+  list = await h.render();
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 2);
+  assert.ok(id('Rice'));
+  assert.equal(list.undoCount, 1);
+  list.changeQuantity(id('Tea'), 1);
+  list.undoRemove();
+  list = await h.render();
+  assert.equal(list.items.length, 3);
+  assert.equal(list.items.find(item => item.name === 'Tea').quantity, 2);
+  assert.equal(list.undoCount, 0);
+  list.clear();
+  list = await h.render();
+  assert.equal(list.undoCount, 3);
+  list.dismissUndo();
+  list = await h.render();
+  assert.equal(list.undoCount, 0);
+  h.unmount();
+});

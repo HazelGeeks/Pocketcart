@@ -12,7 +12,7 @@ type SaleAlertsPanelProps = {
   onOpenProduct: (id: string) => void;
   monitoredItems: WatchlistItem[];
   removingId: string | null;
-  onRemoveProduct: (id: string) => void;
+  onRemoveProduct: (id: string) => Promise<string | null>;
   alerts: SaleAlert[];
   loading: boolean;
   markingRead: boolean;
