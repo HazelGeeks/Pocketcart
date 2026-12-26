@@ -64,8 +64,9 @@ function missingProductColumn(error: { code?: string; message?: string } | null)
 
 export async function listMyFreezerItems(
   userId: string,
+  expectedFamilyId?: string | null,
 ): Promise<ServiceResult<MyFreezerItem[]>> {
-  const scope = await freezerScope(userId);
+  const scope = await freezerScope(userId, expectedFamilyId);
   if (scope.error || !supabase) return { data: [], error: scope.error };
 
   const client = supabase;
@@ -101,7 +102,7 @@ export async function saveMyFreezerItem(params: {
   itemId?: string;
   creationId?: string;
   draft: FreezerItemDraft;
-}): Promise<ServiceResult<MyFreezerItem | null>> {
+}): Promise<ServiceResult<MyFreezerItem | null> & { alreadyStored?: boolean }> {
   const scope = await freezerScope(params.userId, params.expectedFamilyId);
   if (scope.error || !supabase) return { data: null, error: scope.error };
   const validated = validateFreezerItemDraft(params.draft);
@@ -131,7 +132,7 @@ export async function saveMyFreezerItem(params: {
         return scope.familyId ? update.eq("family_id", scope.familyId) : update.is("family_id", null).eq("user_id", params.userId);
       }
       return params.creationId
-        ? client.from("freezer_items").upsert({ ...ownedPayload, id: params.creationId }, { onConflict: "id" })
+        ? client.from("freezer_items").insert({ ...ownedPayload, id: params.creationId })
         : client.from("freezer_items").insert(ownedPayload);
     })();
     let fields = SELECT_FIELDS;
@@ -148,6 +149,16 @@ export async function saveMyFreezerItem(params: {
     ({ data, error } = await write(includeStorage, includeProduct));
   }
 
+  if (params.creationId && !params.itemId && error?.code === "23505") {
+    // A retry or a second family member must never overwrite the first
+    // shopper’s storage location, best-before date, notes or ownership.
+    const query = client.from("freezer_items").select(SELECT_FIELDS).eq("id", params.creationId);
+    const existing = await (scope.familyId ? query.eq("family_id", scope.familyId)
+      : query.is("family_id", null).eq("user_id", params.userId)).maybeSingle();
+    if (!existing.error && existing.data)
+      return { data: existing.data as MyFreezerItem, error: null, alreadyStored: true };
+    return { data: null, error: "Couldn’t confirm this purchase. Check My Freezer before trying again." };
+  }
   return {
     data: (data as MyFreezerItem | null) ?? null,
     error: missingProductColumn(error) ? "Saving the linked product needs a database update. Your food has not been saved." : error?.code === "PGRST116" ? "This food was changed or removed. Refresh My Freezer before editing again." : freezerError(error),

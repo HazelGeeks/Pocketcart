@@ -11,7 +11,9 @@ export const productDetailStyles = StyleSheet.create({
   },
   productHeroImage: {
     width: "100%",
-    height: 176,
+    height: 140,
+    maxWidth: 260,
+    alignSelf: "center",
     borderRadius: 16,
     backgroundColor: C.white,
   },

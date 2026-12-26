@@ -1,6 +1,6 @@
 import type { CatalogStoreFilter } from "../../services/catalogStoreFilters";
 import React from "react";
-import { Keyboard, Pressable, ScrollView, Text, View } from "react-native";
+import { Keyboard, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import { st } from "../../screens/nativeAppStyles";
 import { marketingPalette as C } from "../../shared/design/palette";
 import type { MarketProduct } from "../../services/marketData";
@@ -28,6 +28,8 @@ type Props = {
   onSaleOnly: boolean;
   storeFilterName: string | null;
   onClearStoreFilter: () => void;
+  onLeaveFlyer?: () => void;
+  showFlyerBack?: boolean;
   onChangeQuery: (value: string) => void;
   onChangeCategory: (value: string) => void;
   onChangeOnSaleOnly: (value: boolean) => void;
@@ -45,6 +47,8 @@ export function HomeCatalogControls({
   onSaleOnly,
   storeFilterName,
   onClearStoreFilter,
+  onLeaveFlyer,
+  showFlyerBack = true,
   onChangeQuery,
   onChangeCategory,
   onChangeOnSaleOnly,
@@ -52,6 +56,14 @@ export function HomeCatalogControls({
 }: Props) {
   const [searchOpen, setSearchOpen] = React.useState(false);
   const [filterOpen, setFilterOpen] = React.useState(false);
+  const { fontScale } = useWindowDimensions();
+  const filters = [
+    storeFilterName && `Stores: ${storeFilterName}`,
+    onSaleOnly && "On sale",
+    category && category !== "All" && category,
+    sortMode === "biggestDrop" && "Biggest drop",
+    sortMode === "lowestPrice" && "Lowest price",
+  ].filter(Boolean).join(" · ");
 
   return (
     <>
@@ -63,22 +75,22 @@ export function HomeCatalogControls({
           onChangeQuery(value);
         }}
         onStore={(ids, name) => { setSearchOpen(false); onSelectRetailer(ids, name); }} /> : null}
-      {storeFilterName ? (
-        <View style={st.dealFilterRow}>
-          <Text style={st.sectionSub}>Stores: {storeFilterName}</Text>
-          <Pressable accessibilityRole="button" onPress={onClearStoreFilter} style={st.inlinePill}>
-            <Text style={st.inlinePillText}>Clear</Text>
-          </Pressable>
-        </View>
-      ) : null}
       <View style={st.dealSearchRow}>
         <View style={st.homeSearchToolbar}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Search products and stores"
-            onPress={() => setSearchOpen(true)} style={st.searchCard}>
-            <Text numberOfLines={query ? 1 : undefined} style={[st.searchInput, { color: query ? C.text : C.textMuted }]}>
-              {query || "Search products and stores"}
-            </Text>
-          </Pressable>
+          <View style={st.searchCard} key={fontScale}>
+            <Pressable accessibilityRole="button" accessibilityLabel={query ? `Edit search: ${query}` : "Search products and stores"}
+              onPress={() => setSearchOpen(true)} style={st.homeSearchPrompt}>
+              <Text numberOfLines={query ? 1 : undefined} style={[st.searchInput, { color: query ? C.text : C.textMuted }]}>
+                {query || "Search products and stores"}
+              </Text>
+            </Pressable>
+            {query ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Clear search"
+                onPress={() => onChangeQuery("")} style={st.homeClearSearch}>
+                <AppIcon name="close" color={C.primaryDeep} size={19} />
+              </Pressable>
+            ) : null}
+          </View>
           <Pressable accessibilityRole="button" accessibilityLabel="Store map" onPress={onOpenMap} style={st.homeFilterButton}>
             <AppIcon name="map" color={C.primaryDeep} size={21} />
           </Pressable>
@@ -88,11 +100,25 @@ export function HomeCatalogControls({
             disabled={!storeFilterReady}
             accessibilityState={{ expanded: filterOpen }}
             onPress={() => { Keyboard.dismiss(); setFilterOpen(true); }}
-            style={[st.homeFilterButton, (filterOpen || storeFilterIds) && st.homeFilterButtonActive]}
+            style={[st.homeFilterButton, (filterOpen || Boolean(filters)) && st.homeFilterButtonActive]}
           >
             <AppIcon name="filter" color={C.primaryDeep} size={21} strokeWidth={2.2} />
           </Pressable>
         </View>
+        {filters || onLeaveFlyer ? (
+          <View style={st.homeSaleNotice}>
+            <Text style={[st.sectionSub, st.homeSaleMessage]}>{filters}</Text>
+            {onLeaveFlyer ? (showFlyerBack && (
+              <Pressable accessibilityRole="button" onPress={onLeaveFlyer} style={st.inlinePill}>
+                <Text style={st.inlinePillText}>Back to my results</Text>
+              </Pressable>
+            )) : storeFilterName ? (
+              <Pressable accessibilityRole="button" accessibilityLabel="Clear store filter" onPress={onClearStoreFilter} style={st.inlinePill}>
+                <Text style={st.inlinePillText}>Clear stores</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
         {filterOpen ? (
           <HomeCatalogFilterSheet preferredBrands={preferredBrands} key={profileId ?? "guest"}
             storeFilter={storeFilterIds ? { ids: storeFilterIds, name: storeFilterName ?? "Selected stores" } : null} onSaleOnly={onSaleOnly} sortMode={sortMode}

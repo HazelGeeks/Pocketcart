@@ -8,6 +8,9 @@ import { AppIcon } from "../icons/AppIcon";
 type Props = {
   message: string | null;
   locationLabel: string;
+  locationBlocked: boolean;
+  hasSavedLocation: boolean;
+  onClearLocation: () => void;
   settingsPostalCode: string;
   loading: boolean;
   onChangeSettingsPostalCode: (value: string) => void;
@@ -18,6 +21,9 @@ type Props = {
 export function SettingsLocationCard({
   message,
   locationLabel,
+  locationBlocked,
+  hasSavedLocation,
+  onClearLocation,
   settingsPostalCode,
   loading,
   onChangeSettingsPostalCode,
@@ -33,7 +39,7 @@ export function SettingsLocationCard({
         <View style={st.settingsLocationIdentity}>
           <View style={st.settingsRowCopy}>
             <Text style={st.settingsRowTitle}>Shopping area</Text>
-            <Text style={st.settingsLocationStatus} numberOfLines={1}>{locationLabel}</Text>
+            <Text style={st.settingsLocationStatus}>{locationLabel}</Text>
           </View>
         </View>
         <Pressable
@@ -54,6 +60,7 @@ export function SettingsLocationCard({
 
       <AppSheet title="Shopping area" visible={editing} busy={loading} onClose={() => setEditing(false)}>
         <View style={st.settingsLocationEditor}>
+          <Text style={st.settingsLocationStatus}>{locationLabel}</Text>
           {attempted && message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{message}</Text> : null}
           <Pressable
             accessibilityRole="button"
@@ -66,7 +73,9 @@ export function SettingsLocationCard({
             disabled={loading}
           >
             <AppIcon name="location" color={C.primaryDeep} size={18} strokeWidth={2} />
-            <Text style={st.settingsCurrentLocationButtonText}>Use my current location</Text>
+            {locationBlocked ? <Text style={st.settingsCurrentLocationButtonText}>Open Settings</Text>
+              : hasSavedLocation ? <Text style={st.settingsCurrentLocationButtonText}>Refresh current location</Text>
+                : <Text style={st.settingsCurrentLocationButtonText}>Use my current location</Text>}
           </Pressable>
 
           <View style={st.settingsPostalRow}>
@@ -95,6 +104,12 @@ export function SettingsLocationCard({
               <Text style={st.settingsButtonPrimaryText}>Update</Text>
             </Pressable>
           </View>
+          {hasSavedLocation ? (
+            <Pressable accessibilityRole="button" disabled={loading} style={st.settingsCurrentLocationButton}
+              onPress={() => { setAttempted(true); onClearLocation(); }}>
+              <Text style={st.settingsCurrentLocationButtonText}>Remove saved shopping area</Text>
+            </Pressable>
+          ) : null}
         </View>
       </AppSheet>
     </View>

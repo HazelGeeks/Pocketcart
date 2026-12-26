@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { PriceChart } from "../../screens/nativeAppData";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct, MarketStorePrice } from "../../services/marketData";
@@ -10,6 +10,11 @@ import { buildStorePriceGroups, getProductPriceView } from "./productDetailData"
 
 type ProductDetailPanelProps = {
   alertEnabled: boolean;
+  trackedStore?: string;
+  pushEnabled: boolean;
+  onOpenAlertSettings: () => void;
+  onRetryPrices: () => void;
+  priceCheckedAt: number | null;
   onManageAlerts: () => void;
   product: MarketProduct | null;
   chart: PriceChart | null;
@@ -26,6 +31,7 @@ type ProductDetailPanelProps = {
 };
 
 export function ProductDetailPanel({
+  trackedStore, pushEnabled, onOpenAlertSettings, onRetryPrices, priceCheckedAt,
   alertEnabled,
   onManageAlerts,
   product,
@@ -47,6 +53,7 @@ export function ProductDetailPanel({
     <View style={st.sectionStack}>
       {product ? (
         <ProductDetailContent alertEnabled={alertEnabled} onManageAlerts={onManageAlerts}
+          {...{ trackedStore, pushEnabled, onOpenAlertSettings, onRetryPrices, priceCheckedAt }}
           product={product}
           chart={chart}
           actionMessage={actionMessage}
@@ -75,6 +82,7 @@ type ProductDetailContentProps = Omit<ProductDetailPanelProps, "product" | "stor
 };
 
 function ProductDetailContent({
+  trackedStore, pushEnabled, onOpenAlertSettings, onRetryPrices, priceCheckedAt,
   alertEnabled,
   onManageAlerts,
   product,
@@ -98,22 +106,32 @@ function ProductDetailContent({
   };
 
   const actions = {
+    trackedStore, pushEnabled, onOpenAlertSettings, alertStore: priceView.bestStoreId ? priceView.bestStoreName ?? "Selected store" : "All stores",
     alertEnabled, onManageAlerts, addSubmitting, isInShoppingList, canOpenStore,
     onAddToShoppingList, onAddToWatchlist, onOpenStore: openStore,
   };
   return (
     <View style={st.productDetailStack}>
-      <ProductDetailHero product={product} priceView={priceView} {...actions} />
+      {historyMessage ? (
+        <View style={st.rowCard}>
+          <Text accessibilityRole="alert" style={st.itemMeta}>{historyMessage}</Text>
+          <Pressable accessibilityRole="button" onPress={onRetryPrices} style={st.inlinePill}>
+            <Text style={st.inlinePillText}>Retry prices</Text>
+          </Pressable>
+        </View>
+      ) : null}
+      <ProductDetailHero product={product} priceView={priceView} priceUnavailable={Boolean(historyMessage)}
+        priceCheckedAt={priceCheckedAt} {...actions} />
 
       {actionMessage ? <Text style={st.itemMeta}>{actionMessage}</Text> : null}
-      {historyMessage ? <Text style={st.itemMeta}>{historyMessage}</Text> : null}
 
-      <ProductPriceTrendSection
+
+      {!historyMessage ? <ProductPriceTrendSection
         chart={chart}
         historyLoading={historyLoading}
-      />
+      /> : null}
 
-      <ProductStoreComparison rows={storePriceGroups} loading={storePricesLoading} />
+      {!historyMessage ? <ProductStoreComparison rows={storePriceGroups} loading={storePricesLoading} /> : null}
       {storePriceGroups.length > 0 ? <ProductDetailActions {...actions} canOpenStore={false} /> : null}
     </View>
   );

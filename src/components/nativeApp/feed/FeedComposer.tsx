@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { randomUUID } from "expo-crypto";
 import { launchImageLibraryAsync } from "expo-image-picker";
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
@@ -42,6 +42,7 @@ export function FeedComposer({
   close: () => void;
   onPublished: (pendingPhoto: boolean) => void;
 }) {
+  const insets = useSafeAreaInsets();
   const [draft, setDraft] = React.useState<PostDraft>(() => ({
     id: randomUUID(),
     saleId: null,
@@ -127,7 +128,7 @@ export function FeedComposer({
         if (!locked.current) close();
       }}
     >
-      <SafeAreaView style={styles.backdrop}>
+      <View style={[styles.backdrop, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <KeyboardAvoidingView
           style={styles.center}
           behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -259,7 +260,7 @@ export function FeedComposer({
             </ScrollView>
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </Modal>
   );
 }

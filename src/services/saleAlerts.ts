@@ -127,6 +127,7 @@ async function listSaleAlerts(): Promise<ServiceResult<SaleAlert[]>> {
 
 export async function syncSaleAlertsForWatchlist(
   watchlistItems: WatchlistItem[],
+  expectedUserId?: string | null,
 ): Promise<ServiceResult<SaleAlertSyncResult>> {
   const fallback = { alerts: [], created: [] };
   if (!hasSupabaseEnv || !supabase) return missingEnvResult(fallback);
@@ -136,6 +137,7 @@ export async function syncSaleAlertsForWatchlist(
     return { data: fallback, error: userError ?? "Please sign in first." };
   }
 
+  if (expectedUserId !== undefined && userId !== expectedUserId) return { data: fallback, error: null };
   if (watchlistItems.length === 0) {
     const alerts = await listSaleAlerts();
     return {

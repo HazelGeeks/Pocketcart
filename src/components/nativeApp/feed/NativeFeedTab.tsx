@@ -1,4 +1,5 @@
 import React from "react";
+import useFeedEditor from "../../../hooks/useFeedEditor";
 import {
   ActivityIndicator,
   Alert,
@@ -171,12 +172,16 @@ function FeedPostRow({
 
 export function NativeFeedTab({
   userId,
+  userEmail,
+  pendingEmail,
   pad,
   bottomInset,
   onSignIn,
   authOpen,
 }: {
   userId: string | null;
+  userEmail: string | null;
+  pendingEmail: string | null;
   pad: number;
   bottomInset: number;
   onSignIn: () => void;
@@ -186,8 +191,8 @@ export function NativeFeedTab({
     () => new QueryClient({ defaultOptions: { queries: { retry: 1 } } }),
   );
   const [thread, setThread] = React.useState<FeedPost | null>(null);
-  const [composerOpen, setComposerOpen] = React.useState(false);
-  const [comments, setComments] = React.useState<FeedPost | null>(null);
+  const editor = useFeedEditor(userId, userEmail, pendingEmail, authOpen, onSignIn);
+  const { composerOpen, comments } = editor;
   const [safety, setSafety] = React.useState<{ id: string; mode: "report" | "block" } | null>(null);
   const [center, setCenter] = React.useState(false);
   const [notice, setNotice] = React.useState("");
@@ -198,14 +203,13 @@ export function NativeFeedTab({
   };
   function completed(message: string) {
     setSafety(null);
-    setComments(null);
+    editor.close();
     setNotice(message);
     refresh();
     scrollToTop();
   }
   React.useEffect(() => {
     setThread(null);
-    setComments(null);
     setSafety(null);
     setCenter(false);
     setNotice("");
@@ -373,7 +377,7 @@ export function NativeFeedTab({
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Write a post"
-                onPress={() => setComposerOpen(true)}
+                onPress={() => editor.open(null)}
                 style={({ pressed }) => [s.prompt, pressed && s.pressed]}
               >
                 <View style={s.mark}>
@@ -391,7 +395,7 @@ export function NativeFeedTab({
             pad={pad}
             likeBusy={pending.has(item.id)}
             onLike={() => void like(item)}
-            onComments={() => setComments(item)}
+            onComments={() => editor.open(item)}
             onMore={(anchor) => openMenu(item, anchor)}
             onThread={() => {
               setThread(item);
@@ -506,21 +510,21 @@ export function NativeFeedTab({
           done={completed}
           byline={byline}
           authOpen={authOpen}
-          close={() => setComments(null)}
-          signIn={onSignIn}
+          close={editor.close}
+          signIn={editor.signIn}
         />
       )}
       {composerOpen && (
         <FeedComposer
           byline={byline}
-          onSignIn={onSignIn}
+          onSignIn={editor.signIn}
           authOpen={authOpen}
           userId={userId}
-          close={() => setComposerOpen(false)}
+          close={editor.close}
           onPublished={(pendingPhoto) => {
             if (pendingPhoto)
               setNotice("Photo submitted for review. Check Feed safety for pending posts.");
-            setComposerOpen(false);
+            editor.close();
             setThread(null);
             scrollToTop();
             void client.invalidateQueries({ queryKey: ["community-feed"] });

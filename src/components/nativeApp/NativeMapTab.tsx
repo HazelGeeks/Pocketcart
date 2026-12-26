@@ -42,6 +42,8 @@ export function NativeMapTab({
       region={map.region}
       distanceScope={map.distanceScope}
       userLocation={map.userLocation}
+      locationBlocked={permissions.locationBlocked}
+      locationLabel={permissions.locationSettingsLabel}
       locatingUser={permissions.requesting}
       topInset={topInset}
       bottomInset={bottomInset}

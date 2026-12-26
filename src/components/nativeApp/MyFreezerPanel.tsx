@@ -7,6 +7,7 @@ import type { FreezerStorageUnit } from "../../services/freezerStorage";
 import { storageTypeLabel } from "../../utils/freezerStorage";
 import { FreezerCategoryFilter, type FreezerCategory } from "./FreezerCategoryFilter";
 import { FreezerSection } from "./FreezerSection";
+import { FreezerReminderSettings } from "./FreezerReminderSettings";
 import { FreezerStorageForm } from "./FreezerStorageForm";
 import { AppSheet } from "./AppSheet";
 import { useFamily } from "../../contexts/FamilyContext";
@@ -25,9 +26,11 @@ import { MyFreezerItemForm } from "./MyFreezerItemForm";
 
 export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; cartItems?: ShoppingListItem[] }) {
   const family = useFamily();
+  const readOnly = !family.ready || family.userId !== userId;
   const scope = JSON.stringify([userId, family.family?.id]);
   const freezer = useMyFreezer(userId);
   const storage = useFreezerStorage(userId);
+  const loading = readOnly ? !family.error : freezer.loading || storage.loading;
   const imageItems = useFreezerProductImages(freezer.items, cartItems);
   const [category, setCategory] = React.useState<FreezerCategory>("all");
   const [storageOpen, setStorageOpen] = useScopedState(scope, false);
@@ -89,7 +92,7 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
             {`${visibleItems.length} ${visibleItems.length === 1 ? "item" : "items"} · ${attentionCount} use soon`}
           </Text>
         </View>
-        {!formOpen ? (
+        {!formOpen && !readOnly ? (
           <Pressable accessibilityRole="button" onPress={openAdd} accessibilityState={{ disabled: storage.loading }} disabled={storage.loading} style={[st.freezerAddButton, storage.loading && st.freezerButtonDisabled]}>
             <AppIcon name="add" color={C.white} size={18} strokeWidth={2.4} />
             <Text style={st.freezerAddButtonText}>Add food</Text>
@@ -97,6 +100,19 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
         ) : null}
       </View>
 
+      {readOnly && family.error ? (
+        <View style={st.freezerMessage}>
+          <Text accessibilityRole="alert" style={st.freezerMessageText}>
+            {freezer.items.length || storage.units.length
+              ? "Showing the last synced food. Reconnect to make changes."
+              : "Could not verify your storage. Reconnect to load My Freezer."}
+          </Text>
+          <Pressable accessibilityRole="button" onPress={() => void family.refresh()} style={st.freezerTextButton}>
+            <Text style={st.freezerTextButtonLabel}>Retry</Text>
+          </Pressable>
+        </View>
+      ) : null}
+      <FreezerReminderSettings key={userId} userId={userId} />
       <FreezerCategoryFilter selected={category} onSelect={setCategory} />
 
       {storage.error ? <View style={st.freezerMessage}>
@@ -125,7 +141,8 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
         /> : null}
       </AppSheet>
 
-      {freezer.loading || storage.loading ? (
+      {readOnly && family.error && !visibleUnits.length && !visibleItems.length ? null
+        : loading ? (
         <View style={st.freezerLoading}>
           <ActivityIndicator color={C.primaryDeep} />
           <Text style={st.freezerHelp}>Loading My Freezer…</Text>
@@ -144,7 +161,7 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
       ) : (
         <View style={st.freezerLists}>
           {visibleUnits.map(unit => (
-            <FreezerSection key={unit.id} title={unit.name} area={unit.storage_area} emoji={unit.emoji} color={unit.color}
+            <FreezerSection key={unit.id} readOnly={readOnly} title={unit.name} area={unit.storage_area} emoji={unit.emoji} color={unit.color}
               items={imageItems.filter(item => item.storage_unit_id === unit.id)}
               deletingId={freezer.deletingId} onEdit={openEdit} onDelete={item => confirmDelete(item, freezer.remove)}
               onRename={() => { setEditingStorage(unit); setStorageOpen(true); }} />
@@ -153,22 +170,22 @@ export function MyFreezerPanel({ userId, cartItems = [] }: { userId: string; car
             if (category !== "all" && category !== area) return null;
             const items = area === "fridge" ? fridgeItems : frozenItems;
             if (visibleUnits.length > 0 && items.length === 0) return null;
-            return <FreezerSection key={area} title={storageTypeLabel(area)} area={area} items={items}
+            return <FreezerSection key={area} readOnly={readOnly} title={storageTypeLabel(area)} area={area} items={items}
               deletingId={freezer.deletingId} onEdit={openEdit} onDelete={item => confirmDelete(item, freezer.remove)} />;
           })}
           {unassignedItems.length > 0 ? (
-            <FreezerSection title="Other stored food" area={category === "freezer" ? "freezer" : "fridge"}
+            <FreezerSection readOnly={readOnly} title="Other stored food" area={category === "freezer" ? "freezer" : "fridge"}
               items={unassignedItems}
               deletingId={freezer.deletingId} onEdit={openEdit} onDelete={item => confirmDelete(item, freezer.remove)} />
           ) : null}
         </View>
       )}
-      <Pressable accessibilityRole="button" accessibilityLabel="Add refrigerator or freezer" accessibilityState={{ disabled: storage.loading }} disabled={storage.loading}
+      {!readOnly ? <Pressable accessibilityRole="button" accessibilityLabel="Add refrigerator or freezer" accessibilityState={{ disabled: storage.loading }} disabled={storage.loading}
         onPress={() => { setEditingStorage(null); setStorageOpen(true); }} style={({ pressed }) => [st.freezerStorageOption, { justifyContent: "center" }, pressed && st.freezerButtonPressed, storage.loading && st.freezerButtonDisabled]}>
         <AppIcon name="fridge" color={C.primaryDeep} size={24} />
         <Text style={st.freezerTextButtonLabel}>Add refrigerator or freezer</Text>
         <AppIcon name="add" color={C.primaryDeep} size={20} />
-      </Pressable>
+      </Pressable> : null}
     </View>
   );
 }

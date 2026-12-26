@@ -29,6 +29,8 @@ type StoreMapPanelProps = LocationSearchProps & {
   region: Region;
   distanceScope: StoreDistanceScope;
   userLocation: { latitude: number; longitude: number } | null;
+  locationBlocked: boolean;
+  locationLabel: string;
   locatingUser: boolean;
   topInset: number;
   bottomInset: number;
@@ -77,8 +79,12 @@ export function StoreMapPanel(props: StoreMapPanelProps) {
     ? `${stores.length} saved ${stores.length === 1 ? "store" : "stores"}`
     : props.searchOrigin
       ? `${distanceScope === "outside" ? "No tracked stores within 100 km. " : ""}Distances from ${props.searchOrigin.label}. Sorted nearest first.`
-      : getStoreScopeMessage(distanceScope, stores.length);
-  const showScopeNotice = !favoriteFilterActive && distanceScope !== "nearby";
+      : userLocation
+        ? `${props.locationLabel}. ${distanceScope === "outside" ? "No tracked stores within 100 km." : "Sorted nearest first."}`
+        : props.locationBlocked
+          ? "Location access is off. Open Settings or enter a postal code."
+          : getStoreScopeMessage(distanceScope, stores.length);
+  const showScopeNotice = !favoriteFilterActive && (distanceScope !== "nearby" || Boolean(userLocation));
 
   const { latitude, latitudeDelta, longitude, longitudeDelta } = region;
   React.useEffect(() => {
@@ -101,6 +107,7 @@ export function StoreMapPanel(props: StoreMapPanelProps) {
       favoriteStoreCount={favoriteStoreIds.length}
       favoriteFilterActive={favoriteFilterActive}
       userLocation={userLocation}
+      locationBlocked={props.locationBlocked}
       locatingUser={locatingUser}
       onChangeQuery={onChangeQuery}
       onSetFavoriteFilter={onSetFavoriteFilter}
@@ -180,13 +187,17 @@ export function StoreMapPanel(props: StoreMapPanelProps) {
         ref={mapRef}
         initialRegion={region}
         onMapReady={() => mapRef.current?.animateToRegion(region, 0)}
-        showsUserLocation={Boolean(userLocation)}
+        showsUserLocation={false}
         showsMyLocationButton={false}
         showsCompass={false}
         toolbarEnabled={false}
         onRegionChangeComplete={setVisibleRegion}
         style={st.storeMapCanvas}
       >
+        {userLocation && !props.searchOrigin ? (
+          <Marker coordinate={userLocation} title={props.locationLabel} pinColor="#2972B7"
+            accessibilityLabel={props.locationLabel} />
+        ) : null}
         {props.searchOrigin ? (
           <Marker coordinate={props.searchOrigin} title="Searched location"
             description={props.searchOrigin.label} pinColor="#0B7D5A"

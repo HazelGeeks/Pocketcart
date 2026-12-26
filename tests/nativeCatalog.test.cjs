@@ -62,6 +62,7 @@ function catalogHarness(service = {}) {
             return { buildPriceChart: () => null };
           if (name.endsWith("marketData")) return market;
           if (name.endsWith("useHomeCatalogPages")) return pages;
+          if (name.endsWith("saleSession")) return sourceModule("src/utils/saleSession.ts", {});
           if (name.endsWith("productNames")) return {};
           throw Error(name);
         },
@@ -84,8 +85,11 @@ test("search waits for the Android dialog before focusing and lets Android resiz
       useEffect() {}, useMemo: fn => fn(), useState: initial => [initial, () => {}],
       useRef: () => ({ current: { focus() { focusCount++; } } }),
     },
-    "react-native": { Platform, KeyboardAvoidingView: "KeyboardAvoidingView" },
-    "react-native-safe-area-context": {}, "../../services/marketData": {},
+    "react-native": { Platform, KeyboardAvoidingView: "KeyboardAvoidingView",
+      useWindowDimensions: () => ({ width: 393, fontScale: 1.95 }) },
+    "react-native-safe-area-context": {
+      useSafeAreaInsets: () => ({ top: 59, bottom: 34, left: 0, right: 0 }),
+    }, "../../services/marketData": {},
     "../../services/recentCatalogSearches": {}, "../../shared/design/palette": { marketingPalette: {} },
     "../../utils/catalogSearch": sourceModule("src/utils/catalogSearch.ts", {}),
     "../../utils/storeBrandLogo": {}, "../icons/AppIcon": {}, "./HomeSearchStyles": { searchStyles: {} },
@@ -96,6 +100,10 @@ test("search waits for the Android dialog before focusing and lets Android resiz
     const keyboard = sheet.children[0].children[0];
     assert.equal(keyboard.type, "KeyboardAvoidingView");
     assert.equal(keyboard.props.enabled, Platform.OS === "ios");
+    if (Platform.OS === "ios") {
+      assert.equal(sheet.children[0].props.style[1].paddingTop, 59);
+      assert.equal(sheet.children[0].props.style[1].paddingBottom, 34);
+    }
     focusCount = 0;
     sheet.props.onShow();
     if (Platform.OS === "android") {
@@ -110,7 +118,7 @@ test("applying a sort or store alone leaves sale discovery automatic", () => {
   const { HomeCatalogControls } = sourceModule("src/components/nativeApp/HomeCatalogControls.tsx", {
     react: { createElement: (type, props, ...children) => ({ type, props, children }),
       useState: () => [true, () => {}] },
-    "react-native": {}, "../../screens/nativeAppStyles": { st: {} },
+    "react-native": { useWindowDimensions: () => ({ fontScale: 1 }) }, "../../screens/nativeAppStyles": { st: {} },
     "../../shared/design/palette": { marketingPalette: {} },
     "./HomeSearchSheet": {}, "../icons/AppIcon": {}, "./CategoryFilterTile": {},
     "./HomeCatalogFilterSheet": { HomeCatalogFilterSheet: "Filters" },
@@ -160,6 +168,10 @@ test("empty catalog actions distinguish a failed request, a store filter and an 
   assert.deepEqual(actions, ["retry"]);
   filtered["Search all products"]();
   assert.deepEqual(actions, ["retry", "clear stores", false, "All"]);
+  const flyer = buttons({ onSaleOnly: true, storeFilterName: "Flyer store", onLeaveFlyer: () => actions.push("restore") });
+  assert.deepEqual(Object.keys(flyer), ["Back to my results"]);
+  flyer["Back to my results"]();
+  assert.deepEqual(actions, ["retry", "clear stores", false, "All", "restore"]);
   const search = buttons({ query: "milk" });
   assert.deepEqual(Object.keys(search), ["Clear search"]);
   search["Clear search"]();
@@ -344,7 +356,7 @@ test("price failures clear previous prices and stop both spinners", async (t) =>
   assert.equal(state.storePrices.length, 0);
   assert.equal(state.historyLoading, false);
   assert.equal(state.storePricesLoading, false);
-  assert.match(state.historyMessage, /reopen this product/);
+  assert.match(state.historyMessage, /Check your connection/);
 });
 test("leaving product details ignores late success and failure responses", async (t) => {
   for (const fail of [false, true]) {
@@ -411,4 +423,83 @@ test("late next page cannot append to another sort or hide its loading state", a
   state = await h.render();
   assert.deepEqual(Array.from(state.filteredProducts, p => p.id), ["biggestDrop"]);
   assert.equal(state.loading, false);
+});
+
+test("a flyer is temporary and restores the earlier search, store and sale mode", async (t) => {
+  const h = catalogHarness();
+  t.after(h.unmount);
+  h.filter.value = { ids: ["original"], name: "My store" };
+  h.filter.change = () => assert.fail("no persistent filter writes from a flyer");
+  let value = await h.render();
+  value.setQuery("milk");
+  value.setSortMode("lowestPrice");
+  value.setOnSaleOnly(false);
+  value = await h.render();
+  value.openFlyer(["temporary"], "Flyer");
+  value = await h.render();
+  assert.equal(value.storeFilterName, "Flyer");
+  assert.equal(value.query, "");
+  assert.equal(value.onSaleOnly, true);
+  value.openFlyer(["second"], "Second");
+  value = await h.render();
+  value.clearStoreFilter();
+  value = await h.render();
+  assert.equal(value.storeFilterName, "My store");
+  assert.equal(value.query, "milk");
+  assert.equal(value.onSaleOnly, false);
+  assert.equal(value.sortMode, "lowestPrice");
+  value.openFlyer(["third"], "Third");
+  value = await h.render();
+  h.options.profileId = "another";
+  value = await h.render();
+  assert.equal(value.viewingFlyer, false);
+  assert.equal(value.query, "");
+  value.setQuery("eggs");
+  value = await h.render();
+  assert.equal(value.onSaleOnly, false);
+});
+
+test("resuming the same detail refreshes its displayed branch, price, history and expiry", async (t) => {
+  const prices = [];
+  let version = 0;
+  const h = catalogHarness({
+    listHomeCatalogPage: async () => page([{ ...product, current_price: version === 2 ? null : 2 }]),
+    listProductPriceDetails: async (id, force) => {
+      prices.push([id, force]);
+      return {
+        data: {
+          history: [],
+          storePrices: version === 2 ? [] : [
+            { id: "1", product_id: id, store_id: "B", store_name: "Other", price: 2 },
+            { id: "2", product_id: id, store_id: "A", store_name: "My store", price: version ? 5.50 : 3.25 },
+          ],
+        },
+        checkedAt: 1000 + version,
+        error: null,
+      };
+    },
+  });
+  t.after(h.unmount);
+  h.options.favoriteStoreIds = ["A"];
+  (await h.render()).openProduct(product);
+  let state = await h.render();
+  assert.equal(state.selectedProduct.preferred_store_price, 3.25);
+  assert.equal(state.selectedProduct.preferred_store_id, "A");
+  assert.equal(state.selectedProduct.current_price, 2);
+  version++;
+  h.resumeAfter(65000);
+  state = await h.render();
+  assert.equal(state.priceCheckedAt, 1001);
+  assert.equal(state.selectedProduct.preferred_store_price, 5.5);
+  assert.equal(state.storePrices[1].price, 5.5);
+  version++;
+  h.resumeAfter(5000);
+  state = await h.render();
+  assert.equal(state.selectedProduct.current_price, null);
+  assert.equal(state.selectedProduct.preferred_store_id, null);
+  assert.equal(state.storePrices.length, 0);
+  state.setRoute("catalog");
+  state = await h.render();
+  assert.equal(state.filteredProducts[0].current_price, null);
+  assert.deepEqual(prices, [["milk", false], ["milk", true], ["milk", true]]);
 });

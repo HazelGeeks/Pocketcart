@@ -20,8 +20,9 @@ test("saved answers cannot be read or uploaded through a different active sessio
   assert.ok((await service.saveProfilePreferences(answers, user.id)).error);
 });
 
-function accountHarness({ disk = new Map(), profile = null, failLocal = false, failCleanup = false, offline = false, remote = null } = {}) {
-  const writes = [], toasts = [];
+function accountHarness({ disk = new Map(), profile = null, failLocal = false, failCleanup = false, offline = false, remote = null, signInWarning = null } = {}) {
+  const writes = [], toasts = [], navigation = [];
+  let onLink;
   const service = {
     EMPTY_PROFILE_PREFERENCES: empty,
     getProfilePreferences: async () => ({ data: remote, error: null }),
@@ -46,7 +47,10 @@ function accountHarness({ disk = new Map(), profile = null, failLocal = false, f
   const userApi = {
     getCurrentUserProfile: async () => ({ data: profile }),
     signUpUser: async () => ({ data: { awaitingVerification: !profile } }),
-    signInUser: async () => ({ data: user }),
+    signInUser: async () => ({ data: user, error: signInWarning }),
+    completeAuthSessionFromUrl: async url => ({
+      data: { handled: true, type: new URL(url).searchParams.get("type"), profile },
+    }),
   };
   const harness = hookHarness(react => {
     const preferences = sourceModule("src/hooks/useProfilePreferences.ts", {
@@ -58,14 +62,23 @@ function accountHarness({ disk = new Map(), profile = null, failLocal = false, f
       react, "../services/userProfile": userApi,
       "../services/nativeSocialAuth": { signInWithApple: social, signInWithGoogle: social },
     }).default;
+    const links = sourceModule("src/hooks/useNativeAccountLinks.ts", {
+      react, "../services/userProfile": userApi,
+      "../services/nativeSocialAuth": { isGoogleBrowserCallback: () => false },
+      "../utils/authCallback": sourceModule("src/utils/authCallback.ts", {}, { URLSearchParams }),
+      "react-native": { Linking: {
+        getInitialURL: async () => null,
+        addEventListener: (_, fn) => { onLink = fn; return { remove: noop }; },
+      } },
+    }).default;
     return sourceModule("src/hooks/useNativeAccount.ts", {
-      react, "./useBilling": () => ({}), "./useNativeAccountLinks": noop,
+      react, "./useBilling": () => ({}), "./useNativeAccountLinks": links,
       "./useNativeProfileActions": () => ({}), "./useProfilePreferences": preferences,
       "./useNativeAuthActions": auth, "../services/supabaseClient": { hasSupabaseEnv: true },
       "../services/userProfile": userApi,
     }).default;
   });
-  const options = { activeTab: "home", showToast: m => toasts.push(m), loadWatchlist: noop };
+  const options = { activeTab: "home", showToast: m => toasts.push(m), loadWatchlist: noop, onOpenMore: () => navigation.push("more") };
   const render = () => harness.render(options);
   const signup = async () => {
     const guest = await render();
@@ -75,8 +88,63 @@ function accountHarness({ disk = new Map(), profile = null, failLocal = false, f
     await (await render()).signUp();
     return render();
   };
-  return { render, signup, writes, toasts, disk, unmount: harness.unmount, reconnect: () => { offline = false; } };
+  const verify = async (account, type = "signup") => {
+    profile = account;
+    onLink({ url: "pocketcart://auth/callback?code=signup-test&type=" + type });
+    await new Promise(resolve => setImmediate(resolve));
+    return render();
+  };
+  return { render, signup, verify, writes, navigation, toasts, disk, unmount: harness.unmount, reconnect: () => { offline = false; } };
 }
+
+test("same email verification resumes only an unfinished survey and never submits it", async () => {
+  const h = accountHarness();
+  (await h.signup()).setAccountRoute("personalize");
+  const draft = { ...answers, completed: false };
+  (await h.render()).updateSurveyDraft(draft);
+  const resumed = await h.verify({ ...user, email: "SHOPPER@example.test" });
+  assert.equal(resumed.accountRoute, "personalize");
+  assert.equal(resumed.surveyDraft, draft);
+  assert.equal(resumed.pendingEmailVerification, false);
+  assert.deepEqual(h.navigation, []);
+  resumed.closeSubpage();
+  assert.equal((await h.render()).surveyDraft, null);
+  assert.equal(h.writes.length, 0);
+  assert.equal(h.disk.size, 0);
+  h.unmount();
+});
+
+test("verification for a different email or a password reset cannot claim a survey draft", async () => {
+  for (const [profile, type, expected] of [
+    [{ id: "other", email: "other@example.test" }, "signup", "settings"],
+    [user, "recovery", "resetPassword"],
+  ]) {
+    const h = accountHarness();
+    (await h.signup()).setAccountRoute("personalize");
+    (await h.render()).updateSurveyDraft({ ...answers, completed: false });
+    const result = await h.verify(profile, type);
+    assert.equal(result.accountRoute, expected);
+    assert.deepEqual(h.navigation, ["more"]);
+    assert.equal(result.surveyDraft, null);
+    assert.equal(h.writes.length, 0);
+    h.unmount();
+  }
+});
+
+test("successful email credentials with profile sync warning still complete login", async () => {
+  const h = accountHarness({ signInWarning: "offline" });
+  const guest = await h.render();
+  guest.openSignIn();
+  guest.setSignInEmail(user.email);
+  guest.setSignInPassword("test-only");
+  await (await h.render()).signIn();
+  const account = await h.render();
+  assert.equal(account.profile.id, user.id);
+  assert.equal(account.signInPassword, "");
+  assert.equal(account.accountRoute, "settings");
+  assert.match(account.moreMessage, /profile could not sync/);
+  h.unmount();
+});
 
 test("skipping verification-time answers never writes or syncs a completed survey on sign-in", async () => {
   const h = accountHarness();

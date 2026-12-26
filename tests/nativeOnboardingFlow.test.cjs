@@ -73,23 +73,34 @@ test("silent migration requires a matching enabled token and logout affects only
   assert.deepEqual(changes, scope);
 });
 
-function setup({ stored, service } = {}) {
+function setup({ stored, service, failSave = false, locationRequest, locationCheck = async () => "prompt" } = {}) {
   let requests = 0, linked = false, signIns = 0;
   let disableError = null;
   const calls = [], writes = [], messages = [];
   const setMoreMessage = message => messages.push(message);
+  const listeners = new Set();
+  const native = {
+    AppState: { addEventListener(_, callback) { listeners.add(callback); return { remove: () => listeners.delete(callback) }; } },
+    Linking: { openSettings: async () => { calls.push("settings"); } },
+  };
   const harness = hookHarness(react => {
     const useOnboarding = sourceModule("src/hooks/useNativeOnboarding.ts", {
+      "react-native": native, "../services/nativePermissions": { readLocationAccess: locationCheck },
       react, "../utils/nativeOnboardingState": sourceModule("src/utils/nativeOnboardingState.ts", {}),
       "@react-native-async-storage/async-storage": {
         getItem: async () => stored ? JSON.stringify(stored) : null,
-        setItem: async (_, value) => writes.push(JSON.parse(value)),
+        setItem: async (_, value) => {
+          if (failSave) throw Error("Storage unavailable");
+          writes.push(JSON.parse(value));
+        },
       },
     }).default;
     const usePush = sourceModule("src/hooks/useNativePushSettings.ts", {
+      "react-native": native,
       react, "../utils/pushRegistrationState": sourceModule("src/utils/pushRegistrationState.ts", {}),
       "../services/pushNotifications": service ?? {
         configurePushNotificationHandler: noop,
+        hasDevicePushPermission: async () => true,
         disableDevicePushToken: async id => { calls.push(id); return disableError; },
         registerPushTokenForCurrentUser: async () => {
           requests++;
@@ -98,10 +109,12 @@ function setup({ stored, service } = {}) {
       },
     }).default;
     const usePermissions = sourceModule("src/hooks/useNativePermissions.ts", {
+      "react-native": native,
       react, "./useNativePushSettings": usePush, "../utils/nativeLocationSettings": location,
       "../services/nativePermissions": {
         requestLocationPermissionAndPosition: async () => {
           calls.push("location");
+          if (locationRequest) return locationRequest();
           return { granted: false, message: "Location access was denied." };
         },
       },
@@ -116,7 +129,7 @@ function setup({ stored, service } = {}) {
       return { onboarding, ...permissions };
     };
   });
-  return { ...harness, calls, writes, messages, requests: () => requests, signIns: () => signIns, link: () => { linked = true; },
+  return { ...harness, calls, writes, messages, appState: next => listeners.forEach(listener => { listener(next); }), requests: () => requests, signIns: () => signIns, link: () => { linked = true; },
     failDisable: error => { disableError = error; } };
 }
 
@@ -149,7 +162,7 @@ function restoredSettings(OS, { authError, unlinkError, pendingUnlink, stored = 
     } },
   }, { process: { env: {} } });
   return { ...setup({ stored, service }), serviceCalls: calls, updates,
-    reconnect() { authError = unlinkError = null; }, grantPermission() { granted = true; } };
+    reconnect() { authError = unlinkError = null; }, grantPermission() { granted = true; }, revokePermission() { granted = false; } };
 }
 
 test("temporary auth failure preserves the owner and logout unlinks only the owner's device", async () => {
@@ -325,5 +338,99 @@ test("guest sale-alert sign-in retains the current product and does not subscrib
   assert.deepEqual(calls, ["sign in"]);
   await signedIn.addSelectedToWatchlist();
   assert.deepEqual(calls, ["sign in", "blueberries"]);
+  h.unmount();
+});
+
+test("blocked location opens device settings and foreground rechecks without advancing onboarding", async () => {
+  let access = "prompt";
+  const h = setup({
+    locationCheck: async () => access,
+    locationRequest: async () => ({ granted: false, blocked: true, message: "Use Settings" }),
+  });
+  await (await h.render(null)).shareLocation();
+  const blocked = await h.render(null);
+  assert.equal(blocked.locationBlocked, true);
+  await blocked.shareLocation();
+  assert.deepEqual(h.calls, ["location", "settings"]);
+  assert.equal(h.writes.length, 0);
+  access = "granted";
+  h.appState("active");
+  const returned = await h.render(null);
+  assert.equal(returned.locationBlocked, false);
+  assert.equal(returned.onboarding.step, "location");
+  assert.equal(returned.onboarding.message, null);
+  h.unmount();
+});
+
+test("saved location has a date and can be refreshed and removed after permission revocation", async () => {
+  let access = "granted";
+  const when = Date.UTC(2026, 11, 20, 16);
+  const h = setup({
+    stored: { locationMode: "share", locationLatitude: 49, locationLongitude: -123,
+      locationCompleted: true, alertsCompleted: true },
+    locationCheck: async () => access,
+    locationRequest: async () => ({ granted: true, latitude: 48.2, longitude: -122, locatedAt: when }),
+  });
+  const initial = await h.render(null);
+  assert.match(initial.locationSettingsLabel, /Date unknown/);
+  await initial.shareLocation("settings");
+  const saved = await h.render(null);
+  assert.equal(h.writes[0].locationUpdatedAt, when);
+  assert.match(saved.locationSettingsLabel, /Saved location.*2026/);
+  assert.equal(saved.onboarding.mapState.locationLatitude, 48.2);
+  access = "blocked";
+  h.appState("active");
+  const revoked = await h.render(null);
+  assert.equal(revoked.onboarding.mapState.locationLatitude, null);
+  assert.equal(revoked.onboarding.mapState.locationLongitude, null);
+  assert.equal(revoked.hasSavedLocation, true);
+  await revoked.clearLocation();
+  assert.equal((await h.render(null)).locationSettingsLabel, "Not set");
+  assert.equal(h.writes.at(-1).alertsCompleted, true);
+  assert.equal(h.writes.at(-1).locationLatitude, null);
+  assert.equal(h.writes.at(-1).locationUpdatedAt, undefined);
+  h.unmount();
+});
+
+test("native location access checks never prompt and refresh uses a new fix", async () => {
+  let requests = 0;
+  const native = sourceModule("src/services/nativePermissions.ts", {
+    "react-native": { Platform: { OS: "ios" } },
+    "expo-location": {
+      Accuracy: { Balanced: 3 },
+      getForegroundPermissionsAsync: async () => ({ granted: false, canAskAgain: false }),
+      requestForegroundPermissionsAsync: async () => (++requests === 1
+        ? { status: "denied", canAskAgain: false } : { status: "granted" }),
+      getCurrentPositionAsync: async () => ({ coords: { latitude: 49, longitude: -123 }, timestamp: 1234 }),
+    },
+  });
+  assert.equal(await native.readLocationAccess(), "blocked");
+  assert.equal(requests, 0);
+  assert.equal((await native.requestLocationPermissionAndPosition()).blocked, true);
+  assert.equal((await native.requestLocationPermissionAndPosition()).locatedAt, 1234);
+});
+
+test("a failed device write keeps the saved area available for a deletion retry", async () => {
+  const h = setup({ stored: { locationMode: "postal", postalCode: "V6X 1A1", locationCompleted: true }, failSave: true });
+  await (await h.render(null)).clearLocation();
+  const result = await h.render(null);
+  assert.equal(result.hasSavedLocation, true);
+  assert.equal(result.locationSettingsLabel, "Postal code V6X 1A1");
+  assert.match(h.messages.at(-1), /try again/);
+  h.unmount();
+});
+
+test("returning from iOS Settings reflects push permission changes without another registration", async () => {
+  const h = restoredSettings("ios");
+  const owner = { id: "one" };
+  h.grantPermission();
+  assert.equal((await h.render(owner)).alertsEnabled, true);
+  h.revokePermission();
+  h.appState("active");
+  assert.equal((await h.render(owner)).alertsEnabled, false);
+  h.grantPermission();
+  h.appState("active");
+  assert.equal((await h.render(owner)).alertsEnabled, true);
+  assert.equal(h.serviceCalls.filter(call => call === "token").length, 1);
   h.unmount();
 });

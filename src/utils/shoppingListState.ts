@@ -14,6 +14,8 @@ export type ShoppingListItem = {
   thumbnailUrl?: string | null;
   completed?: boolean;
   freezerItemId?: string;
+  purchaseId?: string;
+  updatedAt?: string;
 };
 
 type ShoppingListProduct = Pick<ShoppingListItem, "name" | "unit" | "category"> & { id: string };
@@ -36,6 +38,8 @@ export function normalizeShoppingListItems(value: unknown): ShoppingListItem[] {
       quantity: Math.max(1, Math.min(99, Math.round(Number(candidate.quantity) || 1))),
       ...(typeof candidate.category === "string" ? { category: candidate.category } : {}),
       ...(typeof candidate.freezerItemId === "string" ? { freezerItemId: candidate.freezerItemId } : {}),
+      ...(typeof candidate.purchaseId === "string" ? { purchaseId: candidate.purchaseId } : {}),
+      ...(typeof candidate.updatedAt === "string" ? { updatedAt: candidate.updatedAt } : {}),
       ...(typeof candidate.completed === "boolean" ? { completed: candidate.completed } : {}),
     }];
   });
@@ -49,7 +53,7 @@ export function addShoppingListProduct(
   if (existing) {
     return items.map((item) =>
       item.productId === product.id
-        ? { ...item, ...(item.completed ? { completed: false, freezerItemId: undefined } : {}), quantity: item.completed ? item.quantity : Math.min(99, item.quantity + 1) }
+        ? { ...item, ...(item.completed ? { completed: false, freezerItemId: undefined, purchaseId: undefined } : {}), quantity: item.completed ? item.quantity : Math.min(99, item.quantity + 1) }
         : item,
     );
   }
@@ -122,8 +126,17 @@ export function isCustomShoppingItem(item: Pick<ShoppingListItem, "productId">):
   return item.productId.startsWith("custom:");
 }
 
-export function toggleShoppingListItem(items: ShoppingListItem[], productId: string): ShoppingListItem[] {
-  return items.map((item) => item.productId === productId ? { ...item, completed: !item.completed, ...(item.completed ? { freezerItemId: undefined } : {}) } : item);
+export function toggleShoppingListItem(items: ShoppingListItem[], productId: string, purchaseId?: string): ShoppingListItem[] {
+  return items.map(item => item.productId === productId
+    ? { ...item, completed: !item.completed, ...(item.completed ? { freezerItemId: undefined, purchaseId: undefined } : purchaseId ? { purchaseId } : {}) }
+    : item);
+}
+
+export function clearConfirmedItems(current: ShoppingListItem[], confirmed: ShoppingListItem[]) {
+  return current.filter(item => !confirmed.some(old =>
+    old.productId === item.productId && old.quantity === item.quantity &&
+    old.completed === item.completed && old.freezerItemId === item.freezerItemId &&
+    old.purchaseId === item.purchaseId && old.updatedAt === item.updatedAt));
 }
 
 export function restoreShoppingListItems(items: ShoppingListItem[], removed: ShoppingListItem[]): ShoppingListItem[] {

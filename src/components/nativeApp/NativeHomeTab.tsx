@@ -1,3 +1,4 @@
+import type { WatchlistItem } from "../../services/watchlist";
 import type { ProfilePreferences } from "../../services/profilePreferences";
 import { prioritizeCategories } from "../../utils/profilePreferenceNormalization";
 import type useNativeCatalog from "../../hooks/useNativeCatalog";
@@ -9,7 +10,9 @@ import { ProductDetailPanel } from "./ProductDetailPanel";
 type Props = {
   preferences?: ProfilePreferences;
   onOpenMap: () => void;
-  alertEnabled: boolean;
+  alert?: WatchlistItem;
+  pushEnabled: boolean;
+  onOpenAlertSettings: () => void;
   onManageAlerts: () => void;
   catalog: ReturnType<typeof useNativeCatalog>;
   favoriteStoreIds: string[];
@@ -23,7 +26,7 @@ type Props = {
 export function NativeHomeTab({
   preferences,
   onOpenMap,
-  alertEnabled,
+  alert, pushEnabled, onOpenAlertSettings,
   onManageAlerts,
   catalog,
   favoriteStoreIds,
@@ -57,6 +60,8 @@ export function NativeHomeTab({
         findSuggestionNames={catalog.findSuggestionNames}
         favoriteStoreIds={favoriteStoreIds}
         shoppingProductIds={shopping.productIds}
+        shoppingItems={shopping.items}
+        onLeaveFlyer={catalog.viewingFlyer ? catalog.leaveFlyer : undefined}
         total={catalog.total}
         hasMore={catalog.hasMore}
         onLoadMore={catalog.loadMore}
@@ -80,7 +85,12 @@ export function NativeHomeTab({
   }
 
   return (
-    <ProductDetailPanel alertEnabled={alertEnabled} onManageAlerts={onManageAlerts}
+    <ProductDetailPanel alertEnabled={Boolean(alert)} onManageAlerts={onManageAlerts}
+      trackedStore={alert && (alert.store_id ? alert.store : "All stores")}
+      pushEnabled={pushEnabled}
+      onOpenAlertSettings={onOpenAlertSettings}
+      onRetryPrices={catalog.retryPrices}
+      priceCheckedAt={catalog.priceCheckedAt}
       product={catalog.selectedProduct}
       chart={catalog.chart}
       actionMessage={catalog.actionMessage}
@@ -90,7 +100,7 @@ export function NativeHomeTab({
       storePricesLoading={catalog.storePricesLoading}
       addSubmitting={catalog.addSubmitting}
       isInShoppingList={Boolean(
-        catalog.selectedProduct && shopping.productIds.has(catalog.selectedProduct.id),
+        catalog.selectedProduct && shopping.items.some(item => !item.completed && item.productId === catalog.selectedProduct?.id),
       )}
       onAddToWatchlist={onAddSelectedToWatchlist}
       onAddToShoppingList={() => {

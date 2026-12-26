@@ -1,7 +1,7 @@
 import useNativeAlertProduct from "../hooks/useNativeAlertProduct";
 import { FOOD_SCAN_ENABLED } from "../shared/features";
 import React from "react";
-import { FamilyProvider } from "../contexts/FamilyContext";
+import { FamilyProvider, useFamily } from "../contexts/FamilyContext";
 import useFamilyNavigation from "../hooks/useFamilyNavigation";
 import {
   Animated,
@@ -50,12 +50,16 @@ function NativeAppContent() {
   const tabs = useNativeShellState();
   const onboarding = useNativeOnboarding();
   const homeWasNearEndRef = React.useRef(false);
+  const family = useFamily();
   const alerts = useNativeSaleAlerts({
+    userId: family.userId,
     activeTab: tabs.activeTab,
     alertsUserId: onboarding.state.alertsEnabled ? onboarding.state.alertsUserId : undefined,
     showToast: tabs.showToast,
   });
   const account = useNativeAccount({
+    sessionProfile: family.sessionReady ? family.sessionProfile : undefined,
+    familyReady: family.ready,
     activeTab: tabs.activeTab,
     clearWatchlist: alerts.clearWatchlist,
     loadWatchlist: alerts.loadWatchlist,
@@ -85,7 +89,7 @@ function NativeAppContent() {
     showSurvey: account.displayRoute === "personalize" || account.displayRoute === "editPreferences",
     activeTab: shell.activeTab,
     favoriteStoreIds: favoriteStores.storeIds,
-    onboardingState: onboarding.state,
+    onboardingState: onboarding.mapState,
     onHideOnboarding: hideOnboarding,
     showToast: shell.showToast,
   });
@@ -109,12 +113,7 @@ function NativeAppContent() {
   const showUndo = shell.activeTab === "shopping" && shopping.undoCount > 0;
   const [undoHeight, setUndoHeight] = React.useState(52);
   const undoDisabled = shopping.undoBusy || shopping.undoBlocked;
-  const showFlyerDeals = React.useCallback((ids: string[], name: string) => {
-    catalog.setQuery("");
-    catalog.setCategory("All");
-    catalog.setOnSaleOnly(true);
-    catalog.setRetailerFilter(ids, name);
-  }, [catalog.setQuery, catalog.setCategory, catalog.setOnSaleOnly, catalog.setRetailerFilter]);
+  const showFlyerDeals = catalog.openFlyer;
   const openFreezerReminder = React.useCallback(() => { shell.setActiveTab("freezer"); }, [shell.setActiveTab]);
   useFreezerReminders(account.profile?.id ?? null, openFreezerReminder);
   const navigation = useNativeBackNavigation({
@@ -138,14 +137,16 @@ function NativeAppContent() {
     catalog,
     shell,
     shopping,
+    alertsEnabled: permissions.alertsEnabled,
   });
   const openAlertProduct = useNativeAlertProduct(shell.activeTab, catalog.openProduct, shell.showToast);
   const openAlerts = React.useCallback(() => {
     catalog.setRoute("catalog");
     shell.openAlerts();
   }, [catalog.setRoute, shell.openAlerts]);
-  const openFlyerStore = useSaleAlertNavigation(
+  const { openFlyer: openFlyerStore, retryPending, canRetry } = useSaleAlertNavigation(
     account.profile?.id ?? null, showFlyerDeals, openAlertProduct, openAlerts, shell.showToast,
+    family.ready, shell.activeTab,
   );
   const header = getNativeHeaderContent({
     accountRoute: account.displayRoute,
@@ -202,6 +203,19 @@ function NativeAppContent() {
         }
         unreadAlertCount={alerts.unreadAlertCount}
       />
+      {tabs.activeTab === "feed" ? (
+        <View style={signup ? { display: "none" } : { flex: 1 }}>
+          <NativeFeedTab
+            userId={account.profile?.id ?? null}
+            userEmail={account.profile?.email ?? null}
+            pendingEmail={account.pendingEmailVerification ? account.signUpEmail : null}
+            pad={pad}
+            bottomInset={insets.bottom}
+            authOpen={account.accountRoute === "auth" || signup}
+            onSignIn={account.openSignIn}
+          />
+        </View>
+      ) : null}
       {shell.activeTab === "map" ? (
         <NativeMapTab
           bottomInset={insets.bottom}
@@ -212,15 +226,7 @@ function NativeAppContent() {
           permissions={permissions}
           topInset={0}
         />
-      ) : shell.activeTab === "feed" ? (
-        <NativeFeedTab
-          userId={account.profile?.id ?? null}
-          pad={pad}
-          bottomInset={insets.bottom}
-          authOpen={account.accountRoute === "auth"}
-          onSignIn={account.openSignIn}
-        />
-      ) : (
+      ) : shell.activeTab === "feed" ? null : (
         <ScrollView key={scrollKey} ref={detailScrollRef} contentOffset={{ x: 0, y: initialOffset }} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
           style={st.scroll}
           contentContainerStyle={[
@@ -241,7 +247,9 @@ function NativeAppContent() {
           {shell.activeTab === "home" ? (
             <NativeHomeTab
               preferences={account.profile ? account.profilePreferences : undefined}
-              alertEnabled={Boolean(catalog.selectedProduct && alerts.monitoredItems.some(item => item.product_id === catalog.selectedProduct?.id && alerts.activeIds.includes(item.id)))}
+              alert={alerts.monitoredItems.find(item => item.product_id === catalog.selectedProduct?.id && alerts.activeIds.includes(item.id))}
+              pushEnabled={permissions.alertsEnabled}
+              onOpenAlertSettings={() => { account.setAccountRoute("settings"); shell.openMore(); }}
               onManageAlerts={openAlerts}
               catalog={catalog}
               favoriteStoreIds={favoriteStores.storeIds}
@@ -252,6 +260,11 @@ function NativeAppContent() {
               onOpenStoreOnMap={navigation.openMap}
               shopping={shopping}
             />
+          ) : null}
+          {shell.activeTab === "alerts" && canRetry ? (
+            <Pressable accessibilityRole="button" style={st.shoppingAddButton} onPress={retryPending}>
+              <Text style={st.shoppingRefreshText}>Retry opening this alert</Text>
+            </Pressable>
           ) : null}
           <NativeListTabs horizontalPad={pad} onOpenProduct={openAlertProduct} onOpenFlyerStore={openFlyerStore}
             onSignIn={account.openSignIn}
@@ -291,6 +304,7 @@ function NativeAppContent() {
       <NativeAppOnboarding
         visible={onboarding.visible && !signup && account.accountRoute !== "auth" && account.accountRoute !== "resetPassword"}
         step={onboarding.step}
+        locationBlocked={permissions.locationBlocked}
         locationPostalCode={onboarding.postalCode}
         signedIn={Boolean(account.profile)}
         onSignIn={account.openSignIn}

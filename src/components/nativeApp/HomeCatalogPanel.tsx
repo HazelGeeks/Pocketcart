@@ -29,11 +29,13 @@ type Props = {
   showingAll: boolean;
   onRefreshSales: () => void;
   shoppingProductIds: Set<string>;
+  shoppingItems?: { productId: string; quantity: number; completed?: boolean }[];
   total: number;
   hasMore: boolean;
   onLoadMore: () => void;
   storeFilterName: string | null;
   onClearStoreFilter: () => void;
+  onLeaveFlyer?: () => void;
   onChangeQuery: (value: string) => void;
   onChangeCategory: (value: string) => void;
   onChangeOnSaleOnly: (value: boolean) => void;
@@ -43,9 +45,11 @@ type Props = {
 };
 
 export function HomeCatalogPanel(props: Props) {
+  const hasResults = props.products.length > 0;
+  const browsing = !props.query && props.category === "All" && !props.storeFilterName && !props.onLeaveFlyer;
   return (
     <View style={st.sectionStack}>
-      <HomePhotoBanner />
+      {browsing && hasResults ? <HomePhotoBanner /> : null}
       <HomeCatalogControls
         preferredBrands={props.preferredBrands}
         onOpenMap={props.onOpenMap}
@@ -65,6 +69,8 @@ export function HomeCatalogPanel(props: Props) {
         onSaleOnly={props.onSaleOnly}
         storeFilterName={props.storeFilterName}
         onClearStoreFilter={props.onClearStoreFilter}
+        onLeaveFlyer={props.onLeaveFlyer}
+        showFlyerBack={hasResults || props.loading || Boolean(props.message)}
         onChangeQuery={props.onChangeQuery}
         onChangeCategory={props.onChangeCategory}
         onChangeOnSaleOnly={props.onChangeOnSaleOnly}
@@ -104,7 +110,11 @@ export function HomeCatalogPanel(props: Props) {
                 ? "No matching sales right now."
                 : "No products match your search or filters."}
           </Text>
-          {props.storeFilterName || props.onSaleOnly ? (
+          {props.onLeaveFlyer ? (
+            <Pressable accessibilityRole="button" style={st.inlinePill} onPress={props.onLeaveFlyer}>
+              <Text style={st.inlinePillText}>Back to my results</Text>
+            </Pressable>
+          ) : props.storeFilterName || props.onSaleOnly ? (
             <Pressable accessibilityRole="button" style={st.inlinePill} onPress={() => {
               if (props.storeFilterName) props.onClearStoreFilter();
               props.onChangeOnSaleOnly(false);
@@ -115,7 +125,7 @@ export function HomeCatalogPanel(props: Props) {
               </Text>
             </Pressable>
           ) : null}
-          {props.query ? (
+          {props.query && !props.onLeaveFlyer ? (
             <Pressable accessibilityRole="button" style={st.inlinePill} onPress={() => props.onChangeQuery("")}>
               <Text style={st.inlinePillText}>Clear search</Text>
             </Pressable>
@@ -126,6 +136,7 @@ export function HomeCatalogPanel(props: Props) {
           products={props.products}
           favoriteStoreIds={props.favoriteStoreIds}
           shoppingProductIds={props.shoppingProductIds}
+          shoppingItems={props.shoppingItems}
           total={props.total}
           hasMore={props.hasMore}
           loading={props.loading}

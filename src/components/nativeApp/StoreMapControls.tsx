@@ -4,6 +4,7 @@ import {
   ScrollView,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
 import Svg, { Circle, Line, Path } from "react-native-svg";
@@ -23,6 +24,7 @@ type StoreMapControlsProps = LocationSearchProps & {
   favoriteStoreCount: number;
   favoriteFilterActive: boolean;
   userLocation: { latitude: number; longitude: number } | null;
+  locationBlocked: boolean;
   locatingUser: boolean;
   onChangeQuery: (value: string) => void;
   onSetFavoriteFilter: (active: boolean) => void;
@@ -38,12 +40,15 @@ export function StoreMapControls({
   favoriteStoreCount,
   favoriteFilterActive,
   userLocation,
+  locationBlocked,
   locatingUser,
   onChangeQuery,
   onSetFavoriteFilter,
   onUseCurrentLocation,
   ...locationSearch
 }: StoreMapControlsProps) {
+  const { width, fontScale } = useWindowDimensions();
+  const locationAction = locationBlocked ? "Open Settings" : userLocation ? "Refresh location" : "Nearest";
   const clearFilters = () => {
     onChangeQuery("");
     onSetFavoriteFilter(false);
@@ -81,7 +86,7 @@ export function StoreMapControls({
             onChangeText={onChangeQuery}
             onSubmitEditing={locationSearch.onSubmitSearch}
             accessibilityLabel="Search stores, addresses or postal codes"
-            placeholder="Store, address, city or postal code"
+            placeholder={fontScale > 1.15 || width < 375 ? "Search" : "Store, city or postal code"}
             placeholderTextColor={C.textMuted}
             autoCapitalize="none"
             autoCorrect={false}
@@ -102,7 +107,7 @@ export function StoreMapControls({
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="Use my current location"
+          accessibilityLabel={locationBlocked || userLocation ? locationAction : "Use my current location"}
           disabled={locatingUser}
           onPress={onUseCurrentLocation}
           style={[
@@ -178,13 +183,11 @@ export function StoreMapControls({
         </Pressable>
         <Pressable
           accessibilityRole="button"
+          disabled={locatingUser}
           accessibilityState={{
             selected: Boolean(userLocation) && !query && !favoriteFilterActive,
           }}
-          onPress={() => {
-            clearFilters();
-            onUseCurrentLocation();
-          }}
+          onPress={onUseCurrentLocation}
           style={[
             st.storeMapFilterButton,
             userLocation &&
@@ -193,7 +196,7 @@ export function StoreMapControls({
               st.storeMapFilterButtonActive,
           ]}
         >
-          <Text style={st.storeMapFilterText}>Nearest</Text>
+          <Text style={st.storeMapFilterText}>{locationAction}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"

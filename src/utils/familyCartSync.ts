@@ -14,7 +14,7 @@ export async function mutateFamilyCart(
   throw new Error("Your family is updating the Cart. Please try again.");
 }
 
-export function setFamilyItemCompleted(items: ShoppingListItem[], id: string, completed: boolean) {
+export function setFamilyItemCompleted(items: ShoppingListItem[], id: string, completed: boolean, purchaseId?: string) {
   const item = items.find(item => item.productId === id);
-  return item && Boolean(item.completed) !== completed ? toggleShoppingListItem(items, id) : items;
+  return item && Boolean(item.completed) !== completed ? toggleShoppingListItem(items, id, purchaseId) : items;
 }

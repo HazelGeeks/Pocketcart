@@ -16,10 +16,14 @@ export function useHomeCatalogPages(
   query: HomeCatalogQuery,
   enabled: boolean,
   allowSaleFallback = false,
+  detailOpen = false,
 ) {
+  const viewingDetail = React.useRef(detailOpen);
+  viewingDetail.current = detailOpen;
   const key = JSON.stringify([owner, query, allowSaleFallback]);
   const cache = React.useRef(new Map<string, LoadedPage>());
   const [page, setPage] = React.useState<LoadedPage | null>(null);
+  const [activation, setActivation] = React.useState(0);
   const [loading, setLoading] = React.useState(false);
   const [message, setMessage] = React.useState<string | null>(null);
   const generation = React.useRef(0);
@@ -89,8 +93,11 @@ export function useHomeCatalogPages(
     if (saved) setPage(saved);
     if (!saved || saved.loadedAt + CACHE_MS <= Date.now()) void fetchPage(null);
     const subscription = AppState.addEventListener("change", (state) => {
+      if (state === "active") setActivation(n => n + 1);
       const latest = cache.current.get(key);
-      if (state === "active" && (!latest || latest.loadedAt + CACHE_MS <= Date.now())) {
+      // The open detail rechecks prices on every foreground event. Refresh
+      // the underlying list too so Back doesn't reintroduce an expired deal.
+      if (state === "active" && (viewingDetail.current || !latest || latest.loadedAt + CACHE_MS <= Date.now())) {
         void fetchPage(null);
       }
     });
@@ -123,6 +130,7 @@ export function useHomeCatalogPages(
   );
 
   return {
+    activation,
     refresh: () => fetchPage(null),
     page: current,
     products,

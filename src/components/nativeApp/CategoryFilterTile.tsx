@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { st } from "../../screens/nativeAppStyles";
 import { categoryToIconVariant } from "../../utils/categoryIcon";
 import { CategoryPlaceholderIcon } from "./CategoryPlaceholderIcon";
@@ -10,19 +10,19 @@ type Props = {
 };
 
 export function CategoryFilterTile({ active, label, onPress }: Props) {
+  const { fontScale } = useWindowDimensions();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`Show ${label} products`}
       accessibilityState={{ selected: active }}
       onPress={onPress}
-      style={st.categoryTile}
+      style={[st.categoryTile, { width: 76 * Math.max(1, fontScale) }]}
     >
       <View style={[st.categoryTileImageFrame, active && st.categoryTileImageFrameActive]}>
         <CategoryPlaceholderIcon variant={categoryToIconVariant(label)} />
       </View>
       <Text
-        numberOfLines={1}
         style={[st.categoryTileLabel, active && st.categoryTileLabelActive]}
       >
         {label}

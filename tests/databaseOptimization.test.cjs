@@ -46,7 +46,7 @@ test("native catalog debounces the draft, submits immediately and shares one det
   assert.match(sheet, /clearTimeout\(timer\)/);
   assert.doesNotMatch(sheet, /useShoppingProductSearch/);
   assert.match(catalog, /search: query/);
-  assert.equal((catalog.match(/listProductPriceDetails\(productId\)/g) ?? []).length, 1);
+  assert.equal((catalog.match(/listProductPriceDetails\(productId, force\)/g) ?? []).length, 1);
   assert.doesNotMatch(catalog, /listProductPriceHistory\(productId\)/);
   assert.doesNotMatch(catalog, /listLatestStorePricesForProduct\(productId\)/);
 });

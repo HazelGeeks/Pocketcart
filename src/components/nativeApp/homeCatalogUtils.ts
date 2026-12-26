@@ -12,7 +12,7 @@ export const SORT_OPTIONS: Array<{ value: HomeSortMode; label: string }> = [
 ];
 
 export function formatPriceLabel(value: number | null): string {
-  return value === null ? "No price" : money.format(value);
+  return value === null ? "No active sale" : money.format(value);
 }
 
 export function formatTrendLabel(product: MarketProduct): string | null {

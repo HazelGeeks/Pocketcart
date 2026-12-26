@@ -56,7 +56,9 @@ export function receiptDraftValues(draft: ReceiptDraft): ReceiptValues {
     discount_cents: parseReceiptMoney(draft.discount) ?? Number.NaN,
     items: draft.items.map((item) => ({
       name: item.name.trim(),
-      quantity: /^\d+(\.\d{1,3})?$/.test(item.quantity.trim()) ? Number(item.quantity) : Number.NaN,
+      quantity: /^\d+([.,]\d{1,3})?$/.test(item.quantity.trim())
+        ? Number(item.quantity.replace(",", "."))
+        : Number.NaN,
       unitPriceCents: item.unitPrice.trim()
         ? (parseReceiptMoney(item.unitPrice) ?? Number.NaN)
         : null,

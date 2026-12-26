@@ -10,18 +10,20 @@ type ProductPriceDetails = {
   storePrices: MarketStorePrice[];
 };
 
-type CachedDetails = ServiceResult<ProductPriceDetails> & { cacheUntil?: number };
+type CachedDetails = ServiceResult<ProductPriceDetails> & { cacheUntil?: number; checkedAt?: number };
 const cachedDetails = requestCache<CachedDetails>(60_000);
 
 export function listProductPriceDetails(
   productId: string,
-): Promise<ServiceResult<ProductPriceDetails>> {
+  refresh = false,
+): Promise<CachedDetails> {
   const id = productId.trim();
   return cachedDetails(
     id,
     () => loadProductPriceDetails(id),
     (result) => result.error === null,
     (result) => result.cacheUntil ?? Date.now() + 60_000,
+    refresh,
   );
 }
 
@@ -58,6 +60,7 @@ async function loadProductPriceDetails(productId: string): Promise<CachedDetails
     ])
     .filter((date) => date > now);
   return {
+    checkedAt: now,
     cacheUntil: boundaries.reduce((expiry, date) => Math.min(expiry, date), now + 60_000),
     data: {
       history: productPriceHistoryFromRows(productId, response.data),

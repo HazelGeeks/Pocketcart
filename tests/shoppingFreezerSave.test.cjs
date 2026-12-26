@@ -1,10 +1,24 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),ts=require('typescript');
 const {emptyFreezerItemDraft}=require('../.tmp-tests/utils/freezerItem.js');
-function setup(){
+function setup(family = null){
  const rows=new Map();let user='u';
- const client={auth:{getUser:async()=>({data:{user:{id:user}},error:null})},from:()=>({upsert(payload){rows.set(payload.id,payload);return {select:()=>({single:async()=>({data:payload,error:null})})}}})};
+ const client={auth:{getUser:async()=>({data:{user:{id:user}},error:null})},from:()=>({
+   insert(payload){
+     const exists = rows.has(payload.id);
+     if (!exists) rows.set(payload.id,payload);
+     return {select:()=>({single:async()=>exists ? {data:null,error:{code:"23505"}} : {data:payload,error:null}})};
+   },
+   select(){
+     const filters = {};
+     return { eq(k,v){ filters[k]=v; return this; }, is(k,v){ filters[k]=v; return this; },
+       async maybeSingle() {
+         const row = rows.get(filters.id);
+         return {data: row && Object.keys(filters).every(k=>filters[k]===row[k]) ? row : null, error:null};
+       }};
+   },
+ })};
  const mod={exports:{}};
- vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/services/myFreezer.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:mod.exports,require(name){if(name==='./family')return {loadFamily:async()=>null};if(name.includes('paginatedQuery'))return require('../.tmp-tests/utils/paginatedQuery.js');if(name.includes('freezerItem'))return require('../.tmp-tests/utils/freezerItem.js');if(name.includes('supabaseClient'))return {hasSupabaseEnv:true,supabase:client};throw Error(name)}});
+ vm.runInNewContext(ts.transpileModule(fs.readFileSync('src/services/myFreezer.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,{exports:mod.exports,require(name){if(name==='./family')return {loadFamily:async()=>family};if(name.includes('paginatedQuery'))return require('../.tmp-tests/utils/paginatedQuery.js');if(name.includes('freezerItem'))return require('../.tmp-tests/utils/freezerItem.js');if(name.includes('supabaseClient'))return {hasSupabaseEnv:true,supabase:client};throw Error(name)}});
  return {save:mod.exports.saveMyFreezerItem,rows,setUser:v=>user=v};
 }
 test('retries with the same transfer id create only one freezer record',async()=>{
@@ -29,4 +43,13 @@ test('Cart product identity is persisted with food and retained when quantities 
  assert.equal(h.rows.get('stable-id').product_id,productId);
  await h.save({userId:'u',creationId:'stable-id',draft:{...draft,quantity:'3',note:'Top shelf'}});
  assert.equal(h.rows.get('stable-id').product_id,productId);assert.equal(h.rows.size,1);
+});
+
+test('two family members saving one purchase keep the first storage choices and owner',async()=>{
+ const h=setup({id:"family"}), draft={...emptyFreezerItemDraft(),name:'Milk',quantity:'2',note:'Original'};
+ const first = await h.save({userId:'u',creationId:'same-purchase',draft,expectedFamilyId:"family"});
+ h.setUser('other');
+ const second = await h.save({userId:'other',creationId:'same-purchase',draft:{...draft,note:'Different'}, expectedFamilyId:"family"});
+ assert.equal(second.alreadyStored,true);assert.equal(second.data.id,first.data.id);
+ assert.equal(second.data.note,'Original');assert.equal(second.data.user_id,'u');assert.equal(h.rows.size,1);
 });

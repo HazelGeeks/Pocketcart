@@ -4,7 +4,6 @@ import { F } from "./fonts";
 
 export const categoryFilterStyles = StyleSheet.create({
   categoryTile: {
-    width: 72,
     alignItems: "center",
     gap: 6,
   },
@@ -23,7 +22,6 @@ export const categoryFilterStyles = StyleSheet.create({
     borderColor: C.primary,
   },
   categoryTileLabel: {
-    maxWidth: 72,
     color: C.textMuted,
     fontSize: 11,
     lineHeight: 14,

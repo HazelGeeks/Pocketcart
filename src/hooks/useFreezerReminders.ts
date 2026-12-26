@@ -6,14 +6,17 @@ import { refreshFreezerReminders, setFreezerReminderUser } from "../services/fre
 
 export default function useFreezerReminders(userId: string | null, openFreezer: () => void) {
   const family = useFamily();
-  const scope = React.useMemo(() => ({ userId, familyId: family.family?.id, ready: family.ready }), [userId, family.family?.id, family.ready]);
+  const scope = React.useMemo(() => ({
+    userId: family.userId, familyId: family.family?.id, ready: family.ready, sessionReady: family.sessionReady,
+  }), [family.userId, family.family?.id, family.ready, family.sessionReady]);
   React.useEffect(() => {
     const { userId: reminderUserId, ready } = scope;
-    if (Platform.OS === "web") return;
-    void setFreezerReminderUser(reminderUserId);
-    if (ready) void refreshFreezerReminders(reminderUserId);
+    // A missing profile during startup is not a confirmed logout.
+    if (Platform.OS === "web" || !scope.sessionReady) return;
+    void setFreezerReminderUser(reminderUserId, ready);
+    if (!reminderUserId || reminderUserId !== userId) return;
     const resume = AppState.addEventListener("change", (state) => {
-      if (state === "active") void refreshFreezerReminders(reminderUserId);
+      if (state === "active" && ready) void refreshFreezerReminders(reminderUserId);
     });
     let alive = true;
     const open = (response: Notifications.NotificationResponse | null) => {
@@ -26,5 +29,5 @@ export default function useFreezerReminders(userId: string | null, openFreezer: 
     const response = Notifications.addNotificationResponseReceivedListener(open);
     void Notifications.getLastNotificationResponseAsync().then(open).catch(() => {});
     return () => { alive = false; resume.remove(); response.remove(); };
-  }, [scope, openFreezer]);
+  }, [scope, userId, openFreezer]);
 }

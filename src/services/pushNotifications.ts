@@ -41,6 +41,10 @@ function hasNotificationPermission(
   );
 }
 
+export async function hasDevicePushPermission(): Promise<boolean> {
+  return Platform.OS !== "web" && hasNotificationPermission(await Notifications.getPermissionsAsync());
+}
+
 export function configurePushNotificationHandler(): void {
   if (notificationHandlerConfigured || Platform.OS === "web") return;
   notificationHandlerConfigured = true;

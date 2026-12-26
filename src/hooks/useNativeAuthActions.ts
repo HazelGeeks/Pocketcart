@@ -80,17 +80,17 @@ export default function useNativeAuthActions(options: Options) {
     options.setMoreLoading(true);
     const { data, error } = await signInUser({ email, password });
     options.setMoreLoading(false);
-    if (error) {
-      options.setMoreMessage(error);
+    if (!data) {
+      options.setMoreMessage(error ?? "Unable to read signed-in user.");
       return;
     }
 
     options.setProfile(data);
     options.setPendingEmailVerification(false);
-    options.setMoreMessage(null);
+    options.setMoreMessage(error ? "Signed in, but your profile could not sync. Try again in Account." : null);
     options.setSignInPassword("");
     options.setAccountRoute("settings");
-    options.showToast("Signed in.");
+    options.showToast(error ? "Signed in. Profile sync is pending." : "Signed in.");
     await options.loadWatchlist(true);
   }, [options]);
 

@@ -8,7 +8,7 @@ import { ShoppingListPanel } from "./ShoppingListPanel";
 type Props = {
   horizontalPad: number;
   onOpenFlyerStore: (id: string) => void;
-  onOpenProduct: (id: string) => void;
+  onOpenProduct: (id: string, isCurrent?: () => boolean, storeId?: string | null) => void;
   activeTab: NativeTabId;
   alerts: ReturnType<typeof useNativeSaleAlerts>;
   onBrowseDeals: () => void;
@@ -22,6 +22,11 @@ export function NativeListTabs({ horizontalPad, onOpenProduct, onOpenFlyerStore,
       <ShoppingListPanel
         horizontalPad={horizontalPad}
         familyName={shopping.familyName}
+        personalItems={shopping.personalItems}
+        onImportPersonal={shopping.importPersonal}
+        onReservePurchase={shopping.reservePurchase}
+        readOnly={shopping.readOnly}
+        onRetry={() => { void shopping.reload(); void shopping.loadPrices(); }}
         userId={shopping.profileId} onSignIn={onSignIn} onStored={shopping.markStored}
         items={shopping.items}
         onAddProduct={shopping.addProduct}

@@ -7,34 +7,45 @@ import { configurePushNotificationHandler } from "./pushNotifications";
 
 const KIND = "freezer-expiry";
 const preferenceKey = (userId: string) => `freezer-reminders:${userId}`;
-let activeUserId: string | null = null;
+let activeUserId: string | null | undefined;
 let queue: Promise<unknown> = Promise.resolve();
-export type FreezerReminderStatus = { enabled: boolean; granted: boolean; message: string | null };
-async function getFreezerReminderStatus(userId: string): Promise<FreezerReminderStatus> {
-  const enabled = (await AsyncStorage.getItem(preferenceKey(userId))) !== "off";
-  if (Platform.OS === "web") return { enabled, granted: false, message: "Reminders are available in the mobile app." };
+export type FreezerReminderStatus = { enabled: boolean; granted: boolean; canAskAgain: boolean; message: string | null };
+export async function getFreezerReminderStatus(userId: string, scheduled?: Notifications.NotificationRequest[]): Promise<FreezerReminderStatus> {
+  if (Platform.OS === "web") return { enabled: false, granted: false, canAskAgain: false, message: "Reminders are available in the mobile app." };
+  const preference = await AsyncStorage.getItem(preferenceKey(userId));
+  // Previous builds scheduled expiry reminders without writing an explicit preference.
+  // Keep those schedules, but never treat sale-alert permission as a new opt-in.
+  const legacy = preference === null && (scheduled ?? await Notifications.getAllScheduledNotificationsAsync())
+    .some(entry => entry.content.data?.kind === KIND && entry.content.data?.userId === userId);
+  if (legacy && scheduled) await AsyncStorage.setItem(preferenceKey(userId), "on");
+  const enabled = preference === "on" || legacy;
   const permission = await Notifications.getPermissionsAsync();
-  return { enabled, granted: permission.granted || permission.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL, message: null };
+  const granted = permission.granted || permission.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
+  const blocked = !granted && !permission.canAskAgain;
+  return { enabled, granted, canAskAgain: permission.canAskAgain, message: blocked
+    ? "Device notifications are blocked. Allow them in Settings to receive expiry reminders."
+    : !granted && enabled ? "Expiry reminders are paused. Allow notifications on this device." : null };
 }
 
-export function setFreezerReminderUser(userId: string | null) {
+export function setFreezerReminderUser(userId: string | null, inventoryReady = true) {
   activeUserId = userId;
-  return refreshFreezerReminders(userId);
+  return refreshFreezerReminders(userId, inventoryReady);
 }
 
 // Serialize reconciliation so a save, resume and logout cannot leave stale schedules.
-export function refreshFreezerReminders(userId: string | null): Promise<string | null> {
+export function refreshFreezerReminders(userId: string | null, inventoryReady = true): Promise<string | null> {
   const run = async (): Promise<string | null> => {
     if (Platform.OS === "web" || userId !== activeUserId) return null;
     try {
       const scheduled = await Notifications.getAllScheduledNotificationsAsync();
       for (const entry of scheduled) {
+        if (userId !== activeUserId) return null;
         if (entry.content.data?.kind === KIND && entry.content.data?.userId !== userId) {
           await Notifications.cancelScheduledNotificationAsync(entry.identifier);
         }
       }
-      if (!userId || userId !== activeUserId) return null;
-      const status = await getFreezerReminderStatus(userId);
+      if (!userId || userId !== activeUserId || !inventoryReady) return null;
+      const status = await getFreezerReminderStatus(userId, scheduled);
       const existing = scheduled.filter((entry) => entry.content.data?.kind === KIND && entry.content.data?.userId === userId);
       let plans: ReturnType<typeof buildFreezerReminders> = [];
       if (status.enabled && status.granted) {
@@ -66,7 +77,7 @@ export function refreshFreezerReminders(userId: string | null): Promise<string |
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(plan.at), channelId: KIND },
         });
       }
-      return plans.length > capacity ? "Nearest reminder dates scheduled. Open the app regularly to schedule later dates." : null;
+      return plans.length > capacity ? "Nearest reminder dates scheduled. Open the app regularly to schedule later dates." : status.message;
     } catch { return "Reminders could not be updated. Reopen My Freezer to retry."; }
   };
   const next = queue.then(run, run);
@@ -85,6 +96,10 @@ export async function setFreezerRemindersEnabled(userId: string, enabled: boolea
       return "Allow notifications in your device settings to receive food reminders.";
     }
   }
-  await AsyncStorage.setItem(preferenceKey(userId), enabled ? "on" : "off");
+  const write = () => AsyncStorage.setItem(preferenceKey(userId), enabled ? "on" : "off");
+  // Serialize explicit choices with one-time adoption of older schedules.
+  const persisted = queue.then(write, write);
+  queue = persisted;
+  await persisted;
   return refreshFreezerReminders(userId);
 }

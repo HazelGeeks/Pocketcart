@@ -62,7 +62,8 @@ export function validateFreezerItemDraft(
     return { ok: false, error: "Choose a valid catalog product." };
   }
 
-  const quantity = Number(draft.quantity.trim());
+  const text = draft.quantity.trim().replace(",", ".");
+  const quantity = /^(?:\d+|\d*\.\d{1,2})$/.test(text) ? Number(text) : Number.NaN;
   if (!Number.isFinite(quantity) || quantity < 0.01 || quantity > 9999) {
     return { ok: false, field: "quantity", error: "Quantity must be 0.01 to 9,999." };
   }

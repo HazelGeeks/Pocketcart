@@ -1,4 +1,5 @@
 import React from "react";
+import { Linking } from "react-native";
 import { requestLocationPermissionAndPosition } from "../services/nativePermissions";
 import type { UserProfile } from "../services/userProfile";
 import { getLocationSettingsLabel } from "../utils/nativeLocationSettings";
@@ -34,6 +35,8 @@ export default function useNativePermissions({
 }: UseNativePermissionsOptions) {
   const [requesting, setRequesting] = React.useState(false);
   const {
+    locationAccess,
+    setLocationAccess,
     persist,
     postalCode,
     setMessage,
@@ -42,6 +45,7 @@ export default function useNativePermissions({
     state,
   } = onboarding;
 
+  const locationBlocked = locationAccess === "blocked";
   const locationSettingsLabel = getLocationSettingsLabel(state);
   const pushSettings = useNativePushSettings({
     openSignIn,
@@ -59,14 +63,23 @@ export default function useNativePermissions({
     if (source === "settings") setMoreLoading(true);
 
     try {
+      if (locationBlocked) {
+        if (source === "map") setMapMessage(null);
+        else if (source === "settings") setMoreMessage(null);
+        else setMessage(null);
+        await Linking.openSettings();
+        return;
+      }
       const permission = await requestLocationPermissionAndPosition();
       if (!permission.granted || permission.latitude === undefined || permission.longitude === undefined) {
+        if (permission.blocked) setLocationAccess("blocked");
         const message = permission.message ?? "Location unavailable. Enter your postal code or try again.";
-        if (source === "map") setMapMessage(message);
+        if (source === "map") setMapMessage(permission.blocked ? null : message);
         else if (source === "settings") setMoreMessage(message);
         else setMessage(message);
         return;
       }
+      setLocationAccess("granted");
       const nextState: NativeOnboardingState = {
         ...state,
         locationCompleted: true,
@@ -74,6 +87,7 @@ export default function useNativePermissions({
         postalCode: null,
         locationLatitude: permission.latitude,
         locationLongitude: permission.longitude,
+        locationUpdatedAt: permission.locatedAt ?? Date.now(),
         alertsCompleted: source === "onboarding" ? false : state.alertsCompleted,
       };
       setMapQuery("");
@@ -86,7 +100,9 @@ export default function useNativePermissions({
       if (source === "onboarding") setStep("alerts");
       showToast(source === "map" ? "Map centered on your location." : "Using your current location.");
     } catch {
-      const message = "Location permission could not be checked.";
+      const message = locationBlocked
+        ? "Open your device Settings and allow location access for PocketCart."
+        : "Location permission could not be checked.";
       if (source === "settings") setMoreMessage(message);
       else if (source === "map") setMapMessage(message);
       else setMessage(message);
@@ -97,6 +113,8 @@ export default function useNativePermissions({
     }
   }, [
     focusMapOnUser,
+    locationBlocked,
+    setLocationAccess,
     persist,
     setMapMessage,
     setMapQuery,
@@ -126,6 +144,7 @@ export default function useNativePermissions({
       postalCode: normalized,
       locationLatitude: null,
       locationLongitude: null,
+      locationUpdatedAt: undefined,
       alertsCompleted: source === "onboarding" ? false : state.alertsCompleted,
       alertsEnabled: state.alertsEnabled,
     };
@@ -155,12 +174,34 @@ export default function useNativePermissions({
       postalCode: null,
       locationLatitude: null,
       locationLongitude: null,
+      locationUpdatedAt: undefined,
       alertsCompleted: false,
       alertsEnabled: state.alertsEnabled,
     });
     setStep("alerts");
     showToast("Location setup skipped. You can set it later.");
   }, [persist, setMessage, setStep, showToast, state]);
+
+  const clearLocation = React.useCallback(async () => {
+    setMoreLoading(true);
+    const removed = await persist({
+      ...state,
+      locationMode: "skip",
+      postalCode: null,
+      locationLatitude: null,
+      locationLongitude: null,
+      locationUpdatedAt: undefined,
+    }, true);
+    setMoreLoading(false);
+    if (!removed) {
+      setMoreMessage("Couldn’t remove your saved shopping area. Please try again.");
+      return;
+    }
+    setMapQuery("");
+    setMapMessage(null);
+    setMoreMessage("Saved shopping area removed.");
+    showToast("Saved shopping area removed.");
+  }, [persist, setMapMessage, setMapQuery, setMoreLoading, setMoreMessage, showToast, state]);
 
   const finishAlertsStep = React.useCallback(async (alertsEnabled: boolean) => {
     if (alertsEnabled) {
@@ -183,6 +224,9 @@ export default function useNativePermissions({
   }, [persist, pushSettings, setVisible, showToast, state]);
 
   return {
+    clearLocation,
+    hasSavedLocation: state.locationMode !== "skip",
+    locationBlocked,
     finishAlertsStep,
     locationSettingsLabel,
     ...pushSettings,

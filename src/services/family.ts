@@ -5,7 +5,7 @@ export type FamilyMember = { user_id: string; display_name: string; joined_at: s
 export async function loadFamily() {
   if (!supabase) throw new Error("Please sign in to use family sharing.");
   const { data, error } = await supabase.from("families").select("id,name,owner_id").maybeSingle();
-  if (error) throw new Error("Family sharing is unavailable. Please refresh after the app update.");
+  if (error) throw new Error("Couldn’t check family access. Check your connection and retry.");
   return data as Family | null;
 }
 export async function familyAction(action: "create" | "join" | "invite" | "revoke" | "remove" | "leave" | "import_freezer", value?: string) {
