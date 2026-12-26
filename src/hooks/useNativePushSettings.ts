@@ -10,6 +10,8 @@ import type useNativeOnboarding from "./useNativeOnboarding";
 
 type OnboardingController = ReturnType<typeof useNativeOnboarding>;
 
+const UNLINK_ERROR = "Could not turn off price notifications on this device. Please try again.";
+
 type Options = {
   openSignIn: () => void;
   onboarding: OnboardingController;
@@ -28,7 +30,7 @@ export default function useNativePushSettings({
   showToast,
 }: Options) {
   const registeredProfile = React.useRef<string | null>(null);
-  const refreshing = React.useRef<Promise<unknown> | null>(null);
+  const refreshing = React.useRef<Promise<string | void> | null>(null);
   const {
     persist,
     setStep,
@@ -42,6 +44,11 @@ export default function useNativePushSettings({
     configurePushNotificationHandler();
   }, []);
 
+  const clearAlerts = React.useCallback(() => {
+    registeredProfile.current = null;
+    return persist({ ...state, alertsCompleted: true, alertsEnabled: false, alertsUserId: undefined });
+  }, [persist, state]);
+
   React.useEffect(() => {
     if (!profile || !state.alertsEnabled || (state.alertsUserId && state.alertsUserId !== profile.id)) {
       registeredProfile.current = null;
@@ -50,28 +57,44 @@ export default function useNativePushSettings({
     if (registeredProfile.current === profile.id) return;
     let active = true;
 
-    refreshing.current = registerPushTokenForCurrentUser(false, profile.id, !state.alertsUserId)
-      .then((registration) => {
+    const refresh = registerPushTokenForCurrentUser(false, profile.id, !state.alertsUserId)
+      .then(async (registration) => {
         if (!active) return;
         if (isPushRegistrationReady(registration)) {
           registeredProfile.current = profile.id;
           if (!state.alertsUserId) void persist({ ...state, alertsUserId: profile.id });
           return;
         }
+        // An auth or network failure says nothing about the OS permission.
+        // Keep the owner until the server confirms unlinking this device.
+        if (registration.permissionDenied) {
+          const error = await disableDevicePushToken(profile.id).catch(() => UNLINK_ERROR);
+          if (!active) return;
+          if (error) {
+            setMoreMessage(UNLINK_ERROR);
+            return;
+          }
+          setMoreMessage(registration.message);
+          await clearAlerts();
+          return profile.id;
+        }
         setMoreMessage(
           registration.message ?? "Push alerts could not be linked to this device.",
         );
-        if (!registration.granted) void persist({ ...state, alertsEnabled: false, alertsUserId: undefined });
       })
       .catch(() => {
         if (!active) return;
         setMoreMessage("Push alerts could not be linked to this device.");
+      })
+      .finally(() => {
+        if (refreshing.current === refresh) refreshing.current = null;
       });
+    refreshing.current = refresh;
 
     return () => {
       active = false;
     };
-  }, [persist, profile, setMoreMessage, state]);
+  }, [clearAlerts, persist, profile, setMoreMessage, state]);
 
   const enableAlerts = React.useCallback(async (
     source: "onboarding" | "settings" = "onboarding",
@@ -91,23 +114,20 @@ export default function useNativePushSettings({
 
       if (source === "settings") setMoreMessage(permission.message ?? null);
 
-      if (!nextAlertsEnabled && source === "onboarding") {
-        setMessage(permission.message ?? "Couldn’t link alerts. Try again or skip for now.");
+      if (!nextAlertsEnabled) {
+        if (source === "onboarding") setMessage(permission.message ?? "Couldn’t link alerts. Try again or skip for now.");
+        else showToast(permission.message ?? "Push alerts could not be enabled.");
         return;
       }
-      if (nextAlertsEnabled) registeredProfile.current = profile.id;
+      registeredProfile.current = profile.id;
       await persist({
         ...state,
         alertsCompleted: true,
-        alertsEnabled: nextAlertsEnabled,
-        alertsUserId: nextAlertsEnabled ? profile.id : undefined,
+        alertsEnabled: true,
+        alertsUserId: profile.id,
       });
       if (source === "onboarding") setVisible(false);
-      showToast(
-        nextAlertsEnabled
-          ? "Alerts enabled."
-          : permission.message ?? "Push alerts could not be enabled.",
-      );
+      showToast("Alerts enabled.");
     } catch {
       const message = "Notification permission could not be checked.";
       if (source === "settings") setMoreMessage(message);
@@ -131,14 +151,13 @@ export default function useNativePushSettings({
 
   const disconnectAlerts = React.useCallback(async () => {
     if (!profile || !state.alertsEnabled || (state.alertsUserId && state.alertsUserId !== profile.id)) return null;
-    // Finish a pending registration before disabling its token.
-    await refreshing.current;
-    const error = await disableDevicePushToken(profile.id).catch(() => "Check your connection.");
-    if (error) return "Could not turn off price notifications on this device. Please try again.";
-    registeredProfile.current = null;
-    await persist({ ...state, alertsCompleted: true, alertsEnabled: false, alertsUserId: undefined });
+    // A pending refresh may already have unlinked a revoked permission.
+    if ((await refreshing.current) === profile.id) return null;
+    const error = await disableDevicePushToken(profile.id).catch(() => UNLINK_ERROR);
+    if (error) return UNLINK_ERROR;
+    await clearAlerts();
     return null;
-  }, [persist, profile, state]);
+  }, [clearAlerts, profile, state]);
 
   const disableAlerts = React.useCallback(async () => {
     setMoreLoading(true);

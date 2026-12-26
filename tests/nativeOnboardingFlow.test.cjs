@@ -21,10 +21,12 @@ test("push registration checks the session before any OS prompt and silent refre
         requestPermissionsAsync: async () => { calls.push("prompt"); return { granted: false }; },
       },
     }, { process: { env: {} } });
-    assert.equal((await push.registerPushTokenForCurrentUser()).registered, false);
+    const signedOut = await push.registerPushTokenForCurrentUser();
+    assert.equal(signedOut.registered, false);
+    assert.equal(signedOut.permissionDenied, undefined);
     assert.deepEqual(calls, []);
     user = { id: "shopper" };
-    assert.equal((await push.registerPushTokenForCurrentUser(false)).registered, false);
+    assert.equal((await push.registerPushTokenForCurrentUser(false)).permissionDenied, true);
     assert.deepEqual(calls, ["check"]);
     assert.equal((await push.registerPushTokenForCurrentUser()).registered, false);
     assert.deepEqual(calls, ["check", "check", "prompt"]);
@@ -71,21 +73,22 @@ test("silent migration requires a matching enabled token and logout affects only
   assert.deepEqual(changes, scope);
 });
 
-function setup() {
+function setup({ stored, service } = {}) {
   let requests = 0, linked = false, signIns = 0;
   let disableError = null;
-  const calls = [], writes = [];
+  const calls = [], writes = [], messages = [];
+  const setMoreMessage = message => messages.push(message);
   const harness = hookHarness(react => {
     const useOnboarding = sourceModule("src/hooks/useNativeOnboarding.ts", {
       react, "../utils/nativeOnboardingState": sourceModule("src/utils/nativeOnboardingState.ts", {}),
       "@react-native-async-storage/async-storage": {
-        getItem: async () => null,
+        getItem: async () => stored ? JSON.stringify(stored) : null,
         setItem: async (_, value) => writes.push(JSON.parse(value)),
       },
     }).default;
     const usePush = sourceModule("src/hooks/useNativePushSettings.ts", {
       react, "../utils/pushRegistrationState": sourceModule("src/utils/pushRegistrationState.ts", {}),
-      "../services/pushNotifications": {
+      "../services/pushNotifications": service ?? {
         configurePushNotificationHandler: noop,
         disableDevicePushToken: async id => { calls.push(id); return disableError; },
         registerPushTokenForCurrentUser: async () => {
@@ -107,15 +110,115 @@ function setup() {
       const onboarding = useOnboarding();
       const permissions = usePermissions({
         onboarding, profile, openSignIn: () => signIns++,
-        setMapQuery: noop, setMoreMessage: noop, setMapMessage: noop,
+        setMapQuery: noop, setMoreMessage, setMapMessage: noop,
         focusMapOnUser: noop, setMoreLoading: noop, showToast: noop,
       });
       return { onboarding, ...permissions };
     };
   });
-  return { ...harness, calls, writes, requests: () => requests, signIns: () => signIns, link: () => { linked = true; },
+  return { ...harness, calls, writes, messages, requests: () => requests, signIns: () => signIns, link: () => { linked = true; },
     failDisable: error => { disableError = error; } };
 }
+
+const savedAlerts = { alertsEnabled: true, alertsUserId: "one", locationCompleted: true, alertsCompleted: true };
+
+function restoredSettings(OS, { authError, unlinkError, pendingUnlink, stored = savedAlerts } = {}) {
+  const calls = [], updates = [];
+  let granted = false;
+  const service = sourceModule("src/services/pushNotifications.ts", {
+    "react-native": { Platform: { OS } },
+    "expo-notifications": {
+      PermissionStatus: { GRANTED: "granted" },
+      setNotificationHandler: noop,
+      getPermissionsAsync: async () => { calls.push("permission"); return { granted }; },
+      getExpoPushTokenAsync: async () => { calls.push("token"); return { data: "device" }; },
+    },
+    "./supabaseClient": { hasSupabaseEnv: true, supabase: {
+      auth: { getUser: async () => {
+        calls.push("auth");
+        return authError ? { data: { user: null }, error: authError } : { data: { user: { id: "one" } } };
+      } },
+      from: table => ({
+        upsert: async () => ({}),
+        update(row) { updates.push({ table, enabled: row.enabled }); return this; },
+        eq(key, value) {
+          updates.at(-1)[key] = value;
+          return key === "token" ? pendingUnlink ?? { error: unlinkError } : this;
+        },
+      }),
+    } },
+  }, { process: { env: {} } });
+  return { ...setup({ stored, service }), serviceCalls: calls, updates,
+    reconnect() { authError = unlinkError = null; }, grantPermission() { granted = true; } };
+}
+
+test("temporary auth failure preserves the owner and logout unlinks only the owner's device", async () => {
+  for (const OS of ["ios", "android"]) {
+    const h = restoredSettings(OS, { authError: { message: "offline" } });
+    const owner = { id: "one" };
+    const settings = await h.render(owner);
+    assert.equal(settings.alertsEnabled, true);
+    assert.deepEqual(h.serviceCalls, ["auth"]);
+    assert.equal(h.writes.length, 0);
+    h.reconnect();
+    assert.equal(await settings.disconnectAlerts(), null);
+    assert.deepEqual(h.updates, [{ table: "user_push_tokens", enabled: false, user_id: "one", token: "device" }]);
+    assert.equal(h.writes.at(-1).alertsEnabled, false);
+    assert.equal((await h.render({ id: "two" })).alertsEnabled, false);
+    h.unmount();
+  }
+});
+
+test("revoked system permission unlinks an existing registration and failed cleanup retries at logout", async () => {
+  for (const OS of ["ios", "android"]) {
+    for (const unlinkError of [null, { message: "offline" }]) {
+      const h = restoredSettings(OS, { unlinkError });
+      const settings = await h.render({ id: "one" });
+      assert.equal(h.updates.length, 1);
+      if (unlinkError) {
+        assert.match(h.messages.at(-1), /try again/i);
+        assert.equal(settings.onboarding.state.alertsUserId, "one");
+        assert.equal(h.writes.length, 0);
+        h.reconnect();
+      }
+      assert.equal(await settings.disconnectAlerts(), null);
+      assert.equal(h.updates.length, unlinkError ? 2 : 1);
+      assert.equal(h.serviceCalls.filter(call => call === "token").length, 1);
+      assert.equal(h.writes.at(-1).alertsEnabled, false);
+      assert.equal(h.writes.at(-1).alertsUserId, undefined);
+      h.unmount();
+    }
+  }
+});
+
+test("logout shares a pending permission cleanup and unlinks again after re-enabling", async () => {
+  let finish;
+  const pendingUnlink = new Promise(resolve => { finish = resolve; });
+  const h = restoredSettings("ios", { pendingUnlink });
+  const owner = { id: "one" };
+  const settings = await h.render(owner);
+  assert.equal(h.updates.length, 1);
+  const logout = settings.disconnectAlerts();
+  finish({});
+  assert.equal(await logout, null);
+  assert.equal(h.updates.length, 1);
+  h.grantPermission();
+  await (await h.render(owner)).enableAlerts("settings");
+  const enabled = await h.render(owner);
+  assert.equal(enabled.alertsEnabled, true);
+  assert.equal(await enabled.disconnectAlerts(), null);
+  assert.equal(h.updates.length, 2);
+  h.unmount();
+});
+
+test("logout without a matching opt-in never obtains a push token", async () => {
+  for (const stored of [{ alertsEnabled: false }, { ...savedAlerts, alertsUserId: "another" }]) {
+    const h = restoredSettings("ios", { stored });
+    assert.equal(await (await h.render({ id: "one" })).disconnectAlerts(), null);
+    assert.deepEqual(h.serviceCalls, []);
+    h.unmount();
+  }
+});
 
 test("a second account never inherits alerts and a failed opt-out stays retryable", async () => {
   const h = setup();

@@ -5,6 +5,7 @@ import type { SaleAlert } from "./saleAlerts";
 
 export type PushRegistrationResult = {
   granted: boolean;
+  permissionDenied?: true;
   registered: boolean;
   token: string | null;
   message: string | null;
@@ -100,6 +101,7 @@ export async function registerPushTokenForCurrentUser(
   if (!hasNotificationPermission(finalPermission)) {
     return {
       granted: false,
+      permissionDenied: true,
       registered: false,
       token: null,
       message: "Notification permission denied. You can enable it later in system settings.",
@@ -181,6 +183,7 @@ export async function disableDevicePushToken(expectedUserId: string): Promise<st
   }
 
   const token = deviceToken ?? (await Notifications.getExpoPushTokenAsync({ projectId: EAS_PROJECT_ID })).data;
+  deviceToken = token;
   const { error } = await supabase
     .from("user_push_tokens")
     .update({ enabled: false, last_seen_at: new Date().toISOString() })
