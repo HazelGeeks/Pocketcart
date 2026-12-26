@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
+const { sourceModule } = require("./helpers/sourceModule.cjs");
 const code = ts.transpileModule(fs.readFileSync("src/hooks/useNativeAccount.ts", "utf8"), {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
@@ -10,6 +11,7 @@ function harness() {
   const state = [];
   let cursor = 0;
   let authOptions;
+  let exitError = null;
   const react = {
     useState(initial) {
       const index = cursor++;
@@ -19,14 +21,29 @@ function harness() {
     useCallback: fn => fn,
     useEffect() {},
   };
+  const endSession = async () => ({ error: exitError });
+  const services = {
+    react,
+    "../services/userProfile": {
+      getCurrentUserProfile: async () => ({ data: null }),
+      signInUser: async ({ email }) => ({ data: { id: "one", email } }),
+      signUpUser: async () => ({ data: { awaitingVerification: true } }),
+      signOutUser: endSession,
+    },
+    "../services/nativeSocialAuth": {
+      signInWithGoogle: async () => ({ data: { profile: { id: "one" } } }),
+      deleteNativeUserAccount: endSession,
+    },
+  };
+  const useAuthActions = sourceModule("src/hooks/useNativeAuthActions.ts", services).default;
   const modules = {
     react: { default: react },
     "./useBilling": { default: () => ({}) },
     "../services/supabaseClient": { hasSupabaseEnv: true },
-    "../services/userProfile": {},
+    "../services/userProfile": services["../services/userProfile"],
     "./useNativeAccountLinks": { default: () => {} },
-    "./useNativeAuthActions": { default: options => { authOptions = options; return {}; } },
-    "./useNativeProfileActions": { default: () => ({}) },
+    "./useNativeAuthActions": { default: options => { authOptions = options; return useAuthActions(options); } },
+    "./useNativeProfileActions": sourceModule("src/hooks/useNativeProfileActions.ts", services),
     "./useProfilePreferences": { default: () => ({ preferences: {}, loaded: true }) },
   };
   const exports = {};
@@ -35,10 +52,68 @@ function harness() {
     return modules[id];
   }, exports);
   return {
-    render() { cursor = 0; return exports.default({ activeTab: "more" }); },
+    render() {
+      cursor = 0;
+      return exports.default({ activeTab: "more", clearWatchlist() {}, loadWatchlist() {}, showToast() {} });
+    },
+    setExitError(value) { exitError = value; },
     setSocialBusy(value) { authOptions.setSocialAuthLoading(value); },
   };
 }
+
+for (const [action, provider] of [["signOut", "email"], ["signOut", "google"], ["deleteAccount", "google"]]) {
+  test(`${action} after ${provider} login clears both auth forms only on success`, async () => {
+    const h = harness();
+    h.render().openSignIn();
+    const draft = h.render();
+    draft.setSignInEmail("shopper@example.test");
+    draft.setSignInPassword("test-password");
+    draft.setSignUpEmail("signup@example.test");
+    draft.setSignUpName("Shopper");
+    draft.setSignUpPassword("test-signup-password");
+    if (provider === "email") await h.render().signIn();
+    else await h.render().signInWithProvider(provider);
+    const signedIn = h.render();
+    const fields = ["signInEmail", "signInPassword", "signUpName", "signUpEmail", "signUpPassword"];
+    assert.equal(signedIn.profile.id, "one");
+    assert.equal(signedIn.signInEmail, "shopper@example.test");
+    h.setExitError("Offline");
+    await signedIn[action]();
+    const failed = h.render();
+    assert.equal(failed.profile.id, "one");
+    for (const key of fields) assert.equal(failed[key], signedIn[key]);
+    h.setExitError(null);
+    await failed[action]();
+    const guest = h.render();
+    assert.equal(guest.profile, null);
+    guest.openSignIn();
+    const signIn = h.render();
+    assert.equal(signIn.signInEmail, "");
+    assert.equal(signIn.signInPassword, "");
+    signIn.openSignUp();
+    const signUp = h.render();
+    assert.equal(signUp.signUpName, "");
+    assert.equal(signUp.signUpEmail, "");
+    assert.equal(signUp.signUpPassword, "");
+  });
+}
+
+test("an unverified signup retains its email through verification and the shopping survey", async () => {
+  const h = harness();
+  h.render().openSignUp();
+  const draft = h.render();
+  draft.setSignUpName("Shopper");
+  draft.setSignUpEmail("signup@example.test");
+  draft.setSignUpPassword("test-signup-password");
+  await h.render().signUp();
+  const verify = h.render();
+  assert.equal(verify.accountRoute, "verify");
+  assert.equal(verify.pendingEmailVerification, true);
+  assert.equal(verify.signUpPassword, "");
+  assert.equal(verify.signUpEmail, "signup@example.test");
+  verify.setAccountRoute("personalize");
+  assert.equal(h.render().signUpEmail, "signup@example.test");
+});
 
 test("closing authentication returns to the original page and clears credentials", () => {
   const h = harness();

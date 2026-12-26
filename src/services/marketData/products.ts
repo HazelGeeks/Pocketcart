@@ -1,3 +1,4 @@
+import { cleanSearch } from "../../utils/catalogSearch";
 import { collectPagedRows } from "../../utils/paginatedQuery";
 import { canonicalProductCategory, productCategoryQueryValues } from "../../utils/productCategory";
 import { hasSupabaseEnv, supabase } from "../supabaseClient";
@@ -26,11 +27,9 @@ const productResultCache = new Map<
 const productRequestCache = new Map<string, Promise<ServiceResult<MarketProduct[]>>>();
 
 export function normalizeProductSearch(value?: string): string {
-  return (value ?? "")
-    .trim()
-    .replace(/[^\p{L}\p{N}\s.-]/gu, " ")
-    .replace(/\s+/g, " ")
-    .slice(0, 80);
+  // The catalog RPC takes literal text. Units, apostrophes and other punctuation
+  // are part of the displayed name, and must also distinguish cache entries.
+  return cleanSearch(value ?? "");
 }
 
 function productCacheKey(params?: ProductListParams): string {
@@ -133,6 +132,9 @@ async function loadProducts(params?: ProductListParams): Promise<ServiceResult<M
 
   const client = supabase;
   const search = normalizeProductSearch(params?.search);
+  // Only the PostgREST .or() filter uses a syntax with reserved characters.
+  // Prefilter on safe fragments, then check the literal name locally.
+  const pattern = search.replace(/[^\p{L}\p{N}\s.-]+/gu, "%").replace(/^%|%$/g, "").trim();
   const productIds = [
     ...new Set((params?.productIds ?? []).map((id) => id.trim()).filter(Boolean)),
   ];
@@ -161,9 +163,9 @@ async function loadProducts(params?: ProductListParams): Promise<ServiceResult<M
         query = query.in("category", categoryValues);
       }
       if (ids.length > 0) query = query.in("id", ids);
-      if (search) {
+      if (pattern) {
         query = query.or(
-          `korean_name.ilike.%${search}%,english_name.ilike.%${search}%,category.ilike.%${search}%`,
+          `korean_name.ilike.%${pattern}%,english_name.ilike.%${pattern}%,category.ilike.%${pattern}%`,
         );
       }
       const response = await query
@@ -238,7 +240,7 @@ async function loadProducts(params?: ProductListParams): Promise<ServiceResult<M
     .filter(
       (product) =>
         (!onSaleOnly || priceSummaries.data.has(product.id)) &&
-        matchesProductFilter(product, params?.search, params?.category),
+        matchesProductFilter(product, search, params?.category),
     );
 
   return {

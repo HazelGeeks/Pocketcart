@@ -75,7 +75,7 @@ export function HomeCatalogControls({
         <View style={st.homeSearchToolbar}>
           <Pressable accessibilityRole="button" accessibilityLabel="Search products and stores"
             onPress={() => setSearchOpen(true)} style={st.searchCard}>
-            <Text numberOfLines={1} style={[st.searchInput, { paddingVertical: 10, color: query ? C.text : C.textMuted }]}>
+            <Text numberOfLines={query ? 1 : undefined} style={[st.searchInput, { color: query ? C.text : C.textMuted }]}>
               {query || "Search products and stores"}
             </Text>
           </Pressable>
@@ -100,7 +100,8 @@ export function HomeCatalogControls({
             onApply={(nextOnSaleOnly, nextSortMode, nextStores) => {
               onApplyStoreFilter(nextStores);
               setFilterOpen(false);
-              onChangeOnSaleOnly(nextOnSaleOnly);
+              // Sorting or picking stores should preserve automatic sale discovery.
+              if (nextOnSaleOnly !== onSaleOnly) onChangeOnSaleOnly(nextOnSaleOnly);
               onChangeSort(nextSortMode);
             }} />
         ) : null}

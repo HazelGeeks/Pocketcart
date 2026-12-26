@@ -1,7 +1,7 @@
 import { FreezerHelpButton } from "./FreezerHelpButton";
 import { CartHelpButton } from "./CartHelpButton";
 import { ReceiptsHelpButton } from "./receipts/ReceiptsHelpButton";
-import { Animated, Pressable, Text, View } from "react-native";
+import { Animated, Pressable, Text, useWindowDimensions, View } from "react-native";
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { TABS, type NativeTabId } from "../../screens/nativeAppData";
 import { st } from "../../screens/nativeAppStyles";
@@ -43,6 +43,7 @@ export function NativeContextHeader({
   showReceiptsHelp,
   unreadAlertCount = 0,
 }: NativeContextHeaderProps) {
+  const { fontScale } = useWindowDimensions();
   return (
     <View
       style={[
@@ -73,7 +74,7 @@ export function NativeContextHeader({
               </Svg>
             </Pressable>
           ) : null}
-          <Text accessibilityRole="header" style={st.contextHeaderTitle} numberOfLines={2} adjustsFontSizeToFit>
+          <Text key={fontScale} accessibilityRole="header" style={st.contextHeaderTitle} numberOfLines={2} adjustsFontSizeToFit>
             {title}
           </Text>
         </View>
@@ -118,6 +119,7 @@ export function NativeBottomTabs({
   unreadAlertCount,
   onSelectTab,
 }: NativeBottomTabsProps) {
+  const { fontScale } = useWindowDimensions();
   return (
     <Animated.View
       accessibilityElementsHidden={hidden}
@@ -133,7 +135,8 @@ export function NativeBottomTabs({
         },
       ]}
     >
-      <View style={st.tabRow}>
+      {/* Remeasure even the inactive labels after a live Dynamic Type change. */}
+      <View key={fontScale} style={st.tabRow}>
         {TABS.map((tab) => {
           const active = tab.id === activeTab || (tab.id === "more" && ["map", "scan", "receipts"].includes(activeTab));
           return (

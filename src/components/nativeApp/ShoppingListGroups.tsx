@@ -8,6 +8,7 @@ import { marketingPalette as C } from "../../shared/design/palette";
 import { ShoppingBasketRow } from "./ShoppingBasketRow";
 
 type Props = {
+  stacked: boolean;
   horizontalPad: number;
   items: ShoppingListItem[];
   plan: ShoppingPlan | null;
@@ -22,7 +23,7 @@ export function ShoppingListGroups(props: Props) {
   const [showCompleted, setShowCompleted] = React.useState(false);
   const pending = props.items.filter((item) => !item.completed);
   const completed = props.items.filter((item) => item.completed);
-  const row = (item: ShoppingListItem) => <ShoppingBasketRow horizontalPad={props.horizontalPad} key={item.productId} item={item}
+  const row = (item: ShoppingListItem) => <ShoppingBasketRow stacked={props.stacked} horizontalPad={props.horizontalPad} key={item.productId} item={item}
     plan={props.plan} loading={props.loading} onChangeQuantity={props.onChangeQuantity}
     onRemove={props.onRemove} onAddToFreezer={props.onAddToFreezer} onToggleCompleted={(id) => {
       if (!item.completed) setShowCompleted(true);

@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { useShoppingProductSearch } from "../../hooks/useShoppingProductSearch";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct } from "../../services/marketData";
@@ -14,6 +14,7 @@ type Props = {
 };
 
 export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Props) {
+  const { fontScale } = useWindowDimensions();
   const [query, setQuery] = React.useState("");
   const [notice, setNotice] = React.useState("");
   const { products, loading, error } = useShoppingProductSearch(disabled ? "" : query);
@@ -37,7 +38,7 @@ export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Pr
         </Pressable> : null}
       </View>
       {query.trim() && !disabled ? (
-        <View style={st.shoppingSearchResults}>
+        <View key={fontScale} style={st.shoppingSearchResults}>
           {loading ? <Text style={st.shoppingBodyText}>Searching products…</Text> : null}
           {error ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{error}</Text> : null}
           {!loading && !error && query.trim().length >= 2 && products.length === 0 ?
@@ -62,7 +63,7 @@ export function ShoppingListComposer({ disabled, onAddProduct, onAddCustom }: Pr
           </Pressable>
         </View>
       ) : null}
-      {notice ? <Text accessibilityLiveRegion="polite" style={st.shoppingRefreshText}>{notice}</Text> : null}
+      {notice ? <Text key={fontScale} accessibilityLiveRegion="polite" style={st.shoppingRefreshText}>{notice}</Text> : null}
     </View>
   );
 }

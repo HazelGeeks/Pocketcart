@@ -38,11 +38,14 @@ test("query migration batches recent prices and covers advisor foreign keys", ()
   }
 });
 
-test("native catalog debounces search and shares one detail price request", () => {
+test("native catalog debounces the draft, submits immediately and shares one detail price request", () => {
   const catalog = read("src/hooks/useNativeCatalog.ts");
+  const sheet = read("src/components/nativeApp/HomeSearchSheet.tsx");
 
-  assert.match(catalog, /setTimeout\(\(\) => setDebouncedQuery\(query\.trim\(\)\), 400\)/);
-  assert.match(catalog, /search: debouncedQuery/);
+  assert.match(sheet, /setTimeout\(\(\) => \{[\s\S]*findSuggestionNames\(term\)[\s\S]*\}, 300\)/);
+  assert.match(sheet, /clearTimeout\(timer\)/);
+  assert.doesNotMatch(sheet, /useShoppingProductSearch/);
+  assert.match(catalog, /search: query/);
   assert.equal((catalog.match(/listProductPriceDetails\(productId\)/g) ?? []).length, 1);
   assert.doesNotMatch(catalog, /listProductPriceHistory\(productId\)/);
   assert.doesNotMatch(catalog, /listLatestStorePricesForProduct\(productId\)/);

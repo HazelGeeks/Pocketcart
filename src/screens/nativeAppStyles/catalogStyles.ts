@@ -3,6 +3,13 @@ import { marketingPalette as C, semanticPalette } from "../../shared/design/pale
 import { F } from "./fonts";
 
 export const catalogStyles = StyleSheet.create({
+  homeSaleNotice: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: 12,
+  },
+  homeSaleMessage: { flexBasis: 170, flexGrow: 1 },
   inlinePill: {
     minHeight: 44,
     paddingHorizontal: 10,
@@ -35,6 +42,7 @@ export const catalogStyles = StyleSheet.create({
     borderBottomColor: C.line,
     paddingVertical: 14,
     flexDirection: "row",
+    flexWrap: "wrap",
     alignItems: "flex-start",
     gap: 12,
   },
@@ -112,6 +120,14 @@ export const catalogStyles = StyleSheet.create({
     width: 96,
     alignItems: "flex-end",
     justifyContent: "center",
+    gap: 8,
+  },
+  homeProductPriceRow: {
+    width: "100%",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: 8,
   },
   homeListBtn: {

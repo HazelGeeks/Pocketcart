@@ -11,7 +11,7 @@ export const searchStyles = StyleSheet.create({
   button: { minHeight: 44, minWidth: 44, alignItems: "center", justifyContent: "center" },
   action: { color: C.primaryDeep, fontFamily: F.bold, fontSize: 14 },
   content: { padding: 20, gap: 20, paddingBottom: 32 },
-  heading: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  heading: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 },
   sectionTitle: { color: C.text, fontFamily: F.extraBold, fontSize: 18 },
   muted: { color: C.textMuted, fontFamily: F.regular, fontSize: 14 },
   stores: { gap: 12 },

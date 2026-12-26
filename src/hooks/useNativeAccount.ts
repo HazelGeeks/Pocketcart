@@ -105,13 +105,22 @@ export default function useNativeAccount(options: Options) {
     signUpPassword,
   });
   const profileActions = useNativeProfileActions({
-    clearWatchlist: options.clearWatchlist,
+    onSignedOut() {
+      setProfile(null);
+      setSignInEmail("");
+      setSignInPassword("");
+      setSignUpName("");
+      setSignUpEmail("");
+      setSignUpPassword("");
+      setPendingEmailVerification(false);
+      setDeleteConfirming(false);
+      setAccountRoute("settings");
+      options.clearWatchlist();
+    },
     setAccountRoute,
-    setDeleteConfirming,
     setDeletingAccount,
     setMoreLoading,
     setMoreMessage,
-    setPendingEmailVerification,
     setProfile,
     showToast: options.showToast,
   });

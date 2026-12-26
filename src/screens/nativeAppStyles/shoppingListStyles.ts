@@ -4,6 +4,7 @@ import { F } from "./fonts";
 
 export const shoppingListStyles = StyleSheet.create({
   shoppingRowAmount: { minWidth: 60, minHeight: 48, alignItems: "flex-end", justifyContent: "center", gap: 4 },
+  shoppingStackedAmount: { width: "100%", minHeight: 48, flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8 },
   shoppingQuantityPill: { flexDirection: "row", alignItems: "center", gap: 6, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: C.primaryGhost },
   shoppingComposer: { gap: 12 },
   shoppingSearchBox: { flexDirection: "row", alignItems: "center", gap: 8, borderWidth: 1, borderColor: C.line, borderRadius: 14, paddingLeft: 12, backgroundColor: C.white },
@@ -68,6 +69,7 @@ export const shoppingListStyles = StyleSheet.create({
     borderBottomColor: C.line,
   },
   shoppingBasketHeading: { flexDirection: "row", alignItems: "center", gap: 8 },
+  shoppingBasketWrap: { flexWrap: "wrap" },
   shoppingBasketControls: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" },
   shoppingProductName: { color: C.text, fontSize: 17, lineHeight: 24, fontFamily: F.bold },
   shoppingBodyText: { color: C.textSoft, fontSize: 14, lineHeight: 21, fontFamily: F.regular },

@@ -1,5 +1,4 @@
 import React from "react";
-import { productNameSearchText } from "../utils/productNames";
 import { useHomeCatalogPages } from "./useHomeCatalogPages";
 import { useCatalogStoreFilter } from "./useCatalogStoreFilter";
 import {
@@ -9,7 +8,7 @@ import {
 } from "../screens/nativeAppData";
 import {
   listProductPriceDetails,
-  listProducts,
+  listHomeCatalogPage,
   type HomeCatalogQuery,
   type MarketProduct,
 } from "../services/marketData";
@@ -35,9 +34,11 @@ export default function useNativeCatalog({
 }: UseNativeCatalogOptions) {
   const [route, setRoute] = React.useState<HomeRoute>("catalog");
   const [sortMode, setSortMode] = React.useState<"deals" | "lowestPrice" | "biggestDrop">("deals");
-  const [onSaleOnly, setOnSaleOnly] = React.useState(true);
+  // Until a shopper chooses a filter, lead with deals and search all products.
+  const [salePreference, setOnSaleOnly] = React.useState<boolean | null>(null);
+  // The search sheet owns the draft and debounces suggestions. This is the
+  // submitted value, so never show the previous results under a new label.
   const [query, setQuery] = React.useState("");
-  const [debouncedQuery, setDebouncedQuery] = React.useState("");
   const [category, setCategory] = React.useState("All");
   const [selectedProductId, setSelectedProductId] = React.useState("");
   const [linkedProduct, setLinkedProduct] = React.useState<MarketProduct | null>(null);
@@ -60,30 +61,28 @@ export default function useNativeCatalog({
 
   const storeIdsKey = [...new Set(storeFilterIds ?? favoriteStoreIds)].sort().join("|");
   const filterStores = storeFilterIds !== null;
+  const onSaleOnly = salePreference ?? !query;
   const pageQuery = React.useMemo<HomeCatalogQuery>(() => ({
-    search: debouncedQuery, category, sort: sortMode, onSaleOnly, filterStores,
+    search: query, category, sort: sortMode, onSaleOnly, filterStores,
     preferredStoreIds: storeIdsKey ? storeIdsKey.split("|") : [],
-  }), [debouncedQuery, category, sortMode, onSaleOnly, filterStores, storeIdsKey]);
-  const { page, products: filteredProducts, loading, message, loadMore } =
-    useHomeCatalogPages(profileId, pageQuery, activeTab === "home" && storeFilter.ready);
+  }), [query, category, sortMode, onSaleOnly, filterStores, storeIdsKey]);
+  const { page, products: filteredProducts, loading, message, loadMore, refresh } =
+    useHomeCatalogPages(
+      profileId, pageQuery, activeTab === "home" && storeFilter.ready,
+      salePreference === null && !filterStores && !query,
+    );
 
   React.useEffect(() => {
     if (page && category !== "All" && !page.categories.includes(category)) setCategory("All");
   }, [category, page]);
 
-  // The search sheet also suggests names outside the pages already scrolled into view.
+  // Match the result page's filters, including the reset to All categories on submit.
   const findSuggestionNames = React.useCallback(async (term: string) => {
-    const { data } = await listProducts({
-      search: term, onSaleOnly: pageQuery.onSaleOnly,
-      preferredStoreIds: pageQuery.preferredStoreIds,
-    });
-    const originalSearch = pageQuery.search.toLowerCase();
-    return data.filter((p) =>
-      (!pageQuery.filterStores || pageQuery.preferredStoreIds.includes(p.preferred_store_id ?? "")) &&
-      (pageQuery.category === "All" || p.category === pageQuery.category) &&
-      (!originalSearch || (productNameSearchText(p) + " " + p.category).toLowerCase().includes(originalSearch))
-    ).map((p) => p.english_name ?? "");
-  }, [pageQuery]);
+    const result = await listHomeCatalogPage({
+      ...pageQuery, search: term, category: "All", onSaleOnly: salePreference ?? false,
+    }, null, 12);
+    return result.products.map((p) => p.english_name || p.korean_name || "");
+  }, [pageQuery, salePreference]);
 
   const selectedProduct = React.useMemo(
     () =>
@@ -104,11 +103,6 @@ export default function useNativeCatalog({
       ),
     [linkedProduct, page],
   );
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query.trim()), 400);
-    return () => clearTimeout(timer);
-  }, [query]);
 
   const chart = React.useMemo(() => {
     if (!selectedProduct || priceHistory.length === 0) return null;
@@ -226,7 +220,9 @@ export default function useNativeCatalog({
     historyMessage,
     loading: loading || !storeFilter.ready,
     message,
-    onSaleOnly,
+    onSaleOnly: onSaleOnly && !page?.showingAll,
+    showingAll: page?.showingAll ?? false,
+    refresh,
     openProduct,
     productById,
     query,
