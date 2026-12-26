@@ -40,7 +40,7 @@ export function NativeAuthSheet({ account }: { account: ReturnType<typeof useNat
               <AppIcon name="close" color={C.textSoft} size={20} />
             </Pressable>
           </View>
-          <ScrollView bounces={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" style={s.scroll}
+          <ScrollView key={account.authMode} bounces={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" style={s.scroll}
             contentContainerStyle={[s.content, { paddingBottom: Math.max(insets.bottom, 16) + 12 }]}>
             <AccountAuthPanel mode={account.authMode} loading={account.moreLoading} socialLoading={account.socialAuthLoading}
               message={account.moreMessage} signInEmail={account.signInEmail} signInPassword={account.signInPassword}
