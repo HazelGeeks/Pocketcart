@@ -28,12 +28,19 @@ function catalogHarness(service = {}) {
     showToast() {},
   };
   const filter = { ready: true, value: null, change() {} };
+  let onAppState;
+  let now = 1000;
   const harness = hookHarness((react) => {
     const market = { listHomeCatalogPage: async () => page(), listProductPriceDetails: async () => emptyDetails, ...service };
     const pages = sourceModule("src/hooks/useHomeCatalogPages.ts", {
       react, "../services/marketData": market,
+      "react-native": { AppState: { addEventListener(event, listener) {
+        assert.equal(event, "change");
+        onAppState = listener;
+        return { remove() { onAppState = null; } };
+      } } },
       "../utils/infiniteScroll": { HOME_PRODUCT_BATCH_SIZE, nextVisibleProductCount },
-    });
+    }, { Date: { now: () => now } });
     const exports = {};
     vm.runInNewContext(
       ts.transpileModule(fs.readFileSync("src/hooks/useNativeCatalog.ts", "utf8"), {
@@ -62,8 +69,225 @@ function catalogHarness(service = {}) {
     );
     return exports.default;
   });
-  return { ...harness, options, render: () => harness.render(options) };
+  return { ...harness, options, filter, render: () => harness.render(options),
+    resumeAfter(ms) { now += ms; onAppState?.("active"); } };
 }
+const emptyPage = { products: [], categories: [], total: 0, next: null };
+
+test("search waits for the Android dialog before focusing and lets Android resize for the keyboard", () => {
+  const Platform = { OS: "android" };
+  const frames = [];
+  let focusCount = 0;
+  const { HomeSearchSheet } = sourceModule("src/components/nativeApp/HomeSearchSheet.tsx", {
+    react: {
+      createElement: (type, props, ...children) => ({ type, props, children }),
+      useEffect() {}, useMemo: fn => fn(), useState: initial => [initial, () => {}],
+      useRef: () => ({ current: { focus() { focusCount++; } } }),
+    },
+    "react-native": { Platform, KeyboardAvoidingView: "KeyboardAvoidingView" },
+    "react-native-safe-area-context": {}, "../../services/marketData": {},
+    "../../services/recentCatalogSearches": {}, "../../shared/design/palette": { marketingPalette: {} },
+    "../../utils/catalogSearch": sourceModule("src/utils/catalogSearch.ts", {}),
+    "../../utils/storeBrandLogo": {}, "../icons/AppIcon": {}, "./HomeSearchStyles": { searchStyles: {} },
+    "./StoreMapResultCard": {},
+  }, { requestAnimationFrame: cb => frames.push(cb) });
+  for (Platform.OS of ["android", "ios"]) {
+    const sheet = HomeSearchSheet({ query: "", products: [], favoriteStoreIds: [] });
+    const keyboard = sheet.children[0].children[0];
+    assert.equal(keyboard.type, "KeyboardAvoidingView");
+    assert.equal(keyboard.props.enabled, Platform.OS === "ios");
+    focusCount = 0;
+    sheet.props.onShow();
+    if (Platform.OS === "android") {
+      assert.equal(focusCount, 0);
+      frames.shift()();
+    }
+    assert.equal(focusCount, 1);
+  }
+});
+
+test("applying a sort or store alone leaves sale discovery automatic", () => {
+  const { HomeCatalogControls } = sourceModule("src/components/nativeApp/HomeCatalogControls.tsx", {
+    react: { createElement: (type, props, ...children) => ({ type, props, children }),
+      useState: () => [true, () => {}] },
+    "react-native": {}, "../../screens/nativeAppStyles": { st: {} },
+    "../../shared/design/palette": { marketingPalette: {} },
+    "./HomeSearchSheet": {}, "../icons/AppIcon": {}, "./CategoryFilterTile": {},
+    "./HomeCatalogFilterSheet": { HomeCatalogFilterSheet: "Filters" },
+  });
+  for (const onSaleOnly of [true, false]) {
+    const changes = [];
+    const tree = HomeCatalogControls({
+      onSaleOnly, categories: [], onApplyStoreFilter() {}, onChangeSort() {},
+      onChangeOnSaleOnly: value => changes.push(value),
+    });
+    const sheet = tree.children.flatMap(node => node?.children ?? []).find(node => node?.type === "Filters");
+    sheet.props.onApply(onSaleOnly, "lowestPrice", { ids: ["store"], name: "Store" });
+    assert.deepEqual(changes, []);
+    sheet.props.onApply(!onSaleOnly, "lowestPrice", null);
+    assert.deepEqual(changes, [!onSaleOnly]);
+  }
+});
+
+test("empty catalog actions distinguish a failed request, a store filter and an unfiltered search", () => {
+  const { HomeCatalogPanel } = sourceModule("src/components/nativeApp/HomeCatalogPanel.tsx", {
+    react: { createElement: (type, props, ...children) => ({ type, props, children }) },
+    "react-native": { Text: "Text", View: "View", Pressable: "Pressable" },
+    "../../screens/nativeAppStyles": { st: {} },
+    "./HomeCatalogControls": {}, "./HomePhotoDiscovery": {}, "./HomeProductList": {},
+  });
+  const actions = [];
+  const buttons = overrides => {
+    const handlers = {};
+    function visit(node) {
+      if (node?.type === "Pressable") handlers[node.children[0].children[0]] = node.props.onPress;
+      else node?.children?.forEach(visit);
+    }
+    visit(HomeCatalogPanel({
+      products: [], onLoadMore: () => actions.push("retry"),
+      onClearStoreFilter: () => actions.push("clear stores"),
+      onChangeOnSaleOnly: value => actions.push(value),
+      onChangeCategory: value => actions.push(value),
+      onChangeQuery: value => actions.push(value),
+      ...overrides,
+    }));
+    return handlers;
+  };
+  const failed = buttons({ onSaleOnly: true, message: "Offline" });
+  assert.deepEqual(Object.keys(failed), ["Try again"]);
+  failed["Try again"]();
+  const filtered = buttons({ query: "milk", storeFilterName: "Store" });
+  assert.deepEqual(actions, ["retry"]);
+  filtered["Search all products"]();
+  assert.deepEqual(actions, ["retry", "clear stores", false, "All"]);
+  const search = buttons({ query: "milk" });
+  assert.deepEqual(Object.keys(search), ["Clear search"]);
+  search["Clear search"]();
+  assert.equal(actions.at(-1), "");
+});
+
+test("a gap between flyers shows the all-products page, keeps its cursor, and can refresh back to sales", async (t) => {
+  const calls = [];
+  const cursor = { legacyId: "milk" };
+  let sales = emptyPage;
+  const h = catalogHarness({ listHomeCatalogPage: async (q, after, limit) => {
+    calls.push([q.onSaleOnly, after, limit]);
+    if (q.onSaleOnly) return sales;
+    return after ? page([{ ...product, id: "bread" }], 2) : page([product], 2, cursor);
+  } });
+  t.after(h.unmount);
+  let state = await h.render();
+  assert.equal(state.showingAll, true);
+  assert.equal(state.onSaleOnly, false);
+  assert.equal(state.total, 2);
+  state.loadMore();
+  state = await h.render();
+  assert.deepEqual(Array.from(state.filteredProducts, p => p.id), ["milk", "bread"]);
+  assert.deepEqual(calls, [[true, null, 6], [false, null, 6], [false, cursor, 24]]);
+  sales = page([{ ...product, id: "new-sale" }]);
+  await state.refresh();
+  state = await h.render();
+  assert.equal(state.onSaleOnly, true);
+  assert.equal(state.showingAll, false);
+  assert.equal(state.total, 1);
+  assert.equal(state.filteredProducts[0].id, "new-sale");
+  assert.deepEqual(calls.at(-1), [true, null, 6]);
+});
+
+test("foreground refresh respects cache age and only runs on the active home tab", async (t) => {
+  const calls = [];
+  const h = catalogHarness({ listHomeCatalogPage: async q => {
+    calls.push(q.onSaleOnly);
+    return calls.length === 1 ? emptyPage : page();
+  } });
+  t.after(h.unmount);
+  await h.render();
+  h.resumeAfter(59000);
+  assert.equal((await h.render()).showingAll, true);
+  h.resumeAfter(1000);
+  assert.equal((await h.render()).onSaleOnly, true);
+  h.options.activeTab = "cart";
+  await h.render();
+  h.resumeAfter(60000);
+  assert.deepEqual(calls, [true, false, true]);
+});
+
+test("explicit sale and store filters never silently widen an empty search", async (t) => {
+  const calls = [];
+  const h = catalogHarness({ listHomeCatalogPage: async q => {
+    calls.push([q.onSaleOnly, q.filterStores]);
+    return emptyPage;
+  } });
+  t.after(h.unmount);
+  h.filter.value = { ids: ["store"], name: "Store" };
+  let state = await h.render();
+  assert.equal(state.showingAll, false);
+  state.setOnSaleOnly(true);
+  h.filter.value = null;
+  state = await h.render();
+  assert.equal(state.showingAll, false);
+  state.setOnSaleOnly(false);
+  state = await h.render();
+  assert.equal(state.onSaleOnly, false);
+  assert.deepEqual(calls, [[true, true], [true, false], [false, false]]);
+});
+
+test("a late all-products fallback cannot replace a deliberate sale-only choice", async (t) => {
+  const pending = deferred();
+  const h = catalogHarness({ listHomeCatalogPage: async q => q.onSaleOnly ? emptyPage : pending.promise });
+  t.after(h.unmount);
+  const loading = await h.render();
+  assert.equal(loading.loading, true);
+  loading.setOnSaleOnly(true);
+  await h.render();
+  pending.resolve(page());
+  const state = await h.render();
+  assert.equal(state.showingAll, false);
+  assert.equal(state.loading, false);
+  assert.equal(state.total, 0);
+});
+
+test("suggestions use the same store and sale scope as the submitted name, with a bounded first page", async (t) => {
+  const calls = [];
+  const name = "Peeled Garlic (5 lb)";
+  const h = catalogHarness({ listHomeCatalogPage: async (q, after, limit) => {
+    calls.push([q.search, q.category, q.onSaleOnly, q.filterStores, ...q.preferredStoreIds, after, limit]);
+    return page([{ ...product, english_name: name }]);
+  } });
+  t.after(h.unmount);
+  let state = await h.render();
+  state.setCategory("Dairy");
+  state = await h.render();
+  assert.deepEqual(Array.from(await state.findSuggestionNames("peeled garlic")), [name]);
+  assert.deepEqual(calls.at(-1), ["peeled garlic", "All", false, false, null, 12]);
+  state.setCategory("All");
+  state.setQuery(name);
+  state = await h.render();
+  assert.deepEqual(calls.at(-1), [name, "All", false, false, null, 6]);
+  state.setOnSaleOnly(true);
+  h.filter.value = { ids: ["store"], name: "Store" };
+  state = await h.render();
+  await state.findSuggestionNames(name);
+  assert.deepEqual(calls.slice(-2), [
+    [name, "All", true, true, "store", null, 6],
+    [name, "All", true, true, "store", null, 12],
+  ]);
+});
+
+test("submitting a suggestion immediately hides unrelated products while the new page loads", async (t) => {
+  const pending = deferred();
+  const h = catalogHarness({ listHomeCatalogPage: async q => q.search ? pending.promise : page() });
+  t.after(h.unmount);
+  let state = await h.render();
+  assert.equal(state.filteredProducts[0].id, "milk");
+  state.setQuery("Peeled Garlic (5 lb)");
+  state = await h.render();
+  assert.equal(state.loading, true);
+  assert.equal(state.filteredProducts.length, 0);
+  pending.resolve(page([{ ...product, id: "garlic" }]));
+  state = await h.render();
+  assert.equal(state.filteredProducts[0].id, "garlic");
+});
 test("catalog request exceptions stop loading and allow recovery on the next visit", async (t) => {
   let fail = true;
   const h = catalogHarness({

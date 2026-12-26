@@ -62,6 +62,8 @@ export function NativeHomeTab({
         onLoadMore={catalog.loadMore}
         sortMode={catalog.sortMode}
         onSaleOnly={catalog.onSaleOnly}
+        showingAll={catalog.showingAll}
+        onRefreshSales={catalog.refresh}
         storeFilterName={catalog.storeFilterName}
         onClearStoreFilter={catalog.clearStoreFilter}
         onChangeQuery={catalog.setQuery}

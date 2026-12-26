@@ -11,6 +11,9 @@ export const homeControlStyles = StyleSheet.create({
   homeStoreCheckboxChecked: { backgroundColor: C.primary, borderColor: C.primary },
   searchCard: {
     flex: 1,
+    minHeight: 44,
+    justifyContent: "center",
+    paddingVertical: 6,
     borderRadius: 13,
     borderWidth: 1,
     borderColor: C.line,
@@ -26,7 +29,6 @@ export const homeControlStyles = StyleSheet.create({
     gap: 8,
   },
   searchInput: {
-    height: 42,
     color: C.text,
     fontSize: 15,
     fontFamily: F.semibold,

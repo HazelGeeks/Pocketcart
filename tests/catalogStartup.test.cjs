@@ -36,6 +36,7 @@ function harness({ active = [], rows = [], summaryError = null, productError = n
   };
   const { collectPagedRows } = sourceModule("src/utils/paginatedQuery.ts", {});
   const service = sourceModule("src/services/marketData/products.ts", {
+    "../../utils/catalogSearch": sourceModule("src/utils/catalogSearch.ts", {}),
     "../../utils/paginatedQuery": { collectPagedRows },
     "../../utils/productCategory": { canonicalProductCategory: (value) => value, productCategoryQueryValues: (value) => value ? [value] : [] },
     "../supabaseClient": { hasSupabaseEnv: true, supabase: client },
@@ -50,6 +51,39 @@ function harness({ active = [], rows = [], summaryError = null, productError = n
 }
 
 const row = (id, name = id) => ({ id, korean_name: "", english_name: name, category: "Dairy", unit: "1 L", thumbnail_url: "https://example.com/image.webp" });
+
+test("submitted suggestions preserve punctuation in both literal catalog RPC parameters", async () => {
+  const names = ["Peeled Garlic (5 lb)", "Milk 2%", "A/B, C", "Baker's Bread", "우유 (1 L)"];
+  const { service } = harness();
+  const { listHomeCatalogPage } = sourceModule("src/services/marketData/homePage.ts", {
+    "../../utils/homeProductSort": {},
+    "../supabaseClient": { hasSupabaseEnv: true, supabase: {
+      async rpc(name, { p_search, p_input }) {
+        assert.equal(name, "list_home_catalog_page");
+        const items = names.filter(n => n.includes(p_search) && n.includes(p_input)).map(n => row(n));
+        return { data: { items, total: items.length, categories: ["Dairy"], next: null } };
+      },
+    } },
+    "./priceSummaries": {},
+    "./products": service,
+  });
+  for (const name of names) {
+    const page = await listHomeCatalogPage({ search: "  " + name + "  ", onSaleOnly: false }, null, 6);
+    assert.equal(page.total, 1);
+    assert.equal(page.products[0].english_name, name);
+  }
+});
+
+test("legacy lookups keep literal cache keys and isolate reserved filter characters", async () => {
+  const h = harness();
+  for (const search of ["A/B", "A,B", "A B", " A/B ", "Peeled Garlic (5 lb)"]) {
+    await h.service.listProducts({ search, onSaleOnly: false });
+  }
+  assert.equal(h.calls.length, 4);
+  assert.equal(h.calls[0].search, "korean_name.ilike.%A%B%,english_name.ilike.%A%B%,category.ilike.%A%B%");
+  assert.equal(h.calls[1].search, h.calls[0].search);
+  assert.match(h.calls[3].search, /english_name\.ilike\.%Peeled Garlic %5 lb%,/);
+});
 
 test("home loads only active sale IDs with bounded requests and globally ordered results", async () => {
   const ids = Array.from({ length: 550 }, (_, index) => `product-${String(index).padStart(3, "0")}`).reverse();

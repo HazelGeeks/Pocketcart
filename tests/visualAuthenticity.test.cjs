@@ -58,16 +58,23 @@ test("home sorting moves behind the search filter action", () => {
   assert.match(filterSheet, /<AppSheet title="Sort & filters"/);
   assert.match(filterSheet, /Show only products with an active sale/);
   assert.match(filterSheet, /value=\{draftOnSaleOnly\}/);
-  assert.match(catalogHook, /useState\(true\)/);
+  assert.match(catalogHook, /salePreference \?\? !query/);
   assert.match(catalogHook, /onSaleOnly,/);
   assert.match(productsService, /!onSaleOnly \|\| priceSummaries\.data\.has\(product\.id\)/);
   assert.match(catalogHook, /categories: page\?\.categories \?\? \[\]/);
   assert.doesNotMatch(controls, /sortSegmentedControl|sortSegment/);
-  assert.match(styles, /searchInput:[\s\S]*height: 42/);
   assert.match(headerStyles, /headerIconButton:[\s\S]*width: 44,[\s\S]*height: 44/);
   assert.match(styles, /homeFilterButton:[\s\S]*width: 44,[\s\S]*height: 44/);
   assert.match(styleIndex, /\.\.\.homeControlStyles/);
   assert.match(styleIndex, /\.\.\.headerActionStyles/);
+});
+
+test("the home search prompt can grow with large text while submitted queries stay on one line", () => {
+  const styles = read("src/screens/nativeAppStyles/homeControlStyles.ts");
+  const controls = read("src/components/nativeApp/HomeCatalogControls.tsx");
+  assert.match(styles, /searchCard: \{[^}]*minHeight: 44/);
+  assert.doesNotMatch(styles, /(?:searchCard|searchInput): \{[^}]*\b(?:height|maxHeight):/);
+  assert.match(controls, /numberOfLines=\{query \? 1 : undefined\} style=\{\[st\.searchInput/);
 });
 
 test("home products use a borderless feed with row dividers", () => {
@@ -92,6 +99,10 @@ test("home products use a borderless feed with row dividers", () => {
   assert.match(styles, /homeProductName:[^}]*lineHeight: 20/);
   assert.match(styles, /homeDealInline:[^}]*paddingHorizontal: 5/);
   assert.match(styles, /homeProductRow:[\s\S]*borderBottomWidth: 1/);
+  assert.match(styles, /homeProductRow: \{[^}]*flexWrap: "wrap"/);
+  assert.match(styles, /homeProductPriceRow: \{[^}]*width: "100%"/);
+  assert.match(productList, /stacked \? st\.homeProductPriceRow : st\.homeProductPriceCol/);
+  assert.match(productList, /st\.dealPrice\} numberOfLines=\{stacked \? undefined : 1\}/);
   assert.doesNotMatch(styles, /homeProductRow:[\s\S]*?borderRadius:[\s\S]*?homeProductThumb:/);
 });
 

@@ -11,6 +11,7 @@ import { AppIcon } from "../icons/AppIcon";
 import { isCustomShoppingItem } from "../../utils/shoppingListState";
 
 type Props = {
+  stacked: boolean;
   horizontalPad: number;
   item: ShoppingListItem;
   plan: ShoppingPlan | null;
@@ -21,21 +22,21 @@ type Props = {
   onAddToFreezer: (item: ShoppingListItem) => void;
 };
 
-export function ShoppingBasketRow({ horizontalPad, item, plan, loading, onChangeQuantity, onRemove, onToggleCompleted, onAddToFreezer }: Props) {
+export function ShoppingBasketRow({ stacked, horizontalPad, item, plan, loading, onChangeQuantity, onRemove, onToggleCompleted, onAddToFreezer }: Props) {
   const [editing, setEditing] = React.useState(false);
   const stop = plan?.stops.find((candidate) => candidate.items.some((entry) => entry.productId === item.productId));
   const price = stop?.items.find((entry) => entry.productId === item.productId);
   return (
     <CartSwipeRow completed={Boolean(item.completed)} onPurchase={() => onToggleCompleted(item.productId)} onDelete={() => onRemove(item.productId)}>
     <View style={[st.shoppingItemRow, { paddingHorizontal: horizontalPad }, item.completed && st.shoppingPurchasedRow]}>
-      <View style={st.shoppingBasketHeading}>
+      <View style={[st.shoppingBasketHeading, stacked && st.shoppingBasketWrap]}>
         <CartProductThumbnail uri={item.thumbnailUrl} category={item.category} name={item.name} />
         <View style={st.shoppingItemCopy}>
           <Text style={[st.shoppingProductName, item.completed && st.shoppingPurchasedName]}>{item.name}</Text>
-          <Text style={st.shoppingFootnote} numberOfLines={1}>{[item.unit, !item.completed && stop?.storeName].filter(Boolean).join(" · ") || "Item"}</Text>
+          <Text style={st.shoppingFootnote} numberOfLines={stacked ? undefined : 1}>{[item.unit, !item.completed && stop?.storeName].filter(Boolean).join(" · ") || "Item"}</Text>
         </View>
         <Pressable accessibilityRole="button" accessibilityLabel={`Actions for ${item.name}`}
-          accessibilityState={{ expanded: editing }} onPress={() => setEditing(!editing)} style={st.shoppingRowAmount}>
+          accessibilityState={{ expanded: editing }} onPress={() => setEditing(!editing)} style={stacked ? st.shoppingStackedAmount : st.shoppingRowAmount}>
           {!item.completed ? <Text style={loading || !price ? st.shoppingFootnote : st.shoppingItemTotal}>
             {loading ? "Checking…" : price ? money.format(price.total) : isCustomShoppingItem(item) ? "Custom item" : "No current price"}
           </Text> : null}

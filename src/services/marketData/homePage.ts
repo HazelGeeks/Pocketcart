@@ -70,12 +70,13 @@ export async function listHomeCatalogPage(
 ): Promise<HomeCatalogPage> {
   if (!hasSupabaseEnv || !supabase || (after && "legacyId" in after))
     return legacyPage(query, after, limit);
+  const search = normalizeProductSearch(query.search);
   const { data, error } = await supabase.rpc("list_home_catalog_page", {
     p_sale_only: query.onSaleOnly,
     p_store_ids: query.preferredStoreIds,
     p_filter_stores: query.filterStores,
-    p_search: normalizeProductSearch(query.search),
-    p_input: query.search.trim(),
+    p_search: search,
+    p_input: search,
     p_category: query.category,
     p_sort: query.sort,
     p_after: after,

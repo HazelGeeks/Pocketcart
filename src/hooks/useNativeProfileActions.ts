@@ -11,13 +11,11 @@ import type { NativeAccountRoute } from "./nativeAccountTypes";
 type SetState<T> = React.Dispatch<React.SetStateAction<T>>;
 
 type Options = {
-  clearWatchlist: () => void;
+  onSignedOut: () => void;
   setAccountRoute: SetState<NativeAccountRoute>;
-  setDeleteConfirming: SetState<boolean>;
   setDeletingAccount: SetState<boolean>;
   setMoreLoading: SetState<boolean>;
   setMoreMessage: SetState<string | null>;
-  setPendingEmailVerification: SetState<boolean>;
   setProfile: SetState<UserProfile | null>;
   showToast: (message: string) => void;
 };
@@ -76,11 +74,7 @@ export default function useNativeProfileActions(options: Options) {
       setActionError({ action: "logout", message: error });
       return;
     }
-    options.setProfile(null);
-    options.clearWatchlist();
-    options.setDeleteConfirming(false);
-    options.setPendingEmailVerification(false);
-    options.setAccountRoute("settings");
+    options.onSignedOut();
     const message = alertError ? "Signed out. Price notifications may still arrive on this device. Check system settings." : "Signed out.";
     options.setMoreMessage(message);
     options.showToast(message);
@@ -96,10 +90,7 @@ export default function useNativeProfileActions(options: Options) {
       setActionError({ action: "delete", message: error });
       return;
     }
-    options.setDeleteConfirming(false);
-    options.setProfile(null);
-    options.setPendingEmailVerification(false);
-    options.clearWatchlist();
+    options.onSignedOut();
     options.setMoreMessage(notice ?? "Account deleted.");
     options.showToast("Account deleted.");
   }, [options]);

@@ -137,12 +137,11 @@ test("logout tries to unlink this device first and warns if notifications could 
     "../services/nativeSocialAuth": {},
   }).default);
   const actions = await h.render({
-    setMoreLoading: noop, setProfile: noop, clearWatchlist: noop, setDeleteConfirming: noop,
-    setPendingEmailVerification: noop, setAccountRoute: noop, setMoreMessage: noop, showToast: msg => calls.push(msg),
+    setMoreLoading: noop, onSignedOut: () => calls.push("reset"), setMoreMessage: noop, showToast: msg => calls.push(msg),
   });
   await actions.signOut(async () => { calls.push("disconnect"); throw Error("offline"); });
-  assert.deepEqual(calls.slice(0, 2), ["disconnect", "logout"]);
-  assert.match(calls[2], /Signed out.*may still arrive/);
+  assert.deepEqual(calls.slice(0, 3), ["disconnect", "logout", "reset"]);
+  assert.match(calls[3], /Signed out.*may still arrive/);
   h.unmount();
 });
 

@@ -58,54 +58,62 @@ export function ProductDetailHero({ product, priceView, ...actions }: ProductDet
               {displayName}
             </Text>
           </View>
-          <Text style={st.productHeroDecision}>
-            {hasTrend
-              ? isDropping
-                ? "Buy"
-                : isRising
-                  ? "Wait"
-                  : "Monitor"
-              : "New price"}
-          </Text>
+          {currentPrice !== null ? (
+            <Text style={st.productHeroDecision}>
+              {hasTrend
+                ? isDropping
+                  ? "Buy"
+                  : isRising
+                    ? "Wait"
+                    : "Monitor"
+                : "New price"}
+            </Text>
+          ) : null}
         </View>
 
-        <Text style={st.productHeroStore} numberOfLines={1}>
-          {storeLine}
-        </Text>
+        {currentPrice === null ? (
+          <Text style={st.productDecisionText}>No active sale. You can still add this item to your cart or set a price alert.</Text>
+        ) : (
+          <>
+            <Text style={st.productHeroStore} numberOfLines={1}>
+              {storeLine}
+            </Text>
 
-        <View style={st.productHeroPriceRow}>
-          <View>
-            <Text style={st.summaryLabel}>Current price</Text>
-            <Text style={st.productHeroPrice}>
-              {currentPrice !== null ? money.format(currentPrice) : "-"}
-            </Text>
-            {product.unit ? (
-              <Text style={st.itemMeta}>per {product.unit}</Text>
-            ) : null}
-          </View>
-          <View style={st.productHeroChangeCard}>
-            <Text style={st.summaryLabel}>Change</Text>
-            <Text
-              style={[
-                st.productHeroChange,
-                isRising
-                  ? st.historyDiffUp
-                  : isDropping
-                    ? st.historyDiffDown
-                    : undefined,
-              ]}
-            >
-              {priceDelta !== null && priceDeltaPercent !== null
-                ? formatSignedPercent(priceDeltaPercent)
-                : "-"}
-            </Text>
-            <Text style={st.itemMeta} numberOfLines={1}>
-              vs last sale
-            </Text>
-          </View>
-        </View>
+            <View style={st.productHeroPriceRow}>
+              <View>
+                <Text style={st.summaryLabel}>Current price</Text>
+                <Text style={st.productHeroPrice}>
+                  {money.format(currentPrice)}
+                </Text>
+                {product.unit ? (
+                  <Text style={st.itemMeta}>per {product.unit}</Text>
+                ) : null}
+              </View>
+              <View style={st.productHeroChangeCard}>
+                <Text style={st.summaryLabel}>Change</Text>
+                <Text
+                  style={[
+                    st.productHeroChange,
+                    isRising
+                      ? st.historyDiffUp
+                      : isDropping
+                        ? st.historyDiffDown
+                        : undefined,
+                  ]}
+                >
+                  {priceDelta !== null && priceDeltaPercent !== null
+                    ? formatSignedPercent(priceDeltaPercent)
+                    : "-"}
+                </Text>
+                <Text style={st.itemMeta} numberOfLines={1}>
+                  vs last sale
+                </Text>
+              </View>
+            </View>
 
-        <Text style={st.productDecisionText}>{decisionText}</Text>
+            <Text style={st.productDecisionText}>{decisionText}</Text>
+          </>
+        )}
 
         <ProductDetailActions {...actions} />
       </View>

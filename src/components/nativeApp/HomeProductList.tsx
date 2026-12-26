@@ -1,5 +1,5 @@
 import React from "react";
-import { AccessibilityInfo, Image, Pressable, Text, View } from "react-native";
+import { AccessibilityInfo, Image, Pressable, Text, useWindowDimensions, View } from "react-native";
 import { money } from "../../screens/nativeAppData";
 import { st } from "../../screens/nativeAppStyles";
 import type { MarketProduct } from "../../services/marketData";
@@ -37,6 +37,9 @@ export function HomeProductList({
   onSelectProduct,
   onAddToShoppingList,
 }: Props) {
+  const { width, fontScale } = useWindowDimensions();
+  // The regular 96-point column fits "No price" only at smaller text sizes.
+  const stacked = width < 360 || fontScale > 1.15;
   const initialVisibleCount = React.useRef(products.length).current;
   const [reduceMotion, setReduceMotion] = React.useState(true);
   React.useEffect(() => {
@@ -50,7 +53,7 @@ export function HomeProductList({
   const favoriteStoreIdSet = React.useMemo(() => new Set(favoriteStoreIds), [favoriteStoreIds]);
 
   return (
-    <View style={st.homeProductList}>
+    <View key={fontScale} style={st.homeProductList}>
       <View style={st.homeResultsRow}>
         <Text style={st.itemMeta}>
           Showing {products.length} of {total}
@@ -97,7 +100,7 @@ export function HomeProductList({
             )}
             <View style={st.homeProductMain}>
               <View style={st.homeProductTitleRow}>
-                <Text style={[st.itemName, st.homeProductName]} numberOfLines={2}>
+                <Text style={[st.itemName, st.homeProductName]} numberOfLines={stacked ? undefined : 2}>
                   {effectiveDelta !== null && effectiveDelta < 0 ? (
                     <Text style={st.homeDealInline}>Deal</Text>
                   ) : null}
@@ -110,9 +113,9 @@ export function HomeProductList({
                 {product.category}
                 {product.unit ? ` / ${product.unit}` : ""}
               </Text>
-              <Text style={st.homeStoreLine} numberOfLines={1}>
-                {retailerName ?? "Retailer not linked yet"}
-              </Text>
+              {retailerName ? <Text style={st.homeStoreLine} numberOfLines={1}>
+                {retailerName}
+              </Text> : null}
               {hasTrend && previous !== null ? (
                 <Text style={st.homeTrendLine} numberOfLines={1}>
                   <Text style={[st.homeDeltaText, trendStyle]}>{trendLabel}</Text>
@@ -120,8 +123,8 @@ export function HomeProductList({
                 </Text>
               ) : null}
             </View>
-            <View style={st.homeProductPriceCol}>
-              <Text style={st.dealPrice} numberOfLines={1}>
+            <View style={stacked ? st.homeProductPriceRow : st.homeProductPriceCol}>
+              <Text style={st.dealPrice} numberOfLines={stacked ? undefined : 1}>
                 {formatPriceLabel(displayPrice)}
               </Text>
               <Pressable

@@ -26,6 +26,8 @@ type Props = {
   favoriteStoreIds: string[];
   sortMode: HomeSortMode;
   onSaleOnly: boolean;
+  showingAll: boolean;
+  onRefreshSales: () => void;
   shoppingProductIds: Set<string>;
   total: number;
   hasMore: boolean;
@@ -79,6 +81,16 @@ export function HomeCatalogPanel(props: Props) {
           <Text style={st.itemMeta}>{props.actionMessage}</Text>
         </View>
       ) : null}
+      {props.showingAll && props.products.length > 0 && !props.message ? (
+        <View style={st.homeSaleNotice}>
+          <Text style={[st.itemMeta, st.homeSaleMessage]} accessibilityLiveRegion="polite">
+            {props.category === "All" ? "No active sales. Showing all products." : "No active sales in this category."}
+          </Text>
+          <Pressable accessibilityRole="button" disabled={props.loading} onPress={props.onRefreshSales} style={st.inlinePill}>
+            <Text style={st.inlinePillText}>{props.loading ? "Checking…" : "Check for sales"}</Text>
+          </Pressable>
+        </View>
+      ) : null}
       {props.loading && props.products.length === 0 ? (
         <View style={st.rowCard}>
           <Text style={st.itemMeta}>Loading products...</Text>
@@ -86,12 +98,28 @@ export function HomeCatalogPanel(props: Props) {
       ) : props.products.length === 0 && props.message ? null : props.products.length === 0 ? (
         <View style={st.rowCard}>
           <Text style={st.itemMeta}>
-            {props.storeFilterName && props.onSaleOnly
-              ? "No current sales at the selected stores yet."
+            {props.storeFilterName
+              ? "No matching products at the selected stores."
               : props.onSaleOnly
-                ? "No current sales right now. Check back after the next weekly update."
+                ? "No matching sales right now."
                 : "No products match your search or filters."}
           </Text>
+          {props.storeFilterName || props.onSaleOnly ? (
+            <Pressable accessibilityRole="button" style={st.inlinePill} onPress={() => {
+              if (props.storeFilterName) props.onClearStoreFilter();
+              props.onChangeOnSaleOnly(false);
+              props.onChangeCategory("All");
+            }}>
+              <Text style={st.inlinePillText}>
+                {props.query ? "Search all products" : "View all products"}
+              </Text>
+            </Pressable>
+          ) : null}
+          {props.query ? (
+            <Pressable accessibilityRole="button" style={st.inlinePill} onPress={() => props.onChangeQuery("")}>
+              <Text style={st.inlinePillText}>Clear search</Text>
+            </Pressable>
+          ) : null}
         </View>
       ) : (
         <HomeProductList

@@ -1,7 +1,7 @@
 import useScopedState from "../../hooks/useScopedState";
 import { useFamily } from "../../contexts/FamilyContext";
 import { ShoppingFreezerSheet } from "./ShoppingFreezerSheet";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Alert, Pressable, Text, useWindowDimensions, View } from "react-native";
 import type { ShoppingListItem } from "../../hooks/useShoppingList";
 import { CartSummary } from "./CartSummary";
 import { st } from "../../screens/nativeAppStyles";
@@ -34,6 +34,9 @@ export function ShoppingListPanel(props: ShoppingListPanelProps) {
   const family = useFamily();
   const scope = JSON.stringify([props.userId, family.family?.id]);
   const { items, listLoading, loading, recommendation } = props;
+  const { width, fontScale } = useWindowDimensions();
+  // Reserve the thumbnail and two gaps, then room for both the product name and price.
+  const stacked = width - 2 * props.horizontalPad < 56 + 2 * 8 + 210 * fontScale;
   const [transferItem, setTransferItem] = useScopedState<ShoppingListItem | null>(scope, null);
   const [transferMessage, setTransferMessage] = useScopedState<string | null>(scope, null);
 
@@ -62,7 +65,8 @@ export function ShoppingListPanel(props: ShoppingListPanelProps) {
           setTransferMessage(warning ? `Saved to My Freezer. ${warning}` : "Added to My Freezer.");
         }} /> : null}
       {transferMessage ? <Text accessibilityLiveRegion="polite" style={st.shoppingRefreshText}>{transferMessage}</Text> : null}
-      <CartSummary itemCount={items.length} familyName={props.familyName} pendingCount={pending.length} total={plan?.total ?? null}
+      {/* iOS can retain the old label bounds when Dynamic Type changes on this screen. */}
+      <CartSummary key={`summary-${fontScale}`} stacked={stacked} itemCount={items.length} familyName={props.familyName} pendingCount={pending.length} total={plan?.total ?? null}
         unpricedCount={recommendation.unpricedProductIds.length} loading={loading} listLoading={listLoading} />
       {props.message ? <Text accessibilityRole="alert" style={st.shoppingWarningText}>{props.message}</Text> : null}
       <ShoppingListComposer disabled={listLoading} onAddProduct={props.onAddProduct} onAddCustom={props.onAddCustom} />
@@ -74,9 +78,9 @@ export function ShoppingListPanel(props: ShoppingListPanelProps) {
             <Text style={st.shoppingEmptyActionText}>Browse deals</Text>
           </Pressable>
         </View>
-      ) : <ShoppingListGroups horizontalPad={props.horizontalPad} onAddToFreezer={addToFreezer} items={items} loading={loading} plan={plan}
+      ) : <ShoppingListGroups key={`items-${fontScale}`} stacked={stacked} horizontalPad={props.horizontalPad} onAddToFreezer={addToFreezer} items={items} loading={loading} plan={plan}
         onChangeQuantity={props.onChangeQuantity} onRemove={props.onRemove} onToggleCompleted={props.onToggleCompleted} />}
-      {!listLoading && items.length > 0 ? <Pressable accessibilityRole="button" accessibilityLabel="Clear Cart" onPress={confirmClear} style={[st.shoppingClearBtn, { alignSelf: "center" }]}><Text style={st.shoppingClearText}>Clear</Text></Pressable> : null}
+      {!listLoading && items.length > 0 ? <Pressable accessibilityRole="button" accessibilityLabel="Clear Cart" onPress={confirmClear} style={[st.shoppingClearBtn, { alignSelf: "center" }]}><Text key={fontScale} style={st.shoppingClearText}>Clear</Text></Pressable> : null}
     </View>
   );
 }

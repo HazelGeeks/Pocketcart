@@ -1,4 +1,5 @@
 import React from "react";
+import { AppState } from "react-native";
 import {
   listHomeCatalogPage,
   type HomeCatalogPage,
@@ -6,7 +7,7 @@ import {
 } from "../services/marketData";
 import { HOME_PRODUCT_BATCH_SIZE, nextVisibleProductCount } from "../utils/infiniteScroll";
 
-type LoadedPage = HomeCatalogPage & { visible: number; loadedAt: number; key: string };
+type LoadedPage = HomeCatalogPage & { visible: number; loadedAt: number; key: string; showingAll: boolean };
 const CACHE_MS = 60_000;
 const MAX_CACHED_QUERIES = 8;
 
@@ -14,8 +15,9 @@ export function useHomeCatalogPages(
   owner: string | null,
   query: HomeCatalogQuery,
   enabled: boolean,
+  allowSaleFallback = false,
 ) {
-  const key = JSON.stringify([owner, query]);
+  const key = JSON.stringify([owner, query, allowSaleFallback]);
   const cache = React.useRef(new Map<string, LoadedPage>());
   const [page, setPage] = React.useState<LoadedPage | null>(null);
   const [loading, setLoading] = React.useState(false);
@@ -40,16 +42,25 @@ export function useHomeCatalogPages(
       setMessage(null);
       setLoading(true);
       try {
-        const result = await listHomeCatalogPage(
-          query,
+        // A cursor belongs to the filter that produced it. Keep browsing the
+        // same catalog until a first-page refresh checks for new sales.
+        let showingAll = previous?.showingAll ?? false;
+        let result = await listHomeCatalogPage(
+          showingAll ? { ...query, onSaleOnly: false } : query,
           previous?.next ?? null,
           previous ? HOME_PRODUCT_BATCH_SIZE * 4 : HOME_PRODUCT_BATCH_SIZE,
         );
         if (generation.current !== request) return;
+        if (!previous && allowSaleFallback && result.total === 0 && !result.categories.length) {
+          showingAll = true;
+          result = await listHomeCatalogPage({ ...query, onSaleOnly: false }, null, HOME_PRODUCT_BATCH_SIZE);
+          if (generation.current !== request) return;
+        }
         const products = new Map(previous?.products.map((p) => [p.id, p]));
         for (const product of result.products) products.set(product.id, product);
         remember({
           ...result,
+          showingAll,
           key,
           products: [...products.values()],
           visible: nextVisibleProductCount(previous?.visible ?? 0, products.size),
@@ -67,7 +78,7 @@ export function useHomeCatalogPages(
         }
       }
     },
-    [enabled, key, query, remember],
+    [allowSaleFallback, enabled, key, query, remember],
   );
 
   React.useEffect(() => {
@@ -77,7 +88,14 @@ export function useHomeCatalogPages(
     const saved = cache.current.get(key);
     if (saved) setPage(saved);
     if (!saved || saved.loadedAt + CACHE_MS <= Date.now()) void fetchPage(null);
+    const subscription = AppState.addEventListener("change", (state) => {
+      const latest = cache.current.get(key);
+      if (state === "active" && (!latest || latest.loadedAt + CACHE_MS <= Date.now())) {
+        void fetchPage(null);
+      }
+    });
     return () => {
+      subscription.remove();
       generation.current += 1;
       pending.current = false;
     };
@@ -105,6 +123,7 @@ export function useHomeCatalogPages(
   );
 
   return {
+    refresh: () => fetchPage(null),
     page: current,
     products,
     loadMore,

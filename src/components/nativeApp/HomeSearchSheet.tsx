@@ -1,7 +1,6 @@
 import React from "react";
 import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useShoppingProductSearch } from "../../hooks/useShoppingProductSearch";
 import { listStores, type MarketProduct, type MarketStore } from "../../services/marketData";
 import { readRecentCatalogSearches, updateRecentCatalogSearches } from "../../services/recentCatalogSearches";
 import { marketingPalette as C } from "../../shared/design/palette";
@@ -31,16 +30,23 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
   const [storeLoading, setStoreLoading] = React.useState(true);
   const [storeError, setStoreError] = React.useState(false);
   const input = React.useRef<TextInput>(null);
-  const matches = useShoppingProductSearch(draft);
+  const focusSearch = () => {
+    // Android attaches the dialog window during onShow. Let it take focus
+    // before asking the input method to show the keyboard.
+    if (Platform.OS === "android") requestAnimationFrame(() => input.current?.focus());
+    else input.current?.focus();
+  };
   const term = cleanSearch(draft);
-  const [scopedNames, setScopedNames] = React.useState<{ term: string; names: string[] } | null>(null);
+  const [scopedNames, setScopedNames] = React.useState<{ term: string; names: string[]; error?: boolean } | null>(null);
   React.useEffect(() => {
     if (!term) return;
     let active = true;
     const timer = setTimeout(() => {
       void findSuggestionNames(term).then((names) => {
         if (active) setScopedNames({ term, names });
-      }).catch(() => { /* Loaded product names still provide suggestions. */ });
+      }).catch(() => {
+        if (active) setScopedNames({ term, names: [], error: true });
+      });
     }, 300);
     return () => { active = false; clearTimeout(timer); };
   }, [findSuggestionNames, term]);
@@ -65,8 +71,11 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
     }
     return [...groups.values()].sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name));
   }, [stores, favoriteStoreIds]);
-  const suggestions = searchSuggestions([...matches.products.map((p) => p.english_name ?? ""),
-    ...(scopedNames?.term === term ? scopedNames.names : products.map((p) => p.english_name ?? ""))], term);
+  const current = scopedNames?.term === term ? scopedNames : null;
+  const suggestions = searchSuggestions(
+    current && !current.error ? current.names : products.map((p) => p.english_name || p.korean_name || ""),
+    term,
+  );
   const matchingStores = retailers.filter((retailer) => retailer.name.toLowerCase().includes(term.toLowerCase()));
   const submit = (value: string) => {
     const search = cleanSearch(value);
@@ -92,16 +101,17 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
       })}
     </ScrollView>
   );
-  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose} onShow={() => input.current?.focus()}>
+  return <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose} onShow={focusSearch}>
     <SafeAreaView style={s.screen}>
-      <KeyboardAvoidingView style={s.screen} behavior={Platform.OS === "ios" ? "padding" : "height"}>
+      {/* Android's native modal already resizes its content for the keyboard. */}
+      <KeyboardAvoidingView style={s.screen} enabled={Platform.OS === "ios"} behavior="padding">
         <Text accessibilityRole="header" style={s.title}>Search</Text>
         <View style={s.toolbar}>
           <View style={s.field}>
             <AppIcon name="search" color={C.textMuted} size={20} />
             <TextInput ref={input} value={draft} onChangeText={setDraft} accessibilityLabel="Search products and stores"
               placeholder="Search products and stores" placeholderTextColor={C.textMuted} autoCapitalize="none"
-              autoCorrect={false} returnKeyType="search" onSubmitEditing={() => submit(draft)} style={s.input} />
+              autoCorrect={false} autoComplete="off" returnKeyType="search" onSubmitEditing={() => submit(draft)} style={s.input} />
             {draft ? <Pressable accessibilityRole="button" accessibilityLabel="Clear search" onPress={() => setDraft("")} style={s.button}>
               <AppIcon name="close" color={C.textMuted} size={18} />
             </Pressable> : null}
@@ -138,7 +148,7 @@ export function HomeSearchSheet({ query, profileId, products, findSuggestionName
                 <AppIcon name="chevron-right" color={C.textMuted} size={16} />
               </Pressable>)}
             </View>
-            {matches.loading ? <Text style={s.muted}>Finding suggestions…</Text> : matches.error ? <Text style={s.muted}>Suggestions are unavailable. You can still submit your search.</Text>
+            {!current ? <Text style={s.muted}>Finding suggestions…</Text> : current.error ? <Text style={s.muted}>Suggestions are unavailable. You can still submit your search.</Text>
               : !suggestions.length ? <Text style={s.muted}>No matching suggestions. Try searching above.</Text> : null}
             {matchingStores.length ? <><Text accessibilityRole="header" style={s.sectionTitle}>Stores</Text>{storeTiles(matchingStores)}</> : null}
           </>}
