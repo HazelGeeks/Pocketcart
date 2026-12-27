@@ -168,8 +168,9 @@ For an internal iOS release, open **GitHub Actions → TestFlight Release → Ru
 workflow** on `main`. The workflow reuses the push check for that commit,
 builds and submits its signed iOS artifact, and waits for internal testing.
 
-For a local iOS build, prepare Xcode, CocoaPods, Fastlane, signing credentials,
-and production environment values. Increment the iOS build number in `app.json`
+For a local iOS build, prepare Xcode 27 or later, CocoaPods, Fastlane, signing
+credentials and production environment values. The [iOS submission check](docs/mobile-store-release.md#ios-sdk-for-testflight-and-app-store-connect)
+uses Python 3 to verify the SDK in the IPA. Increment the iOS build number in `app.json`
 and `ios/PocketCart/Info.plist` together for each new upload.
 
 ```bash

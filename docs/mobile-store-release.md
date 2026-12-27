@@ -106,8 +106,9 @@ The repository includes these release and verification workflows:
   credentials before starting a signed cloud build. It sets the iOS build number
   in the runner checkout using the committed number and the recent Apple uploads.
   It verifies the finished artifact's project, commit, bundle ID, version and
-  build number, then submits that UUID from the same GitHub runner. Node setup and
-  `npm ci` run once in the release job. EAS hosts the signed artifact and records
+  build number, checks the SDK inside the IPA, then submits that UUID from the
+  same GitHub runner. Node setup and `npm ci` run once in the release job.
+  EAS hosts the signed artifact and records
   the workflow run ID and planned build number with it. Choose **Re-run failed
   jobs** to resume that run's build and retry the upload or availability check.
   A new dispatch starts a separate release. Select **Check release readiness
@@ -188,6 +189,29 @@ without Apple signing:
 npm run eas -- build --platform ios --profile preview-simulator
 ```
 
+## iOS SDK for TestFlight and App Store Connect
+
+[Apple requires the iOS 27 SDK or later from April 2027](https://developer.apple.com/news?id=k1mtkt1k).
+Keep `build.production.ios.image` in [eas.json](../eas.json) pinned to a
+[stable Xcode 27+ image](https://docs.expo.dev/build-reference/infrastructure/#ios-server-images).
+TestFlight builds on EAS with the inherited `production-local` profile.
+Omitting the image lets Expo choose Xcode based on the project's Expo SDK.
+The [iOS deployment target](../ios/PocketCart.xcodeproj/project.pbxproj)
+controls the oldest supported device OS independently of the build SDK.
+
+Use `npm run submit:ios` or the GitHub workflows for uploads. They run the
+[IPA check](../.github/scripts/verify_ios_ipa.py) with Python 3 before EAS Submit.
+The check reads the main app's bundle ID, `DTSDKName` and `DTXcode`. For a build
+UUID it uses curl to download the selected EAS artifact to a temporary file.
+To inspect an IPA without submitting it, run either command from the repository root.
+
+```bash
+python3 -B .github/scripts/verify_ios_ipa.py --path /tmp/pocketcart.ipa
+python3 -B .github/scripts/verify_ios_ipa.py --id <REVIEWED_BUILD_UUID>
+```
+
+If the SDK is too old, create a new build. Retrying an upload reuses the original SDK.
+
 ## Local iOS build
 
 The native app uses a single `UIWindowScene` through `SceneDelegate` in
@@ -199,9 +223,10 @@ options. When upgrading to Expo's built-in scene support, replace this adapter
 as a unit rather than forwarding the same callbacks twice. Verify cold launch,
 foreground return, cold/warm links and sign-in on a physical device after changes.
 
-For a local build, use a Mac with Xcode, CocoaPods, Fastlane, and access to the
-production signing credentials. This uses local compilation rather than the EAS
-cloud build queue; it still requires Expo/Apple authentication and network access.
+For a local build, use a Mac with Xcode 27 or later, CocoaPods, Fastlane and access
+to the production signing credentials. Local builds use the active Xcode on the
+Mac and require Expo/Apple authentication and network access. Check that
+`xcrun --sdk iphoneos --show-sdk-version` reports 27 or later.
 
 1. Run the release checks above.
 2. For a new local upload, choose a number above the latest Apple upload and set
