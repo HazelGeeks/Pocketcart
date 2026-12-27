@@ -1,7 +1,8 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { runEas } from "./eas-cli.mjs";
+import { projectRoot, runEas } from "./eas-cli.mjs";
 
 export function submissionArgs(args) {
   const [platform, ...options] = args;
@@ -22,7 +23,20 @@ export function submissionArgs(args) {
   return ["submit", "--platform", platform, "--profile", "production",
     ...(id ? ["--id", id] : ["--path", resolve(path)]), ...(nonInteractive ? ["--non-interactive"] : [])];
 }
+
+export function submitStore(args, { check = execFileSync, submit = runEas } = {}) {
+  const command = submissionArgs(args);
+  if (args[0] === "ios") {
+    const flag = command.includes("--id") ? "--id" : "--path";
+    const target = command[command.indexOf(flag) + 1];
+    check("python3", ["-B", ".github/scripts/verify_ios_ipa.py", flag, target], {
+      cwd: projectRoot, stdio: "inherit",
+    });
+  }
+  return submit(command);
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { process.exitCode = runEas(submissionArgs(process.argv.slice(2))); }
+  try { process.exitCode = submitStore(process.argv.slice(2)); }
   catch (error) { console.error(error.message); process.exitCode = 1; }
 }

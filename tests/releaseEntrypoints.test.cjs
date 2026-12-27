@@ -49,6 +49,37 @@ test("explicit local artifacts preserve spaces and reject mismatched platforms o
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 });
 
+test("iOS checks the exact IPA before submitting and stops on a failed SDK check", async () => {
+  const { submitStore } = await import("../scripts/submit-store.mjs");
+  const id = "10000000-0000-0000-0000-000000000001";
+  const calls = [];
+  const result = submitStore(["ios", "--non-interactive", "--id", id], {
+    check: (command, args) => calls.push([command, ...args]),
+    submit: args => { calls.push(args); return 0; },
+  });
+  assert.equal(result, 0);
+  assert.deepEqual(calls, [
+    ["python3", "-B", ".github/scripts/verify_ios_ipa.py", "--id", id],
+    ["submit", "--platform", "ios", "--profile", "production", "--id", id, "--non-interactive"],
+  ]);
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pocketcart-ipa-"));
+  try {
+    const ipa = path.join(temp, "old build.ipa");
+    fs.writeFileSync(ipa, "invalid");
+    assert.throws(() => submitStore(["ios", "--path", ipa], {
+      check: (_, args) => {
+        assert.deepEqual(args.slice(-2), ["--path", ipa]);
+        throw new Error("SDK rejected");
+      },
+      submit: () => assert.fail("Must not submit a rejected IPA"),
+    }), /SDK rejected/);
+  } finally { fs.rmSync(temp, { recursive: true, force: true }); }
+  assert.equal(submitStore(["android", "--id", id], {
+    check: () => assert.fail("Android does not need an Apple toolchain"),
+    submit: () => 7,
+  }), 7);
+});
+
 test("an unreviewed CLI version range fails before starting the installed tool", async () => {
   const { runEas } = await import("../scripts/eas-cli.mjs");
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "pocketcart-cli-version-"));
@@ -68,7 +99,16 @@ test("EAS resolves real inherited profiles with the patched schema dependencies"
     assert.equal(production.node, "22.22.3");
     assert.equal(production.autoIncrement, true);
     assert.equal((await EasJsonUtils.getBuildProfileAsync(accessor, platform, "preview")).distribution, "internal");
-    assert.equal((await EasJsonUtils.getBuildProfileAsync(accessor, platform, "production-local")).autoIncrement, false);
+    const numbered = await EasJsonUtils.getBuildProfileAsync(accessor, platform, "production-local");
+    assert.equal(numbered.autoIncrement, false);
+    if (platform === Platform.IOS) {
+      assert.equal(production.image, "macos-tahoe-26.6-xcode-27.2");
+      assert.equal(numbered.image, production.image);
+      assert.equal(numbered.simulator, false);
+    } else {
+      assert.equal(production.image, undefined);
+      assert.equal(numbered.image, undefined);
+    }
   }
 });
 

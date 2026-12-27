@@ -16,6 +16,7 @@ const requiredFiles = [
   ".github/workflows/testflight-release.yml",
   ".github/workflows/eas-build.yml",
   ".github/workflows/eas-submit.yml",
+  ".github/scripts/verify_ios_ipa.py",
   ".github/workflows/supabase-release.yml",
   "supabase/release.json",
   ".github/workflows/sale-alert-sync.yml",
@@ -375,6 +376,20 @@ if (eas.build?.production?.environment === "production") {
   pass("Production EAS builds use the production environment");
 } else {
   fail("Production EAS builds must use the production environment");
+}
+
+// TestFlight uses production-local on EAS even though its name suggests a local build.
+const iosImage = eas.build?.production?.ios?.image;
+const testFlightProfile = eas.build?.["production-local"];
+const xcodeMajor = iosImage?.match(/^macos-.+-xcode-(\d+)(?:\.\d+){1,2}$/)?.[1];
+if (
+  Number(xcodeMajor) >= 27 &&
+  testFlightProfile?.extends === "production" &&
+  (testFlightProfile.ios?.image ?? iosImage) === iosImage
+) {
+  pass("iOS production and TestFlight pin " + iosImage);
+} else {
+  fail("Pin the same Xcode 27+ image for production and production-local iOS builds");
 }
 
 if (
